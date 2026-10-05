@@ -24,4 +24,4 @@ MarkCoders builds digital products that stand out and convert - from UI/UX and w
 ## Optional
 
 - [Privacy Policy](https://www.markcoders.com/privacy)
-- [Terms and Conditions](https://www.markcoders.com/terms-and-conditions)
+- [Terms and Conditions](https://www.markcoders.com/terms-&-conditions)

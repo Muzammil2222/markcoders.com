@@ -18,7 +18,7 @@ const EXPLORE_LINKS = [
 ];
 
 const LEGAL_LINKS = [
-  { label: "Terms & Conditions", to: "/terms-and-conditions" },
+  { label: "Terms & Conditions", to: "/terms-&-conditions" },
   { label: "Privacy Policy", to: "/privacy" },
 ];
 

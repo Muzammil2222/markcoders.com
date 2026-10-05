@@ -233,7 +233,7 @@ function AppTree({ smooth }) {
             <Route path=":slug" element={<CaseStudyDetail />} />
           </Route>
           <Route path="/portfolio" element={<Portfolio />} />
-          <Route path="/terms-and-conditions" element={<Terms />} />
+          <Route path="/terms-&-conditions" element={<Terms />} />
           <Route path="/privacy" element={<Privacy />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
