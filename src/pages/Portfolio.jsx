@@ -33,43 +33,24 @@ import img16 from '../assets/Portfolio/wordsmith-DpXww4zo.webp';
 gsap.registerPlugin(ScrollTrigger);
 
 const WORK_TYPES = ['Everything', 'App Development', 'Website Development', 'CMS Development', 'UI/UX Design', 'Graphic Design'];
-const DOMAINS = [
-  'Anything',
-  'Advertising Technology',
-  'Automotive Technology',
-  'Branding & Content',
-  'Construction & Disaster Recovery',
-  'Drone & Logistics Technology',
-  'Education & Language Learning',
-  'eCommerce',
-  'Fashion & Apparel',
-  'Flowers & Gifting',
-  'Food & Community',
-  'Gaming',
-  'Home & Garden',
-  'Logistics Technology',
-  'Personal Brand',
-  'Skincare & Beauty',
-  'Sports & Apparel',
-];
 
 const imagesList = [
-  { src: img1, title: "Cozy101", type: "Website Development", domain: "Fashion & Apparel", link: "https://getcozy101.com/" },
-  { src: img2, title: "Sauced", type: "App Development", domain: "Food & Community", link: "https://play.google.com/store/apps/details?id=com.sauced&pcampaignid=web_share" },
-  { src: img3, title: "Resilience Skin and Beauty", type: "CMS Development", domain: "Skincare & Beauty", link: "https://rsbskin.com/" },
-  { src: img4, title: "Alex Tarnava", type: "Website Development", domain: "Personal Brand", link: "https://alextarnava.com/" },
-  { src: img5, title: "Check My Ride", type: "App Development", domain: "Automotive Technology", link: "/case-studies" },
-  { src: img6, title: "EKO", type: "UI/UX Design", domain: "Advertising Technology", link: "/case-studies" },
-  { src: img7, title: "Farkle", type: "App Development", domain: "Gaming", link: "/case-studies" },
-  { src: img8, title: "Floral", type: "Website Development", domain: "Flowers & Gifting", link: "/case-studies" },
-  { src: img9, title: "Garden in Minutes", type: "Website Development", domain: "Home & Garden", link: "https://gardeninminutes.com/" },
-  { src: img10, title: "IONA", type: "Graphic Design", domain: "Drone & Logistics Technology", link: "https://ionadrones.com/" },
-  { src: img11, title: "Lengo", type: "App Development", domain: "Education & Language Learning", link: "/case-studies" },
-  { src: img12, title: "Monastic Mail", type: "CMS Development", domain: "Logistics Technology", link: "/case-studies" },
-  { src: img13, title: "OLA-ADS", type: "Website Development", domain: "Advertising Technology", link: "/case-studies" },
-  { src: img14, title: "The Jersey Generator", type: "Website Development", domain: "Sports & Apparel", link: "https://thejerseygenerator.com/" },
-  { src: img15, title: "Vantage", type: "Website Development", domain: "Construction & Disaster Recovery", link: "https://vantage-contractors.com/" },
-  { src: img16, title: "Wordsmith", type: "CMS Development", domain: "Branding & Content", link: "/case-studies" },
+  { src: img1, title: "Cozy101", type: "Website Development", link: "https://getcozy101.com/" },
+  { src: img2, title: "Sauced", type: "App Development", link: "https://play.google.com/store/apps/details?id=com.sauced&pcampaignid=web_share" },
+  { src: img3, title: "Resilience Skin and Beauty", type: "CMS Development", link: "https://rsbskin.com/" },
+  { src: img4, title: "Alex Tarnava", type: "Website Development", link: "https://alextarnava.com/" },
+  { src: img5, title: "Check My Ride", type: "App Development", link: "/case-studies" },
+  { src: img6, title: "EKO", type: "UI/UX Design", link: "/case-studies" },
+  { src: img7, title: "Farkle", type: "App Development", link: "/case-studies" },
+  { src: img8, title: "Floral", type: "Website Development", link: "/case-studies" },
+  { src: img9, title: "Garden in Minutes", type: "Website Development", link: "https://gardeninminutes.com/" },
+  { src: img10, title: "IONA", type: "Graphic Design", link: "https://ionadrones.com/" },
+  { src: img11, title: "Lengo", type: "App Development", link: "/case-studies" },
+  { src: img12, title: "Monastic Mail", type: "CMS Development", link: "/case-studies" },
+  { src: img13, title: "OLA-ADS", type: "Website Development", link: "/case-studies" },
+  { src: img14, title: "The Jersey Generator", type: "Website Development", link: "https://thejerseygenerator.com/" },
+  { src: img15, title: "Vantage", type: "Website Development", link: "https://vantage-contractors.com/" },
+  { src: img16, title: "Wordsmith", type: "CMS Development", link: "/case-studies" },
 ];
 
 const OurWorkCard = ({ tagline, image, title }) => {
@@ -324,7 +305,6 @@ const PortfolioCard = ({ item, index, setCardRef }) => {
 };
 
 function Portfolio() {
-  const [filterDomain, setFilterDomain] = useState('Anything');
   const [filterType, setFilterType] = useState('Everything');
   const sectionRef = useRef(null);
   const cardRefs = useRef([]);
@@ -375,13 +355,11 @@ function Portfolio() {
       images.forEach((img) => img.removeEventListener('load', onLoad));
       ctx.revert();
     };
-  }, [filterType, filterDomain]);
+  }, [filterType]);
 
-  const filteredImages = imagesList.filter(item => {
-    const matchType = filterType === 'Everything' || item.type === filterType;
-    const strictDomainMatch = filterDomain === 'Anything' || item.domain === filterDomain;
-    return matchType && strictDomainMatch;
-  });
+  const filteredImages = imagesList.filter(
+    (item) => filterType === 'Everything' || item.type === filterType
+  );
 
   const setCardRef = (el, index) => {
     cardRefs.current[index] = el;
@@ -451,20 +429,13 @@ function Portfolio() {
           className="relative z-20 pb-16 w-[95%] lg:w-[92%] max-w-[1400px] mx-auto flex flex-col items-center"
         >
           <div className="relative w-full flex flex-col items-center justify-center mb-10 mt-6">
-            {/* Custom Dropdown Filters */}
+            {/* Type filter */}
             <div className="flex items-center gap-4 bg-[#141414] border border-white/10 rounded-full px-6 py-2.5 z-10 relative">
               <Dropdown
                 label="Type of Work"
                 options={WORK_TYPES}
                 selected={filterType}
                 onSelect={setFilterType}
-              />
-              <div className="w-[1px] h-4 bg-white/10 mx-2"></div>
-              <Dropdown
-                label="Category"
-                options={DOMAINS}
-                selected={filterDomain}
-                onSelect={setFilterDomain}
               />
             </div>
           </div>
