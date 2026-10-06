@@ -1,5 +1,18 @@
 import AnimatedHeroTitle from './AnimatedHeroTitle';
 
+/** Shared hero typography — keep every page hero on the same tokens. */
+export const HERO_TITLE_SIZE = 'clamp(48px, 12vw, 180px)';
+export const HERO_TITLE_CLASS = '!tracking-[-1.4px] my-auto';
+export const HERO_SUBTITLE_CLASS =
+  'text-[24px] sm:text-[28px] lg:!text-[35px] leading-[1.2] font-[500] tracking-[-1px] text-white/90 text-left';
+export const HERO_SUBTITLE_CONTAINER = 'max-w-xl lg:max-w-2xl';
+export const HERO_SUBTITLE_STYLE = {
+  fontFamily: 'Switzer, sans-serif',
+  fontWeight: 500,
+  letterSpacing: '-1px',
+  verticalAlign: 'middle',
+};
+
 /**
  * Landing hero — content paints immediately (no GSAP on critical path).
  * Soft CSS motion only for the accent dot / footer float.
@@ -9,15 +22,16 @@ const PageHero = ({
   subtitle,
   align = 'left',
   layout = 'stack',
-  titleSize = 'lg',
+  titleSize = HERO_TITLE_SIZE,
   showDot = false,
   spread = false,
   fullWidthTitle = false,
   animateFooter = true,
+  fitViewport = true,
   className = '',
   titleClassName = '',
   subtitleClassName = '',
-  subtitleContainerClassName = 'max-w-md',
+  subtitleContainerClassName = HERO_SUBTITLE_CONTAINER,
   subtitleStyle = {},
   children,
 }) => {
@@ -26,14 +40,8 @@ const PageHero = ({
 
   const subtitleEl = subtitle && (
     <p
-      className={`${subtitleClassName
-          ? subtitleClassName
-          : `text-lg md:text-xl leading-relaxed text-gray-300 font-light ${isCenter
-            ? 'mt-10 md:mt-14 max-w-[640px] text-white/55 text-lg md:text-xl lg:text-2xl'
-            : 'max-w-md'
-          }`
-        }`}
-      style={{ fontFamily: 'Switzer, sans-serif', ...subtitleStyle }}
+      className={subtitleClassName || HERO_SUBTITLE_CLASS}
+      style={{ ...HERO_SUBTITLE_STYLE, ...subtitleStyle }}
     >
       {subtitle}
     </p>
@@ -51,29 +59,26 @@ const PageHero = ({
       className={`relative overflow-visible ${spread ? 'flex flex-col flex-1' : ''} ${className}`}
     >
       <div
-        className={`${
-          fullWidthTitle
-            ? 'w-full max-w-[1400px] mx-auto'
-            : 'max-w-[1400px] mx-auto w-full'
-        } relative z-10 ${
-          isCenter ? 'flex flex-col items-center text-center' : ''
+        className={`w-full max-w-[1400px] mr-auto relative z-10 ${
+          isCenter ? 'flex flex-col items-center text-center mx-auto' : ''
         } ${spread ? 'flex flex-col flex-1 h-full justify-between' : ''}`}
       >
         <AnimatedHeroTitle
           text={title}
           size={titleSize}
+          fitViewport={fitViewport}
           className={`${
             isSplit ? (spread ? 'mb-0' : 'mb-12 md:mb-16') : ''
-          } ${fullWidthTitle ? 'max-w-full' : ''} ${titleClassName}`}
+          } ${fullWidthTitle ? 'max-w-full' : ''} ${HERO_TITLE_CLASS} ${titleClassName}`}
         />
 
         {isSplit ? (
           <div
-            className={`w-full max-w-[1400px] ${fullWidthTitle ? 'mx-auto' : ''} flex flex-col md:flex-row items-start md:items-center justify-between gap-8 md:gap-12 ${
+            className={`w-full flex flex-col md:flex-row items-start md:items-center justify-between gap-8 md:gap-12 ${
               spread ? 'mt-auto pt-10 md:pt-16' : 'mt-8 md:mt-12'
             }`}
           >
-            <div className={`flex flex-col gap-6 ${subtitleContainerClassName}`}>
+            <div className={`flex flex-col gap-6 text-left ${subtitleContainerClassName}`}>
               {dotEl}
               {subtitleEl}
             </div>

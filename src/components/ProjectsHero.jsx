@@ -151,17 +151,7 @@ const ProjectsHero = ({ previewImageRef }) => {
           layout="split"
           spread
           showDot
-          titleSize="clamp(64px, 15vw, 210px)"
           className="flex-1"
-          titleClassName="!tracking-[-1.4px] my-auto"
-          subtitleClassName="text-[24px] sm:text-[28px] lg:!text-[35px] leading-[1.2] font-[500] tracking-[-1px] text-white/90"
-          subtitleContainerClassName="max-w-xl lg:max-w-2xl"
-          subtitleStyle={{
-            fontFamily: 'Switzer, sans-serif',
-            fontWeight: 500,
-            letterSpacing: '-1px',
-            verticalAlign: 'middle',
-          }}
         >
           <OurWorkCard
             imageRef={previewImageRef}

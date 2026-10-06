@@ -5,9 +5,10 @@ const TITLE_SIZES = {
   lg: 'clamp(2.5rem, 10vw, 11rem)',
 };
 
-const FIT_MAX_PX = 220;
+const FIT_MAX_PX = 180;
 const FIT_MIN_PX = 28;
-const FIT_VW = 0.8;
+/** Leave a little breathing room inside the content box. */
+const FIT_INSET_PX = 8;
 
 function mergeRefs(...refs) {
   return (node) => {
@@ -19,15 +20,26 @@ function mergeRefs(...refs) {
   };
 }
 
-function fitTitleToViewport(el) {
+function fitTitleToContainer(el) {
   if (!el || typeof window === 'undefined') return;
 
-  // Start large, then scale so the line fills ~80vw (single line).
+  const parent = el.parentElement;
+  const available = parent?.clientWidth || window.innerWidth;
+  const target = Math.max(available - FIT_INSET_PX, FIT_MIN_PX);
+
+  // Measure natural width unconstrained, then scale to the content box.
+  const prevMax = el.style.maxWidth;
+  const prevWhiteSpace = el.style.whiteSpace;
+  el.style.maxWidth = 'none';
+  el.style.whiteSpace = 'nowrap';
   el.style.fontSize = `${FIT_MAX_PX}px`;
+
   const measured = el.scrollWidth;
+  el.style.maxWidth = prevMax;
+  el.style.whiteSpace = prevWhiteSpace;
+
   if (!measured) return;
 
-  const target = window.innerWidth * FIT_VW;
   const next = Math.max(
     FIT_MIN_PX,
     Math.min(FIT_MAX_PX, (target / measured) * FIT_MAX_PX),
@@ -37,7 +49,7 @@ function fitTitleToViewport(el) {
 
 /**
  * Per-letter hover bold — same as Home hero heading.
- * Single-line titles auto-size to ~80vw; use \\n in `text` for intentional breaks.
+ * Single-line titles auto-size to the parent content width (left-aligned).
  */
 const AnimatedHeroTitle = forwardRef(function AnimatedHeroTitle(
   { text, size = 'lg', className = '', fitViewport = true },
@@ -51,14 +63,18 @@ const AnimatedHeroTitle = forwardRef(function AnimatedHeroTitle(
     const el = localRef.current;
     if (!el || !shouldFit) return undefined;
 
-    const run = () => fitTitleToViewport(el);
+    const run = () => fitTitleToContainer(el);
     run();
 
-    const ro = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(run) : null;
-    ro?.observe(document.documentElement);
+    const parent = el.parentElement;
+    const ro =
+      typeof ResizeObserver !== 'undefined'
+        ? new ResizeObserver(run)
+        : null;
+    if (parent) ro?.observe(parent);
+    else ro?.observe(document.documentElement);
     window.addEventListener('resize', run);
 
-    // Fonts can load after first paint and change metrics
     document.fonts?.ready?.then(run);
 
     return () => {
@@ -70,7 +86,7 @@ const AnimatedHeroTitle = forwardRef(function AnimatedHeroTitle(
   return (
     <h1
       ref={mergeRefs(localRef, ref)}
-      className={`leading-[0.9] tracking-[-0.04em] text-white max-w-full ${
+      className={`leading-[0.9] tracking-[-0.04em] text-white text-left w-full max-w-full ${
         hasBreaks ? '' : 'whitespace-nowrap'
       } ${className}`}
       style={{
@@ -78,6 +94,7 @@ const AnimatedHeroTitle = forwardRef(function AnimatedHeroTitle(
         fontSize: shouldFit
           ? `${FIT_MAX_PX}px`
           : TITLE_SIZES[size] || size || TITLE_SIZES.lg,
+        textAlign: 'left',
       }}
     >
       {text.split('').map((char, i) =>

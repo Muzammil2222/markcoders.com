@@ -21,8 +21,8 @@ const ApiIntegration = () => {
         <ServiceHero previewImageRef={previewImageRef} {...hero} />
         <ServiceShowcase previewImageRef={previewImageRef} {...showcase} />
         <ServiceOfferings {...offerings} />
-        <ServiceFramework {...framework} />
         <FeaturedWork {...featuredWork} />
+        <ServiceFramework {...framework} />
         <WorkAndPlaySection />
         <TrustSection />
         <Footer />
