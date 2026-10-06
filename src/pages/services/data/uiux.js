@@ -1,5 +1,5 @@
 import uiuxImg from '../../../assets/services/UIUX-Design.jpg';
-import image15 from '../../../assets/image 15.png';
+import collageImg from '../../../assets/services/collages/ui-ux.jpg';
 import vantageImg from '../../../assets/vantage.webp';
 import saucedImg from '../../../assets/sauced.webp';
 import savmontImg from '../../../assets/Savmont.webp';
@@ -23,7 +23,7 @@ export const uiuxData = {
     headingLine1: 'Branding Services That',
     headingLine2: 'Build Meaningful Brands',
     headingIndent: 'Branding ',
-    collageImage: image15,
+    collageImage: collageImg,
     collageAlt: 'UI/UX work collage',
     items: [
       'Discovery & Kickoff',

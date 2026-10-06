@@ -1,5 +1,5 @@
 import image14 from '../../../assets/image 14.webp';
-import image15 from '../../../assets/image 15.png';
+import collageImg from '../../../assets/services/collages/graphic-design.jpg';
 import vantageImg from '../../../assets/vantage.webp';
 import saucedImg from '../../../assets/sauced.webp';
 import savmontImg from '../../../assets/Savmont.webp';
@@ -22,7 +22,7 @@ export const GraphicDesignData = {
     headingLine1: 'Graphic Design That',
     headingLine2: 'Builds Recognition',
     headingIndent: 'Graphic ',
-    collageImage: image15,
+    collageImage: collageImg,
     collageAlt: 'Graphic design collage',
     items: [
       'Creative Brief & Direction',

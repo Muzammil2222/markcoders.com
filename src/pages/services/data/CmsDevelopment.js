@@ -1,5 +1,5 @@
 import cmsDevImg from '../../../assets/services/CMS-development.jpg';
-import image15 from '../../../assets/image 15.png';
+import collageImg from '../../../assets/services/collages/cms.jpg';
 import vantageImg from '../../../assets/vantage.webp';
 import saucedImg from '../../../assets/sauced.webp';
 import savmontImg from '../../../assets/Savmont.webp';
@@ -22,7 +22,7 @@ export const CmsDevelopmentData = {
     headingLine1: 'CMS Development That',
     headingLine2: 'Puts You in Control',
     headingIndent: 'CMS ',
-    collageImage: image15,
+    collageImage: collageImg,
     collageAlt: 'CMS development collage',
     items: [
       'Platform & Content Review',

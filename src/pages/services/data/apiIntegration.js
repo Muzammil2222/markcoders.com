@@ -1,5 +1,5 @@
 import image14 from '../../../assets/image 14.webp';
-import image15 from '../../../assets/image 15.png';
+import collageImg from '../../../assets/services/collages/api.jpg';
 import vantageImg from '../../../assets/vantage.webp';
 import saucedImg from '../../../assets/sauced.webp';
 import savmontImg from '../../../assets/Savmont.webp';
@@ -23,7 +23,7 @@ export const apiIntegrationData = {
     headingLine1: 'API Services That',
     headingLine2: 'Connect Your Stack',
     headingIndent: 'API ',
-    collageImage: image15,
+    collageImage: collageImg,
     collageAlt: 'API integration collage',
     items: [
       'Workflow & System Review',

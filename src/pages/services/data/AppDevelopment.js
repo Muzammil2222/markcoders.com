@@ -1,5 +1,5 @@
 import appDevImg from '../../../assets/services/App-development.jpg';
-import image15 from '../../../assets/image 15.png';
+import collageImg from '../../../assets/services/collages/app-development.png';
 import vantageImg from '../../../assets/vantage.webp';
 import saucedImg from '../../../assets/sauced.webp';
 import savmontImg from '../../../assets/Savmont.webp';
@@ -22,7 +22,7 @@ export const AppDevelopmentData = {
     headingLine1: 'App Development That',
     headingLine2: 'Powers Real Products',
     headingIndent: 'App ',
-    collageImage: image15,
+    collageImage: collageImg,
     collageAlt: 'App development collage',
     items: [
       'Mobile app development (iOS, Android, cross-platform)',

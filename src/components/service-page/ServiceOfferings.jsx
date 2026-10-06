@@ -167,11 +167,11 @@ const ServiceOfferings = ({
 
       <div className="max-w-[1400px] mx-auto w-full px-6 md:px-10 lg:px-16">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 xl:gap-16 items-stretch">
-          <div className="w-full rounded-[28px] md:rounded-[36px] overflow-hidden border border-white/40 bg-white/5 p-2.5 sm:p-3 self-stretch">
+          <div className="w-full rounded-[28px] md:rounded-[36px] overflow-hidden border border-white/40 bg-white/5 p-2.5 sm:p-3 self-stretch min-h-[320px] lg:min-h-0">
             <img
               src={collageImage}
               alt={collageAlt}
-              className="w-full h-full object-cover rounded-[20px] md:rounded-[28px] block"
+              className="w-full h-full min-h-[300px] lg:min-h-full object-cover rounded-[20px] md:rounded-[28px] block"
               draggable={false}
             />
           </div>

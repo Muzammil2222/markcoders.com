@@ -1,5 +1,5 @@
 import websiteDevImg from '../../../assets/services/Website-development.jpg';
-import image15 from '../../../assets/image 15.png';
+import collageImg from '../../../assets/services/collages/web-development.jpg';
 import vantageImg from '../../../assets/vantage.webp';
 import saucedImg from '../../../assets/sauced.webp';
 import savmontImg from '../../../assets/Savmont.webp';
@@ -23,7 +23,7 @@ export const webDevelopmentData = {
     headingLine1: 'Web Development That',
     headingLine2: 'Drives Real Results',
     headingIndent: 'Web ',
-    collageImage: image15,
+    collageImage: collageImg,
     collageAlt: 'Web development collage',
     items: [
       'Discovery & Content Review',
