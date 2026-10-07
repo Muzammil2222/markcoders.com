@@ -112,14 +112,14 @@ const WorkGrid = ({ heroImageRef }) => {
           href="https://vantage-contractors.com/"
           target="_blank"
           rel="noopener noreferrer"
-          className="w-full max-w-[661.02px] rounded-[32px] relative overflow-hidden group cursor-pointer bg-[#0A0D14] will-change-transform origin-center block no-underline"
+          className="w-full max-w-[661.02px] h-[520px] sm:h-[650px] lg:h-[804px] rounded-[32px] relative overflow-hidden group cursor-pointer bg-[#0A0D14] will-change-transform origin-center block no-underline"
         >
           {/* This image shows ONLY when morph is complete */}
           <img
             ref={card1ImageRef}
             src={heroCardImg}
             alt="Vantage Project"
-            className="block w-full h-auto transition-transform duration-700 group-hover:scale-[1.03]"
+            className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
             style={{ opacity: morphComplete ? 1 : 0 }}
           />
         </a>
@@ -130,14 +130,14 @@ const WorkGrid = ({ heroImageRef }) => {
           href="https://play.google.com/store/apps/details?id=com.sauced&pcampaignid=web_share"
           target="_blank"
           rel="noopener noreferrer"
-          className="w-full max-w-[661.02px] rounded-[32px] relative overflow-hidden group cursor-pointer bg-[#0A0D14] will-change-transform origin-center block no-underline"
+          className="w-full max-w-[661.02px] h-[520px] sm:h-[650px] lg:h-[804px] rounded-[32px] relative overflow-hidden group cursor-pointer bg-[#0A0D14] will-change-transform origin-center block no-underline"
         >
           <img
             src={saucedImg}
             alt="Sauced Project"
             loading="lazy"
             decoding="async"
-            className="block w-full h-auto transition-transform duration-700 group-hover:scale-[1.03]"
+            className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
           />
         </a>
 
@@ -145,14 +145,14 @@ const WorkGrid = ({ heroImageRef }) => {
         <Link
           ref={card3Ref}
           to="/case-studies"
-          className="w-full max-w-[661.02px] rounded-[32px] relative overflow-hidden group cursor-pointer bg-[#0A0D14] will-change-transform origin-center block no-underline"
+          className="w-full max-w-[661.02px] h-[520px] sm:h-[650px] lg:h-[804px] rounded-[32px] relative overflow-hidden group cursor-pointer bg-[#0A0D14] will-change-transform origin-center block no-underline"
         >
           <img
             src={jerseyImg}
             alt="Shareable vCard Platform"
             loading="lazy"
             decoding="async"
-            className="block w-full h-auto transition-transform duration-700 group-hover:scale-[1.03]"
+            className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
           />
         </Link>
 
@@ -162,14 +162,14 @@ const WorkGrid = ({ heroImageRef }) => {
           href="https://thejerseygenerator.com/"
           target="_blank"
           rel="noopener noreferrer"
-          className="w-full max-w-[661.02px] rounded-[32px] relative overflow-hidden group cursor-pointer bg-[#0A0D14] will-change-transform origin-center block no-underline"
+          className="w-full max-w-[661.02px] h-[520px] sm:h-[650px] lg:h-[804px] rounded-[32px] relative overflow-hidden group cursor-pointer bg-[#0A0D14] will-change-transform origin-center block no-underline"
         >
           <img
             src={jersey2Img}
             alt="The Jersey Generator"
             loading="lazy"
             decoding="async"
-            className="block w-full h-auto transition-transform duration-700 group-hover:scale-[1.03]"
+            className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
           />
         </a>
 

@@ -26,12 +26,12 @@ const cards = [
     desc: "Serving clients across 28 countries and diverse industries.",
   },
   {
-    title: "35+",
+    title: "300+",
     subtitle: "Websites Built",
     desc: "Responsive, high-performing websites and platforms designed around real business needs.",
   },
   {
-    title: "300+",
+    title: "24/7",
     subtitle: "Dedicated support",
     desc: "We are always online, ensuring your digital platforms run smoothly around the clock.",
   }
@@ -39,34 +39,32 @@ const cards = [
 
 const Card = ({ card }) => (
   <div
-    className="group/card w-[300px] md:w-[360px] lg:w-[420px] h-[340px] md:h-[280px] lg:h-[300px] shrink-0 rounded-[28px] px-7 py-6 md:px-9 md:py-7 flex flex-col justify-between text-left transition-all duration-500 bg-[#151515] hover:bg-[#1B75BB] hover:-translate-y-1.5"
+    className="group/card w-[300px] md:w-[360px] lg:w-[420px] h-[340px] md:h-[280px] lg:h-[300px] shrink-0 rounded-[28px] px-7 py-6 md:px-9 md:py-7 flex flex-col text-left transition-all duration-500 bg-[#151515] hover:bg-[#1B75BB] hover:-translate-y-1.5"
   >
-    <div>
-      <h3
-        className="text-white font-bold mb-1.5 md:mb-2 tracking-tight"
-        style={{
-          fontFamily: 'Switzer, sans-serif',
-          fontSize: 'clamp(42px, 4.5vw, 64px)',
-          lineHeight: 1,
-          letterSpacing: '-0.04em',
-          fontWeight: 700,
-        }}
-      >
-        {card.title}
-      </h3>
-      <p
-        className="text-[#25A9E0] group-hover/card:text-white transition-colors duration-300 font-semibold"
-        style={{
-          fontFamily: 'Switzer, sans-serif',
-          fontSize: 'clamp(16px, 1.6vw, 22px)',
-          lineHeight: 1.25,
-          letterSpacing: '-0.02em',
-          fontWeight: 600,
-        }}
-      >
-        {card.subtitle}
-      </p>
-    </div>
+    <h3
+      className="text-white mb-1.5 md:mb-2 tracking-tight"
+      style={{
+        fontFamily: 'Switzer, sans-serif',
+        fontSize: 'clamp(42px, 4.5vw, 64px)',
+        lineHeight: 1,
+        letterSpacing: '-0.04em',
+        fontWeight: 500,
+      }}
+    >
+      {card.title}
+    </h3>
+    <p
+      className="text-[#25A9E0] group-hover/card:text-white transition-colors duration-300 font-semibold mb-3"
+      style={{
+        fontFamily: 'Switzer, sans-serif',
+        fontSize: 'clamp(16px, 1.6vw, 22px)',
+        lineHeight: 1.25,
+        letterSpacing: '-0.02em',
+        fontWeight: 600,
+      }}
+    >
+      {card.subtitle}
+    </p>
     <p
       className="text-white/85 group-hover/card:text-white transition-colors duration-300 font-medium max-w-[340px]"
       style={{

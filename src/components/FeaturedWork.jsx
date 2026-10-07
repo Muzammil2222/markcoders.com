@@ -61,9 +61,8 @@ const FeaturedWork = ({
     };
   }, [images]);
 
-  // Fixed max-width only — height follows the image so nothing is cropped.
   const cardClassName =
-    'w-full max-w-[661.02px] rounded-[32px] relative overflow-hidden group cursor-pointer bg-[#0A0D14] will-change-transform origin-center block no-underline';
+    'w-full max-w-[661.02px] h-[520px] sm:h-[650px] lg:h-[804px] rounded-[32px] relative overflow-hidden group cursor-pointer bg-[#0A0D14] will-change-transform origin-center block no-underline';
 
   const renderCard = (item, i) => {
     const media = (
@@ -71,7 +70,7 @@ const FeaturedWork = ({
         <img
           src={item.src}
           alt={item.alt}
-          className="block w-full h-auto transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+          className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
           loading="lazy"
           decoding="async"
         />

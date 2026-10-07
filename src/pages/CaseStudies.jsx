@@ -114,21 +114,11 @@ const FILTERS = ['All', 'Websites', 'Mobile Apps', 'Web Apps'];
 
 const CaseStudiesHero = () => {
   return (
-    <section className="relative min-h-[60svh] lg:min-h-[70svh] flex flex-col justify-end pt-28 pb-12 px-6 md:px-10 lg:px-16 overflow-visible z-10">
-      <div
-        className="absolute inset-0 pointer-events-none z-0"
-        style={{
-          background: 'linear-gradient(rgb(0, 6, 11) 0%, rgb(0 0 0 / 89%) 25%, rgba(0, 6, 11, 0.3) 50%, rgba(0, 6, 11, 0.8) 100%)',
-        }}
-      />
-      <div
-        className="absolute inset-0 pointer-events-none z-0"
-        style={{
-          background: 'radial-gradient(circle at 50% 35%, rgba(26, 122, 248, 0.15) 0%, transparent 65%)',
-        }}
-      />
-      
-      <div className="relative z-10 w-full flex-1 flex flex-col justify-center pb-12">
+    <section
+      data-snap-section
+      className="relative min-h-[100svh] flex flex-col justify-between pt-28 pb-12 px-6 md:px-10 lg:px-16 overflow-visible z-10"
+    >
+      <div className="relative z-10 w-full flex-1 flex flex-col">
         <PageHero
           title="Case Studies"
           subtitle="We work with innovators of all sizes, from startups to industry leaders, to create exceptional products and drive meaningful change."
@@ -138,13 +128,6 @@ const CaseStudiesHero = () => {
           className="flex-1"
         />
       </div>
-
-      <div
-        className="absolute bottom-0 left-0 right-0 h-32 pointer-events-none z-10"
-        style={{
-          background: 'linear-gradient(180deg, transparent 0%, rgba(3,7,18,1) 100%)',
-        }}
-      />
     </section>
   );
 };
