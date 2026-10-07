@@ -18,7 +18,7 @@ import amanColor from '../assets/COLORFUL HEADSHOTS/AMAN.jpg';
 import ammarColor from '../assets/COLORFUL HEADSHOTS/AMMAR.jpg';
 import shahzaibColor from '../assets/COLORFUL HEADSHOTS/SHAHZAIB.jpg';
 
-gsap.registerPlugin(ScrollTrigger); 
+gsap.registerPlugin(ScrollTrigger);
 
 const baseMembers = [
   { name: "Saarang Ali", title: "Co-Founder & CEO", imgBw: saarangBw, imgColor: saarangColor, linkedin: 'https://www.linkedin.com/in/saarang-ali/' },
@@ -98,11 +98,51 @@ const TeamSection = ({ roundedTop = false }) => {
   const headingRef = useRef(null);
   const descRef = useRef(null);
   const rightSideRef = useRef(null);
+  const rightTrackRef = useRef(null);
   const trackRef = useRef(null);
 
   useEffect(() => {
     const section = sectionRef.current;
     if (!section) return;
+
+    const mm = gsap.matchMedia();
+
+    // Desktop: pin the whole section; only the right column moves with scroll
+    mm.add('(min-width: 1024px)', () => {
+      const rightTrack = rightTrackRef.current;
+      const rightCol = rightSideRef.current;
+      if (!rightTrack || !rightCol) return;
+
+      const getTravel = () => {
+        const visible = rightCol.clientHeight;
+        const total = rightTrack.scrollHeight;
+        return Math.max(0, total - visible);
+      };
+
+      gsap.set(rightTrack, { y: 0 });
+
+      const tl = gsap.timeline({
+        scrollTrigger: {
+          trigger: section,
+          start: 'top top',
+          end: () => `+=${Math.max(getTravel(), 200) + window.innerHeight * 0.35}`,
+          pin: true,
+          scrub: 1,
+          anticipatePin: 1,
+          invalidateOnRefresh: true,
+        },
+      });
+
+      tl.to(rightTrack, {
+        y: () => -getTravel(),
+        ease: 'none',
+      });
+
+      return () => {
+        tl.scrollTrigger?.kill();
+        tl.kill();
+      };
+    });
 
     let ctx = gsap.context(() => {
       if (headingRef.current) {
@@ -155,7 +195,15 @@ const TeamSection = ({ roundedTop = false }) => {
       }
     }, section);
 
-    return () => ctx.revert();
+    const refresh = () => ScrollTrigger.refresh(true);
+    requestAnimationFrame(refresh);
+    const timers = [200, 800].map((ms) => window.setTimeout(refresh, ms));
+
+    return () => {
+      timers.forEach((id) => window.clearTimeout(id));
+      ctx.revert();
+      mm.revert();
+    };
   }, []);
 
   // Auto-marquee (same pattern as WhyChooseUs) — not page-scroll scrub
@@ -244,23 +292,23 @@ const TeamSection = ({ roundedTop = false }) => {
   return (
     <section
       ref={sectionRef}
-      className={`relative w-full py-24 md:py-32 overflow-hidden ${roundedTop ? 'rounded-t-[40px] md:rounded-t-[80px]' : ''}`}
+      className={`relative w-full py-24 md:py-32 lg:py-16 overflow-hidden lg:h-[100svh] ${roundedTop ? 'rounded-t-[40px] md:rounded-t-[80px]' : ''}`}
       style={{
         background: '#F5F5F5',
         zIndex: roundedTop ? 20 : 1,
       }}
     >
-      <div className="w-full flex flex-col items-center">
+      <div className="w-full flex flex-col items-center lg:h-full">
 
         <h2
           ref={headingRef}
-          className="text-[#111111] font-medium text-center mb-16 md:mb-24 will-change-transform px-6"
+          className="text-[#111111] font-medium text-center mb-16 md:mb-24 lg:mb-10 will-change-transform px-6 shrink-0"
           style={{ fontFamily: 'Switzer, sans-serif', fontSize: 'clamp(48px, 7vw, 91px)', letterSpacing: '-2px' }}
         >
           Meet the Team Behind MarkCoders
         </h2>
 
-        <div className="w-full grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-0 items-start">
+        <div className="w-full grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-0 items-start lg:flex-1 lg:min-h-0">
 
           <div className="lg:col-span-5 flex flex-col pt-4 px-6 md:px-10 lg:pr-10" style={{ paddingLeft: 'max(1.5rem, calc((100vw - 1400px) / 2 + 1.5rem))' }}>
             <p
@@ -272,40 +320,44 @@ const TeamSection = ({ roundedTop = false }) => {
             </p>
           </div>
 
-          <div ref={rightSideRef} className="lg:col-span-7 flex flex-col will-change-transform pl-6 md:pl-10 lg:pl-12 w-full">
-
-            {/* Original horizontal strip — auto-scrolls (pauses on hover) */}
-            <div className="w-full overflow-hidden">
-              <div
-                ref={trackRef}
-                className="flex w-max will-change-transform"
-              >
-                <div className="flex gap-4 md:gap-6 pr-4 md:pr-6">
-                  {photoMembers.map((member) => (
-                    <PhotoCard key={`a-${member.name}`} member={member} />
-                  ))}
-                </div>
-                <div className="flex gap-4 md:gap-6 pr-4 md:pr-6" aria-hidden="true">
-                  {photoMembers.map((member) => (
-                    <PhotoCard key={`b-${member.name}`} member={member} />
-                  ))}
+          <div
+            ref={rightSideRef}
+            className="lg:col-span-7 flex flex-col will-change-transform pl-6 md:pl-10 lg:pl-12 w-full lg:h-full lg:min-h-0 lg:overflow-hidden"
+          >
+            {/* Moves with pin-scrub on desktop; slider + list stay as-is */}
+            <div ref={rightTrackRef} className="will-change-transform">
+              {/* Original horizontal strip — auto-scrolls (pauses on hover) */}
+              <div className="w-full overflow-hidden">
+                <div
+                  ref={trackRef}
+                  className="flex w-max will-change-transform"
+                >
+                  <div className="flex gap-4 md:gap-6 pr-4 md:pr-6">
+                    {photoMembers.map((member) => (
+                      <PhotoCard key={`a-${member.name}`} member={member} />
+                    ))}
+                  </div>
+                  <div className="flex gap-4 md:gap-6 pr-4 md:pr-6" aria-hidden="true">
+                    {photoMembers.map((member) => (
+                      <PhotoCard key={`b-${member.name}`} member={member} />
+                    ))}
+                  </div>
                 </div>
               </div>
-            </div>
 
-            <div className="flex flex-col gap-6 mt-12 md:mt-16 w-full pr-6 md:pr-10 lg:pr-[max(1.5rem,calc((100vw-1400px)/2+1.5rem))]">
-              {displayMembers.map((member, i) => (
-                <div key={`name-${i}`} className="flex flex-col">
-                  <h3 className="text-[#111111] font-medium text-[22px] md:text-[40px]" style={{ fontFamily: 'Switzer, sans-serif' }}>
-                    {member.name}
-                  </h3>
-                  <p className="text-[#888888] text-[16px] md:text-[26px] mt-1" style={{ fontFamily: 'Switzer, sans-serif' }}>
-                    {member.title}
-                  </p>
-                </div>
-              ))}
+              <div className="flex flex-col gap-6 mt-12 md:mt-16 w-full pr-6 md:pr-10 lg:pr-[max(1.5rem,calc((100vw-1400px)/2+1.5rem))] pb-8">
+                {displayMembers.map((member, i) => (
+                  <div key={`name-${i}`} className="flex flex-col">
+                    <h3 className="text-[#111111] font-medium text-[22px] md:text-[40px]" style={{ fontFamily: 'Switzer, sans-serif' }}>
+                      {member.name}
+                    </h3>
+                    <p className="text-[#888888] text-[16px] md:text-[26px] mt-1" style={{ fontFamily: 'Switzer, sans-serif' }}>
+                      {member.title}
+                    </p>
+                  </div>
+                ))}
+              </div>
             </div>
-
           </div>
 
         </div>
