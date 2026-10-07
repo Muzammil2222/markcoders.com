@@ -50,16 +50,17 @@ const ServiceShowcase = ({ previewImageRef, imageSrc, imageAlt = 'Showcase' }) =
   return (
     <section
       ref={sectionRef}
-      className="relative z-20 w-full flex items-center justify-center bg-[#030712] py-8 md:py-12 lg:py-0 lg:h-screen overflow-x-hidden"
+      className="relative z-20 w-full flex items-center justify-center bg-[#030712] py-8 md:py-12 lg:py-16 overflow-x-hidden"
     >
+      {/* Width-constrained only — full image shows, no aspect/height crop */}
       <div
         ref={targetImageContainerRef}
-        className="relative w-[90%] h-auto aspect-[4/5] sm:aspect-[16/10] lg:aspect-auto lg:w-[90%] lg:h-[90%] mx-auto overflow-hidden rounded-[20px] lg:rounded-[24px] bg-[#0A0D14]"
+        className="relative w-[90%] max-w-[1400px] mx-auto overflow-hidden rounded-[20px] lg:rounded-[24px] bg-[#0A0D14]"
       >
         <img
           src={imageSrc}
           alt={imageAlt}
-          className="absolute inset-0 w-full h-full object-cover"
+          className="block w-full h-auto"
           style={{ opacity: morphComplete ? 1 : 0 }}
           draggable={false}
         />

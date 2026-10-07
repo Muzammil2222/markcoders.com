@@ -40,7 +40,8 @@ const ServiceSection = ({ title, subtitle, accordionData, imageSrc, imageAlt, re
     </>
   );
 
-  const imageClassName = `relative w-full h-full lg:h-[800px] rounded-[24px] overflow-hidden mt-8 lg:mt-0 block ${
+  // Width fills the column; height follows the image so tall assets (e.g. UIUX) aren't cropped.
+  const imageClassName = `relative w-full rounded-[24px] overflow-hidden mt-8 lg:mt-0 block self-center ${
     reverse ? 'lg:col-start-1' : ''
   } ${to ? 'group cursor-pointer no-underline' : ''}`;
 
@@ -48,8 +49,8 @@ const ServiceSection = ({ title, subtitle, accordionData, imageSrc, imageAlt, re
     <img
       src={imageSrc}
       alt={imageAlt}
-      className={`w-full h-full object-cover rounded-[24px] transition-transform duration-500 ease-out ${
-        to ? 'group-hover:scale-105' : ''
+      className={`block w-full h-auto rounded-[24px] transition-transform duration-500 ease-out ${
+        to ? 'group-hover:scale-[1.03]' : ''
       }`}
     />
   );

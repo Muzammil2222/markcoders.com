@@ -4,11 +4,32 @@ import { Link, useLocation } from 'react-router-dom';
 import LOGO_SRC from '../assets/logo.png';
 import { getScrollY, getLenis, subscribeScroll } from '../lib/scrollBus';
 
+const SERVICE_LINKS = [
+  { label: 'UI/UX Design', to: '/services/ui-ux' },
+  { label: 'Web Development', to: '/services/web-development' },
+  { label: 'App Development', to: '/services/app-development' },
+  { label: 'CMS Development', to: '/services/cms-development' },
+  { label: 'Graphic Design', to: '/services/graphic-design' },
+  { label: 'API Integration', to: '/services/api-integration' },
+];
+
+const CASE_STUDY_LINKS = [
+  { label: 'Sauced', to: '/case-studies/sauced' },
+  { label: 'Project Atlas', to: '/case-studies/project-atlas' },
+  { label: 'Project Meridian', to: '/case-studies/project-meridian' },
+  { label: 'Project Vantage', to: '/case-studies/project-vantage' },
+  { label: 'Project Aura', to: '/case-studies/project-aura' },
+  { label: 'D-Pacific Distribution', to: '/case-studies/d-pacific-distribution' },
+  { label: 'Easylife Kitchens DQS', to: '/case-studies/easylife-kitchens-dqs' },
+  { label: 'ScanZilla', to: '/case-studies/scanzilla' },
+  { label: 'Project Nexus', to: '/case-studies/project-nexus' },
+];
+
 const NAV_LINKS = [
   { label: 'About Us', to: '/about' },
-  { label: 'Services', to: '/services' },
+  { label: 'Services', to: '/services', children: SERVICE_LINKS },
   { label: 'Portfolio', to: '/portfolio' },
-  { label: 'Case Studies', to: '/case-studies' },
+  { label: 'Case Studies', to: '/case-studies', children: CASE_STUDY_LINKS },
 ];
 
 const CALENDLY_URL = 'https://calendly.com/saarang-markcoders/30min';
@@ -33,15 +54,114 @@ const ArrowIcon = () => (
   </svg>
 );
 
+const ChevronIcon = ({ open = false }) => (
+  <svg
+    width="10"
+    height="10"
+    viewBox="0 0 12 12"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+    aria-hidden
+    className={`transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+      open ? 'rotate-180' : 'rotate-0'
+    }`}
+  >
+    <path
+      d="M2.5 4.5L6 8L9.5 4.5"
+      stroke="currentColor"
+      strokeWidth="1.6"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    />
+  </svg>
+);
+
+/** Desktop hover dropdown — closes when nav hides / forceClosed. */
+const NavDropdown = ({ item, isActive, open, onOpenChange, forceClosed }) => {
+  const active = isActive(item.to);
+  const show = open && !forceClosed;
+
+  return (
+    <div
+      className="relative shrink-0"
+      onMouseEnter={() => {
+        if (!forceClosed) onOpenChange(true);
+      }}
+      onMouseLeave={() => onOpenChange(false)}
+    >
+      <Link
+        to={item.to}
+        className={`inline-flex items-center gap-1.5 text-[13px] 2xl:text-[15px] font-medium tracking-wide whitespace-nowrap no-underline transition-colors duration-300 px-1 ${
+          active || show ? 'text-white' : 'text-white/70 hover:text-white'
+        }`}
+        onFocus={() => {
+          if (!forceClosed) onOpenChange(true);
+        }}
+        aria-expanded={show}
+        aria-haspopup="menu"
+      >
+        {item.label}
+        <span className={`opacity-70 transition-opacity duration-300 ${show || active ? 'opacity-100' : ''}`}>
+          <ChevronIcon open={show} />
+        </span>
+      </Link>
+
+      {/* Hover bridge + panel */}
+      <div
+        className={`absolute top-full left-1/2 -translate-x-1/2 pt-3 z-[70] transition-[opacity,visibility,transform] duration-250 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+          show
+            ? 'opacity-100 visible translate-y-0 pointer-events-auto'
+            : 'opacity-0 invisible translate-y-1 pointer-events-none'
+        }`}
+        aria-hidden={!show}
+      >
+        <div
+          role="menu"
+          className="min-w-[220px] max-w-[280px] rounded-[18px] border border-white/10 py-2 shadow-[0_16px_48px_rgba(0,0,0,0.45)]"
+          style={{ background: 'rgba(18, 18, 18, 0.96)' }}
+        >
+          {item.children.map((child) => {
+            const childActive = isActive(child.to);
+            return (
+              <Link
+                key={child.to}
+                to={child.to}
+                role="menuitem"
+                className={`block px-4 py-2.5 text-[13px] 2xl:text-[14px] font-medium no-underline transition-colors duration-200 whitespace-nowrap ${
+                  childActive
+                    ? 'text-white bg-white/10'
+                    : 'text-white/70 hover:text-white hover:bg-white/5'
+                }`}
+                onClick={() => onOpenChange(false)}
+              >
+                {child.label}
+              </Link>
+            );
+          })}
+        </div>
+      </div>
+    </div>
+  );
+};
+
 const Navbar = () => {
   const location = useLocation();
   const [hidden, setHidden] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [mobileOpenKey, setMobileOpenKey] = useState(null);
+  const [desktopOpenKey, setDesktopOpenKey] = useState(null);
 
-  // Close mobile menu on route change
+  // Close menus on route change
   useEffect(() => {
     setMenuOpen(false);
+    setMobileOpenKey(null);
+    setDesktopOpenKey(null);
   }, [location.pathname]);
+
+  // Drop open desktop menus whenever the nav hides on scroll
+  useEffect(() => {
+    if (hidden) setDesktopOpenKey(null);
+  }, [hidden]);
 
   // Hard-lock background scroll while the overlay is open (iOS + Lenis safe)
   useEffect(() => {
@@ -128,6 +248,7 @@ const Navbar = () => {
       if (isHidden || menuOpen) return;
       isHidden = true;
       setHidden(true);
+      setDesktopOpenKey(null);
     };
 
     const onScroll = (currentScrollY) => {
@@ -137,6 +258,11 @@ const Navbar = () => {
       requestAnimationFrame(() => {
         const y = typeof currentScrollY === 'number' ? currentScrollY : getScrollY();
         const delta = y - lastScrollY;
+
+        // Any meaningful scroll closes dropdowns so they can't float after the pill leaves.
+        if (Math.abs(delta) > 2) {
+          setDesktopOpenKey(null);
+        }
 
         if (y <= 40) {
           showNav();
@@ -158,18 +284,25 @@ const Navbar = () => {
     location.pathname === to ||
     (to !== '/' && !to.includes('#') && location.pathname.startsWith(to));
 
-  const closeMenu = () => setMenuOpen(false);
+  const closeMenu = () => {
+    setMenuOpen(false);
+    setMobileOpenKey(null);
+  };
   const toggleMenu = () => setMenuOpen((open) => !open);
 
   return createPortal(
     <>
       <nav
-        className={`fixed top-0 left-0 right-0 z-[60] flex justify-center pt-3 sm:pt-4 md:pt-5 px-3 sm:px-4 will-change-transform pointer-events-none transition-transform duration-[400ms] ease-[cubic-bezier(0.16,1,0.3,1)] ${
-          hidden && !menuOpen ? '-translate-y-[120%] pointer-events-none' : 'translate-y-0'
+        className={`fixed top-0 left-0 right-0 z-[60] flex justify-center pt-3 sm:pt-4 md:pt-5 px-3 sm:px-4 will-change-transform transition-transform duration-[400ms] ease-[cubic-bezier(0.16,1,0.3,1)] ${
+          hidden && !menuOpen
+            ? '-translate-y-[120%] pointer-events-none'
+            : 'translate-y-0 pointer-events-none'
         }`}
       >
         <div
-          className="pointer-events-auto w-[min(94vw,560px)] xl:w-[min(94vw,1080px)] rounded-full border border-white/10 shadow-[0_8px_32px_rgba(0,0,0,0.35)]"
+          className={`w-[min(94vw,560px)] xl:w-[min(94vw,1080px)] rounded-full border border-white/10 shadow-[0_8px_32px_rgba(0,0,0,0.35)] ${
+            hidden && !menuOpen ? 'pointer-events-none' : 'pointer-events-auto'
+          }`}
           style={{
             background: 'rgba(18, 18, 18, 0.92)',
           }}
@@ -190,19 +323,32 @@ const Navbar = () => {
             </Link>
 
             <div className="hidden xl:flex items-center justify-evenly flex-1 min-w-0 px-6 2xl:px-10">
-              {NAV_LINKS.map((item) => (
-                <Link
-                  key={item.label}
-                  to={item.to}
-                  className={`text-[13px] 2xl:text-[15px] font-medium tracking-wide whitespace-nowrap no-underline transition-colors duration-300 shrink-0 px-1 ${
-                    isActive(item.to)
-                      ? 'text-white'
-                      : 'text-white/70 hover:text-white'
-                  }`}
-                >
-                  {item.label}
-                </Link>
-              ))}
+              {NAV_LINKS.map((item) =>
+                item.children ? (
+                  <NavDropdown
+                    key={item.label}
+                    item={item}
+                    isActive={isActive}
+                    open={desktopOpenKey === item.label}
+                    onOpenChange={(next) =>
+                      setDesktopOpenKey(next ? item.label : null)
+                    }
+                    forceClosed={hidden}
+                  />
+                ) : (
+                  <Link
+                    key={item.label}
+                    to={item.to}
+                    className={`text-[13px] 2xl:text-[15px] font-medium tracking-wide whitespace-nowrap no-underline transition-colors duration-300 shrink-0 px-1 ${
+                      isActive(item.to)
+                        ? 'text-white'
+                        : 'text-white/70 hover:text-white'
+                    }`}
+                  >
+                    {item.label}
+                  </Link>
+                ),
+              )}
             </div>
 
             <div className="hidden xl:block shrink-0">
@@ -224,7 +370,6 @@ const Navbar = () => {
               aria-label={menuOpen ? 'Close menu' : 'Open menu'}
               aria-expanded={menuOpen}
             >
-              {/* Morphing hamburger → X (same 3 bars, CSS transforms) */}
               <span className="relative block h-[14px] w-5" aria-hidden>
                 <span
                   className={`absolute left-0 top-0 block h-0.5 w-5 origin-center rounded-full bg-white transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] ${
@@ -249,7 +394,7 @@ const Navbar = () => {
         </div>
       </nav>
 
-      {/* Full-screen mobile menu — outside the pill so rounded-full can't clip it */}
+      {/* Full-screen mobile menu */}
       <div
         className={`xl:hidden fixed inset-0 z-[55] bg-[#0a0a0a] overscroll-none transition-[opacity,visibility,transform] duration-400 ease-[cubic-bezier(0.16,1,0.3,1)] ${
           menuOpen
@@ -263,23 +408,77 @@ const Navbar = () => {
             data-menu-scroll
             className="flex flex-1 flex-col justify-start gap-0 min-h-0 overflow-y-auto overscroll-contain pt-2"
           >
-            {NAV_LINKS.map((item, i) => (
-              <Link
-                key={item.label}
-                to={item.to}
-                className={`block border-b border-white/10 py-3.5 sm:py-4 text-[clamp(1.6rem,7vw,2.5rem)] font-semibold leading-none tracking-tight no-underline transition-[color,transform,opacity] duration-400 ease-[cubic-bezier(0.16,1,0.3,1)] ${
-                  isActive(item.to) ? 'text-white' : 'text-white/55 hover:text-white'
-                } ${
-                  menuOpen
-                    ? 'translate-y-0 opacity-100'
-                    : 'translate-y-3 opacity-0'
-                }`}
-                style={{ transitionDelay: menuOpen ? `${80 + i * 55}ms` : '0ms' }}
-                onClick={closeMenu}
-              >
-                {item.label}
-              </Link>
-            ))}
+            {NAV_LINKS.map((item, i) => {
+              const hasChildren = Boolean(item.children?.length);
+              const expanded = mobileOpenKey === item.label;
+
+              return (
+                <div
+                  key={item.label}
+                  className={`border-b border-white/10 transition-[transform,opacity] duration-400 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+                    menuOpen
+                      ? 'translate-y-0 opacity-100'
+                      : 'translate-y-3 opacity-0'
+                  }`}
+                  style={{ transitionDelay: menuOpen ? `${80 + i * 55}ms` : '0ms' }}
+                >
+                  <div className="flex items-center gap-2">
+                    <Link
+                      to={item.to}
+                      className={`flex-1 py-3.5 sm:py-4 text-[clamp(1.6rem,7vw,2.5rem)] font-semibold leading-none tracking-tight no-underline transition-colors duration-300 ${
+                        isActive(item.to) ? 'text-white' : 'text-white/55 hover:text-white'
+                      }`}
+                      onClick={closeMenu}
+                    >
+                      {item.label}
+                    </Link>
+
+                    {hasChildren ? (
+                      <button
+                        type="button"
+                        className="flex items-center justify-center w-11 h-11 rounded-full text-white/70 hover:text-white hover:bg-white/5 bg-transparent border-none cursor-pointer"
+                        aria-label={`${expanded ? 'Collapse' : 'Expand'} ${item.label}`}
+                        aria-expanded={expanded}
+                        onClick={() =>
+                          setMobileOpenKey((key) => (key === item.label ? null : item.label))
+                        }
+                      >
+                        <ChevronIcon open={expanded} />
+                      </button>
+                    ) : null}
+                  </div>
+
+                  {hasChildren ? (
+                    <div
+                      className={`grid transition-[grid-template-rows,opacity] duration-350 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+                        expanded
+                          ? 'grid-rows-[1fr] opacity-100 pb-3'
+                          : 'grid-rows-[0fr] opacity-0'
+                      }`}
+                    >
+                      <div className="overflow-hidden min-h-0">
+                        <div className="flex flex-col gap-1 pl-1">
+                          {item.children.map((child) => (
+                            <Link
+                              key={child.to}
+                              to={child.to}
+                              className={`block py-2 text-[15px] sm:text-[16px] font-medium no-underline transition-colors duration-200 ${
+                                isActive(child.to)
+                                  ? 'text-[#25A9E0]'
+                                  : 'text-white/55 hover:text-white'
+                              }`}
+                              onClick={closeMenu}
+                            >
+                              {child.label}
+                            </Link>
+                          ))}
+                        </div>
+                      </div>
+                    </div>
+                  ) : null}
+                </div>
+              );
+            })}
           </nav>
 
           <a
@@ -298,7 +497,7 @@ const Navbar = () => {
         </div>
       </div>
     </>,
-    document.body
+    document.body,
   );
 };
 

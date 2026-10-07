@@ -252,7 +252,7 @@ const PortfolioCard = ({ item, index, setCardRef }) => {
     >
       <div
         ref={cardRef}
-        className="w-full h-[400px] sm:h-[513px] rounded-[32px] relative overflow-hidden bg-[#0A0D14] cursor-none"
+        className="w-full rounded-[32px] relative overflow-hidden bg-[#0A0D14] cursor-none"
         onMouseEnter={(e) => { setIsHovering(true); stopEvent(e); }}
         onMouseLeave={(e) => { setIsHovering(false); stopEvent(e); }}
         onMouseMove={handleMouseMove}
@@ -272,7 +272,7 @@ const PortfolioCard = ({ item, index, setCardRef }) => {
         <img
           src={item.src}
           alt={item.title}
-          className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+          className="block w-full h-auto transition-transform duration-700 group-hover:scale-[1.03]"
           loading="lazy"
           decoding="async"
         />

@@ -58,12 +58,13 @@ const AppDevelopmentSection = ({ previewImageRef, to }) => {
       ref={targetImageRef}
       src={appDevImg}
       alt="App Development"
-      className={`w-full h-full object-cover rounded-[24px] transition-transform duration-500 ease-out ${
-        to ? 'group-hover:scale-105' : ''
+      className={`block w-full h-auto rounded-[24px] transition-transform duration-500 ease-out ${
+        to ? 'group-hover:scale-[1.03]' : ''
       }`}
       style={{ opacity: morphComplete ? 1 : 0 }}
     />
   );
+
 
   return (
     <section ref={sectionRef} data-snap-section className="w-full py-24 md:py-32 px-6 md:px-10 lg:px-16 bg-[#030712] text-white overflow-hidden">
@@ -155,14 +156,14 @@ const AppDevelopmentSection = ({ previewImageRef, to }) => {
             ref={targetImageContainerRef}
             to={to}
             aria-label="View details: App Development"
-            className="relative w-full h-full lg:h-[800px] rounded-[24px] overflow-hidden mt-8 lg:mt-0 group cursor-pointer block no-underline"
+            className="relative w-full rounded-[24px] overflow-hidden mt-8 lg:mt-0 group cursor-pointer block no-underline self-center"
           >
             {imageInner}
           </Link>
         ) : (
           <div
             ref={targetImageContainerRef}
-            className="relative w-full h-full lg:h-[800px] rounded-[24px] overflow-hidden mt-8 lg:mt-0"
+            className="relative w-full rounded-[24px] overflow-hidden mt-8 lg:mt-0 self-center"
           >
             {imageInner}
           </div>

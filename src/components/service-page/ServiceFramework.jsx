@@ -210,8 +210,9 @@ const ServiceFramework = ({
         borderTopRightRadius: '24px',
       }}
     >
-      <div className="w-[90vw] mx-auto flex flex-col lg:flex-row justify-between items-start gap-10 lg:gap-12 pt-5 lg:pt-8 pb-24 md:pb-40">
-        <div ref={leftSlotRef} className="w-full lg:w-[min(553px,38%)] shrink-0">
+      <div className="w-[90vw] mx-auto flex flex-col lg:flex-row justify-between items-start gap-10 lg:gap-10 xl:gap-12 pt-5 lg:pt-8 pb-24 md:pb-40">
+        {/* Wider left column so "A framework that" doesn't wrap mid-phrase on mid/large screens */}
+        <div ref={leftSlotRef} className="w-full lg:w-[min(680px,50%)] shrink-0">
           <div ref={leftRef} className="flex flex-col gap-8 md:gap-10">
             <h2
               className="md:hidden flex flex-col w-full"
@@ -236,15 +237,14 @@ const ServiceFramework = ({
               style={{
                 fontFamily: 'Switzer, sans-serif',
                 fontWeight: 500,
-                fontSize: 'clamp(36px, 5vw, 72px)',
-                lineHeight: '1.06',
+                fontSize: 'clamp(34px, 4.2vw, 68px)',
+                lineHeight: '1.08',
                 letterSpacing: 'clamp(-1.5px, -0.25vw, -3.4px)',
                 color: '#00060B',
               }}
             >
-              {headingLine1}
-              <br />
-              {headingLine2}
+              <span className="block whitespace-nowrap">{headingLine1}</span>
+              <span className="block whitespace-nowrap">{headingLine2}</span>
             </h2>
 
             <a

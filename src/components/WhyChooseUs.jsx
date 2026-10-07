@@ -39,17 +39,44 @@ const cards = [
 
 const Card = ({ card }) => (
   <div
-    className="group/card w-[280px] md:w-[320px] lg:w-[380px] h-[400px] md:h-[450px] shrink-0 rounded-[24px] p-8 md:p-10 flex flex-col justify-between transition-all duration-500 bg-[#151515] hover:bg-[#1B75BB] hover:-translate-y-2"
+    className="group/card w-[300px] md:w-[360px] lg:w-[420px] h-[340px] md:h-[280px] lg:h-[300px] shrink-0 rounded-[28px] px-7 py-6 md:px-9 md:py-7 flex flex-col justify-between text-left transition-all duration-500 bg-[#151515] hover:bg-[#1B75BB] hover:-translate-y-1.5"
   >
     <div>
-      <h3 className="text-white text-[28px] md:text-[32px] font-medium mb-2" style={{ fontFamily: 'Switzer, sans-serif' }}>
+      <h3
+        className="text-white font-bold mb-1.5 md:mb-2 tracking-tight"
+        style={{
+          fontFamily: 'Switzer, sans-serif',
+          fontSize: 'clamp(42px, 4.5vw, 64px)',
+          lineHeight: 1,
+          letterSpacing: '-0.04em',
+          fontWeight: 700,
+        }}
+      >
         {card.title}
       </h3>
-      <p className="text-[#888888] group-hover/card:text-white/90 transition-colors duration-300 text-[16px] md:text-[18px]" style={{ fontFamily: 'Switzer, sans-serif' }}>
+      <p
+        className="text-[#25A9E0] group-hover/card:text-white transition-colors duration-300 font-semibold"
+        style={{
+          fontFamily: 'Switzer, sans-serif',
+          fontSize: 'clamp(16px, 1.6vw, 22px)',
+          lineHeight: 1.25,
+          letterSpacing: '-0.02em',
+          fontWeight: 600,
+        }}
+      >
         {card.subtitle}
       </p>
     </div>
-    <p className="text-[#888888] group-hover/card:text-white/90 transition-colors duration-300 text-[16px] md:text-[18px] leading-[1.5] max-w-[280px]" style={{ fontFamily: 'Switzer, sans-serif' }}>
+    <p
+      className="text-white/85 group-hover/card:text-white transition-colors duration-300 font-medium max-w-[340px]"
+      style={{
+        fontFamily: 'Switzer, sans-serif',
+        fontSize: 'clamp(14px, 1.35vw, 18px)',
+        lineHeight: 1.4,
+        letterSpacing: '-0.01em',
+        fontWeight: 500,
+      }}
+    >
       {card.desc}
     </p>
   </div>

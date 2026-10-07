@@ -136,7 +136,7 @@ function Home() {
                 <LazySection minHeight={900}>
                     <WhatWeDo />
                 </LazySection>
-                <LazySection minHeight={800}>
+                <LazySection minHeight={800} pinSafe>
                     <ToolsSection />
                 </LazySection>
                 <LazySection minHeight={900}>

@@ -119,7 +119,7 @@ const ProjectsGrid = ({ previewImageRef }) => {
           <div
             key={i}
             ref={(el) => setCardRef(el, i)}
-            className="w-full max-w-[661.02px] h-[520px] sm:h-[650px] lg:h-[804px] rounded-[32px] relative overflow-hidden group cursor-pointer bg-[#0A0D14] will-change-transform origin-center"
+            className="w-full max-w-[661.02px] rounded-[32px] relative overflow-hidden group cursor-pointer bg-[#0A0D14] will-change-transform origin-center"
             onClick={() => {
               if (item.link) {
                 if (item.link.startsWith('http')) {
@@ -134,7 +134,7 @@ const ProjectsGrid = ({ previewImageRef }) => {
               ref={i === 0 ? card1ImageRef : null}
               src={item.src}
               alt={item.alt}
-              className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 z-50 relative will-change-transform opacity-100 origin-center"
+              className="block w-full h-auto transition-transform duration-700 group-hover:scale-[1.03] will-change-transform origin-center"
               loading="lazy"
               decoding="async"
               draggable={false}
