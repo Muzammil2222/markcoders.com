@@ -37,7 +37,13 @@ const photoMembers = baseMembers.filter((m) => m.imgBw);
 
 const PhotoCard = ({ member }) => {
   const cardClass =
-    'group relative w-[140px] md:w-[180px] lg:w-[205px] h-[190px] md:h-[240px] lg:h-[282px] rounded-[15px] overflow-hidden shrink-0 block no-underline cursor-pointer';
+    'group relative w-[140px] md:w-[180px] lg:w-[205px] h-[190px] md:h-[240px] lg:h-[282px] rounded-[15px] overflow-hidden shrink-0 block no-underline cursor-grab select-none';
+
+  const blockNativeDrag = (e) => {
+    e.preventDefault();
+  };
+
+  const imgStyle = { WebkitUserDrag: 'none' };
 
   const content = (
     <>
@@ -46,8 +52,10 @@ const PhotoCard = ({ member }) => {
         alt={member.name}
         loading="lazy"
         decoding="async"
-        className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+        className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105 pointer-events-none"
         draggable={false}
+        onDragStart={blockNativeDrag}
+        style={imgStyle}
       />
       <img
         src={member.imgColor}
@@ -55,8 +63,10 @@ const PhotoCard = ({ member }) => {
         aria-hidden="true"
         loading="lazy"
         decoding="async"
-        className="absolute inset-0 w-full h-full object-cover opacity-0 group-hover:opacity-100 transition-opacity duration-500 group-hover:scale-105"
+        className="absolute inset-0 w-full h-full object-cover opacity-0 group-hover:opacity-100 transition-opacity duration-500 group-hover:scale-105 pointer-events-none"
         draggable={false}
+        onDragStart={blockNativeDrag}
+        style={imgStyle}
       />
       <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-400 pointer-events-none" />
       <div className="absolute inset-x-0 bottom-0 p-3 md:p-4 translate-y-2 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-400 pointer-events-none">
@@ -84,13 +94,19 @@ const PhotoCard = ({ member }) => {
         rel="noopener noreferrer"
         aria-label={`${member.name} — ${member.title} on LinkedIn`}
         className={cardClass}
+        draggable={false}
+        onDragStart={blockNativeDrag}
       >
         {content}
       </a>
     );
   }
 
-  return <div className={cardClass}>{content}</div>;
+  return (
+    <div className={cardClass} draggable={false} onDragStart={blockNativeDrag}>
+      {content}
+    </div>
+  );
 };
 
 const TeamSection = ({ roundedTop = false }) => {
@@ -206,16 +222,22 @@ const TeamSection = ({ roundedTop = false }) => {
     };
   }, []);
 
-  // Auto-marquee (same pattern as WhyChooseUs) — not page-scroll scrub
+  // Auto-marquee + drag (same as WhyChooseUs — works on mobile and desktop)
   useEffect(() => {
     const track = trackRef.current;
     if (!track) return;
 
     let x = 0;
     let rafId = 0;
+    let pointerActive = false;
     let hoverPaused = false;
+    let startClientX = 0;
+    let lastClientX = 0;
+    let activePointerId = null;
+    let didDrag = false;
+    let captured = false;
+    const DRAG_THRESHOLD = 8;
 
-    // scrollWidth forces layout, so measure once rather than every frame.
     let half = 0;
     let speed = 0.6;
     const measure = () => {
@@ -234,14 +256,16 @@ const TeamSection = ({ roundedTop = false }) => {
       return val;
     };
 
-    // Don't animate a marquee nobody can see.
+    const apply = () => gsap.set(track, { x });
+
     let onScreen = true;
     const tick = () => {
       rafId = 0;
       if (!onScreen) return;
-      if (!hoverPaused) {
+      // Pause auto-scroll while pointer is down or hovering
+      if (!pointerActive && !hoverPaused) {
         x = wrap(x - speed);
-        gsap.set(track, { x });
+        apply();
       }
       rafId = requestAnimationFrame(tick);
     };
@@ -258,18 +282,103 @@ const TeamSection = ({ roundedTop = false }) => {
     io.observe(track);
     start();
 
-    const onEnter = () => { hoverPaused = true; };
-    const onLeave = () => { hoverPaused = false; };
+    const onPointerDown = (e) => {
+      if (e.button != null && e.button !== 0) return;
+      pointerActive = true;
+      didDrag = false;
+      captured = false;
+      activePointerId = e.pointerId;
+      startClientX = e.clientX;
+      lastClientX = e.clientX;
+      // Don't capture yet — so a simple click still hits the LinkedIn <a>
+    };
 
+    const onPointerMove = (e) => {
+      if (!pointerActive || e.pointerId !== activePointerId) return;
+
+      if (!didDrag) {
+        if (Math.abs(e.clientX - startClientX) < DRAG_THRESHOLD) return;
+        didDrag = true;
+        lastClientX = e.clientX;
+        try {
+          track.setPointerCapture?.(e.pointerId);
+          captured = true;
+        } catch {
+          /* ignore */
+        }
+        track.classList.add('cursor-grabbing');
+        track.classList.remove('cursor-grab');
+        return;
+      }
+
+      const dx = e.clientX - lastClientX;
+      lastClientX = e.clientX;
+      if (dx === 0) return;
+      x = wrap(x + dx);
+      apply();
+      e.preventDefault();
+    };
+
+    const endDrag = (e) => {
+      if (activePointerId != null && e.pointerId !== activePointerId) return;
+      pointerActive = false;
+      activePointerId = null;
+      track.classList.add('cursor-grab');
+      track.classList.remove('cursor-grabbing');
+      if (captured) {
+        try {
+          track.releasePointerCapture?.(e.pointerId);
+        } catch {
+          /* already released */
+        }
+      }
+      captured = false;
+      // didDrag cleared on next click handler or next pointerdown
+    };
+
+    // Block link navigation only after a real drag
+    const onClickCapture = (e) => {
+      if (!didDrag) return;
+      e.preventDefault();
+      e.stopPropagation();
+      didDrag = false;
+    };
+
+    const onDragStart = (e) => {
+      e.preventDefault();
+    };
+
+    const onEnter = () => { hoverPaused = true; };
+    const onLeave = () => {
+      hoverPaused = false;
+      if (!pointerActive) {
+        track.classList.add('cursor-grab');
+        track.classList.remove('cursor-grabbing');
+      }
+    };
+
+    track.classList.add('cursor-grab');
+    track.addEventListener('pointerdown', onPointerDown);
+    track.addEventListener('pointermove', onPointerMove, { passive: false });
+    track.addEventListener('pointerup', endDrag);
+    track.addEventListener('pointercancel', endDrag);
     track.addEventListener('pointerenter', onEnter);
     track.addEventListener('pointerleave', onLeave);
+    track.addEventListener('click', onClickCapture, true);
+    track.addEventListener('dragstart', onDragStart, true);
 
     return () => {
       if (rafId) cancelAnimationFrame(rafId);
       io.disconnect();
       ro.disconnect();
+      track.removeEventListener('pointerdown', onPointerDown);
+      track.removeEventListener('pointermove', onPointerMove);
+      track.removeEventListener('pointerup', endDrag);
+      track.removeEventListener('pointercancel', endDrag);
       track.removeEventListener('pointerenter', onEnter);
       track.removeEventListener('pointerleave', onLeave);
+      track.removeEventListener('click', onClickCapture, true);
+      track.removeEventListener('dragstart', onDragStart, true);
     };
   }, []);
 
@@ -302,10 +411,16 @@ const TeamSection = ({ roundedTop = false }) => {
 
         <h2
           ref={headingRef}
-          className="text-[#111111] font-medium text-center mb-16 md:mb-24 lg:mb-10 will-change-transform px-6 shrink-0"
-          style={{ fontFamily: 'Switzer, sans-serif', fontSize: 'clamp(48px, 7vw, 91px)', letterSpacing: '-2px' }}
+          className="text-[#111111] font-medium mb-16 md:mb-24 lg:mb-10 will-change-transform px-6 shrink-0 w-full max-w-[1100px] mx-auto"
+          style={{
+            fontFamily: 'Switzer, sans-serif',
+            fontSize: 'clamp(48px, 7vw, 91px)',
+            letterSpacing: '-2px',
+            lineHeight: 1.05,
+          }}
         >
-          Meet the Team Behind MarkCoders
+          <span className="block w-full text-left whitespace-nowrap">Meet The Team</span>
+          <span className="block w-full text-right whitespace-nowrap">Behind MarkCoders</span>
         </h2>
 
         <div className="w-full grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-0 items-start lg:flex-1 lg:min-h-0">
@@ -330,7 +445,8 @@ const TeamSection = ({ roundedTop = false }) => {
               <div className="w-full overflow-hidden">
                 <div
                   ref={trackRef}
-                  className="flex w-max will-change-transform"
+                  className="flex w-max cursor-grab select-none touch-pan-y will-change-transform"
+                  style={{ touchAction: 'pan-y' }}
                 >
                   <div className="flex gap-4 md:gap-6 pr-4 md:pr-6">
                     {photoMembers.map((member) => (

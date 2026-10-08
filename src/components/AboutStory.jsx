@@ -7,33 +7,78 @@ import teamColor from '../assets/team-color.jpg';
 
 gsap.registerPlugin(ScrollTrigger);
 
+const PHASE1_END = 'top 25%';
+// Phase 2 starts 30px after the story text ends
+const PHASE2_START = 'bottom+=30 70%';
+const PHASE2_END = 'bottom+=30 15%';
+
 const AboutStory = ({ previewImageRef }) => {
   const sectionRef = useRef(null);
-  const targetImageContainerRef = useRef(null);
-  const targetImageRef = useRef(null);
+  const phase1Ref = useRef(null);
+  const phase2Ref = useRef(null);
   const paragraphRef = useRef(null);
   const headingRef = useRef(null);
   const statsRef = useRef(null);
-  const [morphComplete, setMorphComplete] = useState(false);
+  const [phase1Complete, setPhase1Complete] = useState(false);
+  const [phase2Complete, setPhase2Complete] = useState(false);
+  const [isDesktop, setIsDesktop] = useState(false);
 
   useEffect(() => {
-    if (!previewImageRef?.current || !targetImageContainerRef.current || !sectionRef.current) return;
+    const mq = window.matchMedia('(min-width: 1024px)');
+    const sync = () => setIsDesktop(mq.matches);
+    sync();
+    mq.addEventListener('change', sync);
+    return () => mq.removeEventListener('change', sync);
+  }, []);
+
+  // Phase 1: hero preview → top-right image
+  useEffect(() => {
+    if (!previewImageRef?.current || !phase1Ref.current || !sectionRef.current) return;
 
     return createImageMorph({
       heroImg: previewImageRef.current,
-      targetEl: targetImageContainerRef.current,
+      targetEl: phase1Ref.current,
       triggerEl: sectionRef.current,
       cloneClass: 'about-morph-clone',
       src: teamBw,
       alt: 'Team',
       start: 'top 95%',
-      end: 'top 25%',
+      end: PHASE1_END,
       scrub: 0.3,
       startRadius: 15,
-      endRadius: 20,
-      onCompleteChange: setMorphComplete,
+      endRadius: 8,
+      objectFit: 'contain',
+      onCompleteChange: setPhase1Complete,
     });
   }, [previewImageRef]);
+
+  // Phase 2: top-right → bottom-left (slightly larger), after text + 30px
+  useEffect(() => {
+    const textEl = paragraphRef.current;
+    const fromEl = phase1Ref.current;
+    const toEl = phase2Ref.current;
+    if (!textEl || !fromEl || !toEl || !isDesktop) {
+      setPhase2Complete(false);
+      return undefined;
+    }
+
+    return createImageMorph({
+      heroImg: fromEl,
+      targetEl: toEl,
+      triggerEl: textEl,
+      cloneClass: 'about-morph-clone-p2',
+      src: teamBw,
+      alt: 'Team',
+      start: PHASE2_START,
+      end: PHASE2_END,
+      scrub: 0.35,
+      startRadius: 20,
+      endRadius: 8,
+      delay: 350,
+      objectFit: 'contain',
+      onCompleteChange: setPhase2Complete,
+    });
+  }, [isDesktop]);
 
   // Entrance Animations
   useEffect(() => {
@@ -129,6 +174,31 @@ const AboutStory = ({ previewImageRef }) => {
     ));
   };
 
+  const renderTeamImages = (visible) => (
+    <>
+      <img
+        src={teamBw}
+        alt="Team"
+        className="absolute inset-0 w-full h-full object-contain object-center rounded-[8px]"
+        style={{ opacity: visible ? 1 : 0 }}
+      />
+      <img
+        src={teamColor}
+        alt=""
+        aria-hidden="true"
+        className={`absolute inset-0 w-full h-full object-contain object-center rounded-[8px] transition-opacity duration-500 ${
+          visible
+            ? 'opacity-0 group-hover:opacity-100'
+            : 'opacity-0 pointer-events-none'
+        }`}
+      />
+    </>
+  );
+
+  // Desktop: show on right until phase 2 finishes; mobile: stay on right
+  const showPhase1Image = phase1Complete && (!isDesktop || !phase2Complete);
+  const showPhase2Image = isDesktop && phase2Complete;
+
   return (
     <section
       ref={sectionRef}
@@ -137,7 +207,6 @@ const AboutStory = ({ previewImageRef }) => {
     >
       <div className="max-w-[1400px] mx-auto w-full">
 
-        {/* Heading — mobile: Right-left-concept (3 lines: left / center / right) */}
         <h2
           ref={headingRef}
           className="font-medium will-change-transform text-white mb-12 sm:mb-16 md:mb-24 w-full"
@@ -146,7 +215,6 @@ const AboutStory = ({ previewImageRef }) => {
             letterSpacing: 'clamp(-1px, -0.25vw, -3.4px)',
           }}
         >
-          {/* Mobile staircase — exactly 3 lines, size shrinks to fit */}
           <span
             className="flex flex-col w-full md:hidden"
             style={{
@@ -162,7 +230,6 @@ const AboutStory = ({ previewImageRef }) => {
               Where are We Going.
             </span>
           </span>
-          {/* Desktop two-line with design indent */}
           <span
             className="hidden md:block"
             style={{
@@ -175,107 +242,92 @@ const AboutStory = ({ previewImageRef }) => {
           </span>
         </h2>
 
-        {/* Two-column layout */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-20">
+        {/* Top row: story copy | phase 1 image */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-x-16 lg:gap-x-20 gap-y-12">
+          <p
+            ref={paragraphRef}
+            className="max-w-[507px] font-medium text-left lg:self-start"
+            style={{
+              fontFamily: 'Switzer, sans-serif',
+              fontSize: 'clamp(18px, 2.5vw, 26px)',
+              lineHeight: 'clamp(28px, 3vw, 36px)',
+              letterSpacing: '-1px'
+            }}
+          >
+            {renderAnimText(textPart1, "text-white")}
+            {' '}
+            {renderAnimText(textPart2, "text-[#888888]")}
+          </p>
 
-          {/* Left Column */}
-          <div className="flex flex-col">
-            <p
-              ref={paragraphRef}
-              className="max-w-[507px] font-medium text-left"
-              style={{
-                fontFamily: 'Switzer, sans-serif',
-                fontSize: 'clamp(18px, 2.5vw, 26px)',
-                lineHeight: 'clamp(28px, 3vw, 36px)',
-                letterSpacing: '-1px'
-              }}
-            >
-              {renderAnimText(textPart1, "text-white")}
-              {' '}
-              {renderAnimText(textPart2, "text-[#888888]")}
-            </p>
+          <div
+            ref={phase1Ref}
+            className="group w-full aspect-[16/10] rounded-[8px] overflow-hidden relative bg-transparent lg:self-start"
+          >
+            {renderTeamImages(showPhase1Image)}
+          </div>
+        </div>
+
+        {/*
+          Bottom row — image + stats share one stretched container so the
+          photo fills the left “red box”, centered beside Team / Reach / Work.
+        */}
+        <div className="mt-12 md:mt-14 lg:mt-16 grid grid-cols-1 lg:grid-cols-2 gap-x-16 lg:gap-x-20 gap-y-10 lg:items-stretch">
+          <div
+            ref={phase2Ref}
+            className="group relative hidden lg:flex w-full h-full min-h-full items-center justify-center overflow-hidden bg-transparent rounded-[8px]"
+          >
+            {renderTeamImages(showPhase2Image)}
           </div>
 
-          {/* Right Column */}
-          <div className="flex flex-col gap-12">
-            {/* Target Image Container */}
-            <div
-              ref={targetImageContainerRef}
-              className="group w-full aspect-[16/10] rounded-[20px] overflow-hidden relative bg-[#0A0D14]"
-            >
-              <img
-                ref={targetImageRef}
-                src={teamBw}
-                alt="Team"
-                className="absolute inset-0 w-full h-full object-cover"
-                style={{ opacity: morphComplete ? 1 : 0 }}
-              />
-              <img
-                src={teamColor}
-                alt=""
-                aria-hidden="true"
-                className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-500 ${
-                  morphComplete
-                    ? 'opacity-0 group-hover:opacity-100'
-                    : 'opacity-0 pointer-events-none'
-                }`}
-              />
+          <div ref={statsRef} className="flex flex-col justify-center">
+            <div className="stat-row flex flex-col md:flex-row md:items-start gap-6 md:gap-10 py-8 border-b border-[#F5F5F5] will-change-transform">
+              <h4
+                className="w-[170px] shrink-0 font-medium text-white"
+                style={{ fontFamily: 'Switzer, sans-serif', fontSize: 'clamp(22px, 2.5vw, 30px)', letterSpacing: '-1.4px' }}
+              >
+                The Team
+              </h4>
+              <p
+                className="text-white/40 font-medium max-w-[445px]"
+                style={{ fontFamily: 'Switzer, sans-serif', fontSize: 'clamp(18px, 2vw, 26px)', lineHeight: 'clamp(26px, 3vw, 36px)', letterSpacing: '-1px' }}
+              >
+                35+ specialists across project management, UI/UX, engineering, mobile
+                development, QA, SEO and hosting
+              </p>
             </div>
 
-            {/* Stats List */}
-            <div ref={statsRef} className="flex flex-col mt-4">
+            <div className="stat-row flex flex-col md:flex-row md:items-start gap-6 md:gap-10 py-8 border-b border-[#F5F5F5] will-change-transform">
+              <h4
+                className="w-[170px] shrink-0 font-medium text-white"
+                style={{ fontFamily: 'Switzer, sans-serif', fontSize: 'clamp(22px, 2.5vw, 30px)', letterSpacing: '-1.4px' }}
+              >
+                The Reach
+              </h4>
+              <p
+                className="text-white/40 font-medium max-w-[445px]"
+                style={{ fontFamily: 'Switzer, sans-serif', fontSize: 'clamp(18px, 2vw, 26px)', lineHeight: 'clamp(26px, 3vw, 36px)', letterSpacing: '-1px' }}
+              >
+                Clients across 28 countries, supporting startups and established
+                businesses in diverse global markets.
+              </p>
+            </div>
 
-              <div className="stat-row flex flex-col md:flex-row md:items-start gap-6 md:gap-10 py-8 border-b border-[#F5F5F5] will-change-transform">
-                <h4
-                  className="w-[170px] shrink-0 font-medium text-white"
-                  style={{ fontFamily: 'Switzer, sans-serif', fontSize: 'clamp(22px, 2.5vw, 30px)', letterSpacing: '-1.4px' }}
-                >
-                  The Team
-                </h4>
-                <p
-                  className="text-white/40 font-medium max-w-[445px]"
-                  style={{ fontFamily: 'Switzer, sans-serif', fontSize: 'clamp(18px, 2vw, 26px)', lineHeight: 'clamp(26px, 3vw, 36px)', letterSpacing: '-1px' }}
-                >
-                 35+ specialists across project management, UI/UX, engineering, mobile
-                 development, QA, SEO and hosting
-                </p>
-              </div>
-
-              <div className="stat-row flex flex-col md:flex-row md:items-start gap-6 md:gap-10 py-8 border-b border-[#F5F5F5] will-change-transform">
-                <h4
-                  className="w-[170px] shrink-0 font-medium text-white"
-                  style={{ fontFamily: 'Switzer, sans-serif', fontSize: 'clamp(22px, 2.5vw, 30px)', letterSpacing: '-1.4px' }}
-                >
-                  The Reach
-                </h4>
-                <p
-                  className="text-white/40 font-medium max-w-[445px]"
-                  style={{ fontFamily: 'Switzer, sans-serif', fontSize: 'clamp(18px, 2vw, 26px)', lineHeight: 'clamp(26px, 3vw, 36px)', letterSpacing: '-1px' }}
-                >
-                  Clients across 28 countries, supporting startups and established
-                  businesses in diverse global markets.
-                </p>
-              </div>
-
-              <div className="stat-row flex flex-col md:flex-row md:items-start gap-6 md:gap-10 py-8 border-b border-[#F5F5F5] will-change-transform">
-                <h4
-                  className="w-[170px] shrink-0 font-medium text-white"
-                  style={{ fontFamily: 'Switzer, sans-serif', fontSize: 'clamp(22px, 2.5vw, 30px)', letterSpacing: '-1.4px' }}
-                >
-                  The Work
-                </h4>
-                <p
-                  className="text-white/40 font-medium max-w-[445px]"
-                  style={{ fontFamily: 'Switzer, sans-serif', fontSize: 'clamp(18px, 2vw, 26px)', lineHeight: 'clamp(26px, 3vw, 36px)', letterSpacing: '-1px' }}
-                >
-                  300+ websites and 70+ applications delivered across industries and
-                  business models.
-                </p>
-              </div>
-
+            <div className="stat-row flex flex-col md:flex-row md:items-start gap-6 md:gap-10 py-8 border-b border-[#F5F5F5] will-change-transform">
+              <h4
+                className="w-[170px] shrink-0 font-medium text-white"
+                style={{ fontFamily: 'Switzer, sans-serif', fontSize: 'clamp(22px, 2.5vw, 30px)', letterSpacing: '-1.4px' }}
+              >
+                The Work
+              </h4>
+              <p
+                className="text-white/40 font-medium max-w-[445px]"
+                style={{ fontFamily: 'Switzer, sans-serif', fontSize: 'clamp(18px, 2vw, 26px)', lineHeight: 'clamp(26px, 3vw, 36px)', letterSpacing: '-1px' }}
+              >
+                300+ websites and 70+ applications delivered across industries and
+                business models.
+              </p>
             </div>
           </div>
-
         </div>
 
       </div>

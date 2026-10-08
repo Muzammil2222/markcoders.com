@@ -30,6 +30,7 @@ export function createImageMorph({
   endRadius = 32,
   onCompleteChange,
   delay = 300,
+  objectFit = 'cover',
 }) {
   if (!heroImg || !targetEl || !triggerEl || !src) {
     return () => {}
@@ -178,7 +179,7 @@ export function createImageMorph({
       margin: 0;
       padding: 0;
       border: 0;
-      object-fit: cover;
+      object-fit: ${objectFit};
       object-position: center;
       pointer-events: none;
       user-select: none;

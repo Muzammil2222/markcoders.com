@@ -179,6 +179,11 @@
   color: #1877f2;
 }
 
+.footer__social-link--whatsapp:hover .footer__social-icon,
+.footer__social-link--whatsapp:focus-visible .footer__social-icon {
+  color: #25d366;
+}
+
 .footer__contact-link--phone:hover .footer__social-icon,
 .footer__contact-link--phone:focus-visible .footer__social-icon {
   color: #22c55e;
