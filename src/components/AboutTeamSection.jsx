@@ -411,11 +411,11 @@ const TeamSection = ({ roundedTop = false }) => {
 
         <h2
           ref={headingRef}
-          className="text-[#111111] font-medium mb-16 md:mb-24 lg:mb-10 will-change-transform px-6 shrink-0 w-full max-w-[1100px] mx-auto"
+          className="text-[#111111] font-medium mb-16 md:mb-24 lg:mb-10 will-change-transform px-5 sm:px-6 shrink-0 w-full max-w-[1100px] mx-auto overflow-x-clip"
           style={{
             fontFamily: 'Switzer, sans-serif',
-            fontSize: 'clamp(48px, 7vw, 91px)',
-            letterSpacing: '-2px',
+            fontSize: 'clamp(26px, 8.2vw, 91px)',
+            letterSpacing: '-0.04em',
             lineHeight: 1.05,
           }}
         >

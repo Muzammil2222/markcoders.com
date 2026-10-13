@@ -81,8 +81,9 @@ const AboutAndVideo = () => {
       if (paraElement) {
         paraElement.innerHTML = '';
 
+        // Desktop-only first-line indent; mobile lines share one left edge
         const spacer = document.createElement('span');
-        spacer.className = 'inline-block w-8 sm:w-12 md:w-16';
+        spacer.className = 'hidden md:inline-block md:w-16';
         spacer.setAttribute('aria-hidden', 'true');
         paraElement.appendChild(spacer);
 
@@ -123,6 +124,14 @@ const AboutAndVideo = () => {
             }
             paraElement.appendChild(wordSpan);
           });
+
+          // Mobile: label sits on its own line above the body
+          if (seg.isBold) {
+            const lineBreak = document.createElement('span');
+            lineBreak.className = 'block md:hidden h-2';
+            lineBreak.setAttribute('aria-hidden', 'true');
+            paraElement.appendChild(lineBreak);
+          }
         });
 
         gsap.to(animTargets, {
@@ -219,7 +228,7 @@ const AboutAndVideo = () => {
         {/* Large Statement Heading */}
         <h3
           ref={headingRef}
-          className="text-white text-left max-w-[1300px] mb-20 md:mb-28"
+          className="text-white text-center md:text-left max-w-[1300px] mb-20 md:mb-28 mx-auto md:mx-0"
           style={{
             fontFamily: 'Switzer, sans-serif',
             fontWeight: 500,
@@ -228,17 +237,17 @@ const AboutAndVideo = () => {
             letterSpacing: '-0.035em',
           }}
         >
-          <span className="inline-block w-12 sm:w-20 md:w-28 lg:w-36" aria-hidden="true" />
+          <span className="hidden md:inline-block w-12 sm:w-20 md:w-28 lg:w-36" aria-hidden="true" />
           We turn ambitious ideas into scalable digital products businesses rely on.
         </h3>
 
         {/* Bottom Split Description Grid */}
         <div className="flex flex-col lg:flex-row items-start justify-between gap-12 lg:gap-16">
           {/* Left Column: About Paragraph & CTA Button */}
-          <div className="w-full lg:max-w-[740px] flex flex-col gap-10">
+          <div className="w-full lg:max-w-[740px] flex flex-col gap-10 items-start px-4 sm:px-0">
             <div
               ref={paragraphRef}
-              className="text-left text-[#9ca3af]"
+              className="w-full text-left text-[#9ca3af]"
               style={{
                 fontFamily: 'Switzer, sans-serif',
                 fontWeight: 500,
@@ -247,8 +256,10 @@ const AboutAndVideo = () => {
                 letterSpacing: '-0.02em',
               }}
             >
-              <span className="inline-block w-8 sm:w-12 md:w-16" aria-hidden="true" />
-              <strong className="text-white font-bold">About us.</strong> MarkCoders is a custom software development company helping businesses plan, design and build web applications, mobile apps, eCommerce platforms and digital products. We combine strategy, UI/UX, engineering and quality assurance to deliver reliable solutions from concept to launch.
+              <span className="hidden md:inline-block md:w-16" aria-hidden="true" />
+              <strong className="block md:inline text-white font-bold mb-2 md:mb-0">About us:</strong>
+              {' '}
+              MarkCoders is a custom software development company helping businesses plan, design and build web applications, mobile apps, eCommerce platforms and digital products. We combine strategy, UI/UX, engineering and quality assurance to deliver reliable solutions from concept to launch.
             </div>
 
             {/* Figma Pixel-Perfect Button */}

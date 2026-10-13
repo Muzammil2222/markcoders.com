@@ -291,7 +291,7 @@ const ToolsSection = () => {
       <div className="max-w-[1200px] mx-auto px-6 md:px-10 lg:px-12">
         {/* —— Part 1: Technology & tools (unchanged) —— */}
         <div className="flex flex-col mb-24 md:mb-32">
-          <div className="overflow-hidden mb-6 md:mb-8">
+          <div className="overflow-hidden mb-6 md:mb-8 text-center md:text-left">
             <h2
               className="tools-heading font-medium tracking-tight leading-[1.05] pb-[0.12em]"
               style={{
@@ -305,7 +305,7 @@ const ToolsSection = () => {
           </div>
 
           <div
-            className="flex flex-wrap items-end justify-center gap-[12px] md:gap-[23px] my-2 relative z-20 h-[80px] md:h-[120px]"
+            className="flex flex-wrap items-end justify-center gap-x-[12px] gap-y-4 md:gap-[23px] my-2 relative z-10 min-h-[72px] md:h-[120px] pb-4 md:pb-0"
             onMouseLeave={() => setHoveredIndex(null)}
           >
             {tools.map((tool, index) => {
@@ -327,7 +327,7 @@ const ToolsSection = () => {
               return (
                 <div
                   key={tool.name}
-                  className="tool-icon relative group flex flex-col items-center justify-end h-full"
+                  className="tool-icon relative group flex flex-col items-center justify-end md:h-full"
                   onMouseEnter={() => setHoveredIndex(index)}
                 >
                   <div
@@ -372,9 +372,9 @@ const ToolsSection = () => {
             })}
           </div>
 
-          <div className="overflow-hidden flex justify-end w-full mt-6 md:mt-8">
+          <div className="relative z-0 overflow-hidden flex justify-center md:justify-end w-full mt-10 md:mt-8">
             <h2
-              className="tools-heading font-medium tracking-tight leading-[1.05] pb-[0.12em]"
+              className="tools-heading font-medium tracking-tight leading-[1.05] pb-[0.12em] text-center md:text-left"
               style={{
                 fontFamily: 'Switzer, sans-serif',
                 fontSize: 'clamp(56px, 9vw, 110px)',

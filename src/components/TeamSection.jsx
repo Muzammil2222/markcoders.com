@@ -222,17 +222,17 @@ const TeamSection = ({ roundedTop = false }) => {
     >
       <div className="max-w-[1400px] mx-auto px-6 md:px-10 lg:px-12">
 
-        {/* Heading */}
-        <div className="flex flex-col mb-20 md:mb-32 max-w-[800px] mx-auto">
+        {/* Heading — 2 lines (centered on mobile, staggered on md+) */}
+        <div className="flex flex-col mb-20 md:mb-32 max-w-[800px] mx-auto items-center md:items-stretch text-center md:text-left">
           <h2
-            className="team-heading font-medium tracking-[-0.04em] leading-[1.1]"
-            style={{ fontFamily: 'Switzer, sans-serif', fontSize: 'clamp(48px, 7vw, 84px)' }}
+            className="team-heading font-medium tracking-[-0.04em] leading-[1.1] whitespace-nowrap"
+            style={{ fontFamily: 'Switzer, sans-serif', fontSize: 'clamp(28px, 8.5vw, 84px)' }}
           >
             An Ambitious Team
           </h2>
           <h2
-            className="team-heading font-medium tracking-[-0.04em] leading-[1.1] self-end md:pr-12 mt-2 md:mt-4"
-            style={{ fontFamily: 'Switzer, sans-serif', fontSize: 'clamp(48px, 7vw, 84px)' }}
+            className="team-heading font-medium tracking-[-0.04em] leading-[1.1] whitespace-nowrap self-center md:self-end md:pr-12 mt-2 md:mt-4"
+            style={{ fontFamily: 'Switzer, sans-serif', fontSize: 'clamp(28px, 8.5vw, 84px)' }}
           >
             For Your Vision.
           </h2>
