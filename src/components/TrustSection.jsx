@@ -40,6 +40,14 @@ const TrustSection = () => {
   const activeIndexRef = useRef(0);
   const timerRef = useRef(null);
   const isAnimatingRef = useRef(false);
+  const dragRef = useRef({
+    pointerId: null,
+    startX: 0,
+    startY: 0,
+    lastX: 0,
+    dragging: false,
+    locked: false,
+  });
 
   useEffect(() => {
     const section = sectionRef.current;
@@ -221,6 +229,62 @@ const TrustSection = () => {
     startAutoplay();
   };
 
+  const onPointerDown = (e) => {
+    // Mobile / coarse pointer only — desktop keeps click + arrows
+    if (typeof window !== 'undefined' && !window.matchMedia('(pointer: coarse)').matches) {
+      return;
+    }
+    if (e.button != null && e.button !== 0) return;
+    // Don't steal clicks from dots / arrows
+    if (e.target.closest('button, a')) return;
+
+    const d = dragRef.current;
+    d.pointerId = e.pointerId;
+    d.startX = e.clientX;
+    d.startY = e.clientY;
+    d.lastX = e.clientX;
+    d.dragging = false;
+    d.locked = false;
+    clearInterval(timerRef.current);
+    e.currentTarget.setPointerCapture?.(e.pointerId);
+  };
+
+  const onPointerMove = (e) => {
+    const d = dragRef.current;
+    if (d.pointerId !== e.pointerId) return;
+    const dx = e.clientX - d.startX;
+    const dy = e.clientY - d.startY;
+    if (!d.locked) {
+      if (Math.abs(dx) < 8 && Math.abs(dy) < 8) return;
+      d.locked = Math.abs(dx) >= Math.abs(dy);
+      if (!d.locked) return;
+      d.dragging = true;
+    }
+    if (!d.dragging) return;
+    d.lastX = e.clientX;
+    e.preventDefault();
+  };
+
+  const endDrag = (e) => {
+    const d = dragRef.current;
+    if (d.pointerId != null && e.pointerId !== d.pointerId) return;
+    const dx = d.lastX - d.startX;
+    if (d.dragging && Math.abs(dx) > 40) {
+      if (dx < 0) handleNext();
+      else handlePrev();
+    } else {
+      startAutoplay();
+    }
+    d.pointerId = null;
+    d.dragging = false;
+    d.locked = false;
+    try {
+      e.currentTarget.releasePointerCapture?.(e.pointerId);
+    } catch {
+      /* already released */
+    }
+  };
+
   const current = testimonials[activeIndex];
 
   return (
@@ -312,14 +376,19 @@ const TrustSection = () => {
             </div>
           </div>
 
-          {/* ── Right: Testimonial slider (dark) ── */}
+          {/* ── Right: Testimonial slider (dark) — swipeable on mobile ── */}
           <div
-            className="relative w-full lg:flex-1 min-w-0 min-h-0 sm:min-h-[360px] md:min-h-[400px] flex flex-col overflow-x-clip"
+            className="relative w-full lg:flex-1 min-w-0 min-h-0 sm:min-h-[360px] md:min-h-[400px] flex flex-col overflow-x-clip touch-pan-y select-none"
             style={{
               backgroundColor: '#151515',
               borderRadius: '20px',
               padding: 'clamp(20px, 3.5vw, 36px)',
+              cursor: 'grab',
             }}
+            onPointerDown={onPointerDown}
+            onPointerMove={onPointerMove}
+            onPointerUp={endDrag}
+            onPointerCancel={endDrag}
           >
             {/* Main content: avatar + text — grow with content on mobile (no inner y-scroll) */}
             <div className="relative flex-1 min-h-0 sm:min-h-[230px] md:min-h-[250px] overflow-x-clip">

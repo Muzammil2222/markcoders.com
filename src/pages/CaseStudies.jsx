@@ -166,9 +166,20 @@ const CaseStudies = () => {
         {/* Grid Section */}
         <section className="relative z-0 w-full bg-[#030712] pb-20 sm:pb-28">
           <div className="px-5 sm:px-10 lg:px-16 max-w-[1600px] mx-auto">
-            <div className="grid w-full gap-[20px] sm:gap-12 md:grid-cols-2 md:gap-x-10 md:gap-y-14">
-              {filteredStudies.map((study, index) => (
-                <article key={study.id} className={`group cursor-pointer ${index % 2 === 0 ? 'md:translate-y-16 lg:translate-y-24' : ''}`}>
+            <div className="grid w-full gap-10 sm:gap-12 md:grid-cols-2 md:gap-x-10 md:gap-y-14">
+              {filteredStudies.map((study, index) => {
+                const isLast = index === filteredStudies.length - 1;
+                return (
+                <article
+                  key={study.id}
+                  className={`group cursor-pointer ${
+                    index % 2 === 0 ? 'md:translate-y-16 lg:translate-y-24' : ''
+                  } ${
+                    isLast
+                      ? ''
+                      : 'max-md:border-b max-md:border-white/25 max-md:pb-10'
+                  }`}
+                >
                   <div className="relative overflow-hidden rounded-2xl bg-[#0A0A0A] sm:rounded-[1.75rem] aspect-[4/3]">
                     {/* Hover Overlay Desktop */}
                     <div className="absolute inset-0 hidden flex-col justify-between bg-black/80 p-8 sm:p-10 lg:flex lg:p-12 opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-20">
@@ -201,7 +212,8 @@ const CaseStudies = () => {
                     </Link>
                   </div>
                 </article>
-              ))}
+                );
+              })}
             </div>
           </div>
         </section>

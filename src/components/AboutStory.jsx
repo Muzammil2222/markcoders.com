@@ -246,7 +246,7 @@ const AboutStory = ({ previewImageRef }) => {
             </span>
             <span className="block w-full text-center whitespace-nowrap">&</span>
             <span className="block w-full text-right whitespace-nowrap">
-              Where are We Going.
+              Where Are We Going.
             </span>
           </span>
           <span

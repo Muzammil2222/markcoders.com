@@ -39,10 +39,10 @@ const cards = [
 
 const Card = ({ card }) => (
   <div
-    className="group/card w-[210px] md:w-[360px] lg:w-[420px] h-[238px] md:h-[280px] lg:h-[300px] shrink-0 rounded-[20px] md:rounded-[28px] px-5 py-4 md:px-9 md:py-7 flex flex-col text-left transition-all duration-500 bg-[#151515] hover:bg-[#1B75BB] hover:-translate-y-1.5"
+    className="group/card w-[210px] md:w-[360px] lg:w-[420px] h-[200px] md:h-[240px] lg:h-[260px] shrink-0 rounded-[20px] md:rounded-[28px] px-5 py-4 md:px-9 md:py-6 flex flex-col justify-around text-left transition-all duration-500 bg-[#151515] hover:bg-[#1B75BB] hover:-translate-y-1.5"
   >
     <h3
-      className="text-white mb-1 md:mb-2 tracking-tight"
+      className="text-white tracking-tight"
       style={{
         fontFamily: 'Switzer, sans-serif',
         fontSize: 'clamp(32px, 8vw, 64px)',
@@ -54,7 +54,7 @@ const Card = ({ card }) => (
       {card.title}
     </h3>
     <p
-      className="text-[#25A9E0] group-hover/card:text-white transition-colors duration-300 font-semibold mb-2 md:mb-3"
+      className="text-[#25A9E0] group-hover/card:text-white transition-colors duration-300 font-semibold"
       style={{
         fontFamily: 'Switzer, sans-serif',
         fontSize: 'clamp(14px, 3.5vw, 22px)',
