@@ -5,7 +5,7 @@ import Footer from '../components/Footer';
 import TrustSection from '../components/TrustSection';
 import WorkAndPlaySection from '../components/WorkAndPlaySection';
 import TeamSection from '../components/TeamSection.jsx';
-import PageHero from '../components/landing/PageHero';
+import PageHero, { HERO_SECTION_CLASS, HERO_INNER_CLASS } from '../components/landing/PageHero';
 import BlueWaves from '../components/BlueWaves';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -370,7 +370,7 @@ function Portfolio() {
       <Navbar />
       <main>
         {/* Banner Section with PageHero */}
-        <section data-snap-section className="relative min-h-[100svh] flex flex-col justify-between pt-28 pb-12 px-6 md:px-10 lg:px-16 overflow-visible z-10">
+        <section data-snap-section className={HERO_SECTION_CLASS}>
           <div className="absolute inset-0 z-0 pointer-events-none opacity-80">
             <BlueWaves color={[0.0, 0.37, 0.97]} level={0.42} />
           </div>
@@ -387,14 +387,14 @@ function Portfolio() {
             }}
           />
 
-          <div className="relative z-10 w-full flex-1 flex flex-col">
+          <div className={HERO_INNER_CLASS}>
             <PageHero
               title="Portfolio"
               subtitle="We've successfully delivered a wide range of projects, helping brands grow and thrive."
               layout="split"
               spread
               showDot
-              className="flex-1"
+              className="md:flex-1"
             >
               <OurWorkCard
                 tagline={featured.tagline}

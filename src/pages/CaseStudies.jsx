@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
-import PageHero from '../components/landing/PageHero';
+import PageHero, { HERO_SECTION_CLASS, HERO_INNER_CLASS } from '../components/landing/PageHero';
 import TrustSection from '../components/TrustSection';
 import WorkAndPlaySection from '../components/WorkAndPlaySection';
 import TeamSection from '../components/TeamSection.jsx';
@@ -114,18 +114,15 @@ const FILTERS = ['All', 'Websites', 'Mobile Apps', 'Web Apps'];
 
 const CaseStudiesHero = () => {
   return (
-    <section
-      data-snap-section
-      className="relative flex flex-col pt-28 pb-0 px-6 md:px-10 lg:px-16 overflow-visible z-10"
-    >
-      <div className="relative z-10 w-full flex flex-col">
+    <section data-snap-section className={`${HERO_SECTION_CLASS} !pb-0 md:!pb-12`}>
+      <div className={HERO_INNER_CLASS}>
         <PageHero
           title="Case Studies"
           subtitle="We work with innovators of all sizes, from startups to industry leaders, to create exceptional products and drive meaningful change."
           layout="split"
+          spread
           showDot
-          titleClassName="!mb-0 md:!mb-12 lg:!mb-16"
-          splitFooterClassName="mt-2 md:mt-8 lg:mt-12"
+          className="md:flex-1"
         />
       </div>
     </section>
@@ -198,16 +195,22 @@ const CaseStudies = () => {
                     <img src={study.image} alt={study.title} className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
                   </div>
                   
-                  {/* Text Mobile/Tablet */}
-                  <div className="mt-4 px-0.5 sm:mt-5 sm:px-1">
+                  {/* Text — mobile: equal margin under image + above CTA */}
+                  <div className="mt-5 px-0.5 sm:mt-5 sm:px-1">
                     <h3 className="text-xl font-bold tracking-tight text-white sm:text-2xl">
-                      {study.title} {study.highlight}
+                      {study.title}{' '}
+                      <span className="text-[#25a9e0]">{study.highlight}</span>
                     </h3>
-                    <p className="mt-1 text-sm text-white/55 sm:mt-1.5 sm:text-base">{study.tags}</p>
+                    <p className="mt-1 text-sm text-white/55 sm:mt-1.5 sm:text-base">
+                      {study.tags}
+                    </p>
                     <p className="mt-2 line-clamp-3 text-base leading-relaxed text-white/70 lg:hidden">
                       {study.description}
                     </p>
-                    <Link className="mt-3 inline-flex items-center rounded-full bg-white px-4 py-2.5 text-sm font-semibold text-black transition-colors hover:bg-[#25a9e0] hover:text-white lg:hidden" to={study.link}>
+                    <Link
+                      className="mt-5 inline-flex items-center rounded-full bg-white px-4 py-2.5 text-sm font-semibold text-black transition-colors hover:bg-[#25a9e0] hover:text-white lg:hidden"
+                      to={study.link}
+                    >
                       View Case Study
                     </Link>
                   </div>

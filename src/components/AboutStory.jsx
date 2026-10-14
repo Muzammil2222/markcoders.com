@@ -226,9 +226,11 @@ const AboutStory = ({ previewImageRef }) => {
     >
       <div className="max-w-[1400px] mx-auto w-full">
 
+        {/* Mobile: exact 20px between heading and “Founded in 2020” */}
+        <div className="flex flex-col gap-[40px] md:gap-10 lg:gap-24 w-full">
         <h2
           ref={headingRef}
-          className="font-medium will-change-transform text-white mb-5 sm:mb-10 md:mb-24 w-full"
+          className="font-medium will-change-transform text-white mb-0 w-full"
           style={{
             fontFamily: 'Switzer, sans-serif',
             letterSpacing: 'clamp(-1px, -0.25vw, -3.4px)',
@@ -265,7 +267,7 @@ const AboutStory = ({ previewImageRef }) => {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-x-16 lg:gap-x-20 gap-y-5 lg:gap-y-12">
           <p
             ref={paragraphRef}
-            className="max-w-[507px] font-medium text-left lg:self-start"
+            className="max-w-[507px] font-medium text-left lg:self-start mt-0"
             style={{
               fontFamily: 'Switzer, sans-serif',
               fontSize: 'clamp(18px, 2.5vw, 26px)',
@@ -284,6 +286,7 @@ const AboutStory = ({ previewImageRef }) => {
           >
             {renderTeamImages(showPhase1Image)}
           </div>
+        </div>
         </div>
 
         {/*

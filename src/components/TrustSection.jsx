@@ -6,6 +6,8 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 gsap.registerPlugin(ScrollTrigger);
 
 const SLIDE_INTERVAL_MS = 4500;
+/** Horizontal gap between testimonial slides while dragging (px) */
+const SLIDE_GAP_PX = 28;
 
 const testimonials = [
   {
@@ -35,7 +37,8 @@ const TrustSection = () => {
   const bgFadeRef = useRef(null);
   const headingRef = useRef(null);
   const cardsRef = useRef(null);
-  const slideContentRef = useRef(null);
+  const viewportRef = useRef(null);
+  const trackRef = useRef(null);
   const [activeIndex, setActiveIndex] = useState(0);
   const activeIndexRef = useRef(0);
   const timerRef = useRef(null);
@@ -45,8 +48,11 @@ const TrustSection = () => {
     startX: 0,
     startY: 0,
     lastX: 0,
+    lastT: 0,
+    velocity: 0,
     dragging: false,
     locked: false,
+    originX: 0,
   });
 
   useEffect(() => {
@@ -156,44 +162,36 @@ const TrustSection = () => {
     return () => ctx.revert();
   }, []);
 
-  const goToSlide = (nextIndex, direction = 1) => {
-    if (
-      nextIndex === activeIndexRef.current ||
-      !slideContentRef.current ||
-      isAnimatingRef.current
-    ) {
+  // One step = viewport width + gap between slides
+  const slideWidth = () => (viewportRef.current?.offsetWidth || 1) + SLIDE_GAP_PX;
+
+  const trackXForIndex = (index) => -index * slideWidth();
+
+  const goToSlide = (nextIndex, { animate = true } = {}) => {
+    const n = testimonials.length;
+    const clamped = ((nextIndex % n) + n) % n;
+    const track = trackRef.current;
+    if (!track) return;
+
+    activeIndexRef.current = clamped;
+    setActiveIndex(clamped);
+    const x = trackXForIndex(clamped);
+
+    if (!animate) {
+      gsap.set(track, { x, force3D: true });
+      isAnimatingRef.current = false;
       return;
     }
 
     isAnimatingRef.current = true;
-    const el = slideContentRef.current;
-    const dir = direction >= 0 ? 1 : -1;
-
-    gsap.to(el, {
-      autoAlpha: 0,
-      xPercent: -12 * dir,
-      duration: 0.28,
-      ease: 'power2.in',
+    gsap.to(track, {
+      x,
+      duration: 0.5,
+      ease: 'power3.out',
       force3D: true,
-      overwrite: 'auto',
+      overwrite: true,
       onComplete: () => {
-        activeIndexRef.current = nextIndex;
-        setActiveIndex(nextIndex);
-        gsap.fromTo(
-          el,
-          { autoAlpha: 0, xPercent: 12 * dir },
-          {
-            autoAlpha: 1,
-            xPercent: 0,
-            duration: 0.35,
-            ease: 'power2.out',
-            force3D: true,
-            overwrite: 'auto',
-            onComplete: () => {
-              isAnimatingRef.current = false;
-            },
-          }
-        );
+        isAnimatingRef.current = false;
       },
     });
   };
@@ -201,50 +199,66 @@ const TrustSection = () => {
   const startAutoplay = () => {
     clearInterval(timerRef.current);
     timerRef.current = setInterval(() => {
-      goToSlide((activeIndexRef.current + 1) % testimonials.length, 1);
+      if (dragRef.current.dragging || isAnimatingRef.current) return;
+      const from = activeIndexRef.current;
+      const to = (from + 1) % testimonials.length;
+      // Wrap last → first without scrubbing the whole track backward
+      goToSlide(to, { animate: from !== testimonials.length - 1 });
     }, SLIDE_INTERVAL_MS);
   };
 
   useEffect(() => {
     startAutoplay();
-    return () => clearInterval(timerRef.current);
+    const onResize = () => goToSlide(activeIndexRef.current, { animate: false });
+    window.addEventListener('resize', onResize);
+    return () => {
+      clearInterval(timerRef.current);
+      window.removeEventListener('resize', onResize);
+    };
   }, []);
 
   const handleDotClick = (i) => {
-    const dir = i > activeIndexRef.current ? 1 : -1;
-    goToSlide(i, dir);
+    goToSlide(i);
     startAutoplay();
   };
 
   const handlePrev = () => {
-    const prev =
-      (activeIndexRef.current - 1 + testimonials.length) % testimonials.length;
-    goToSlide(prev, -1);
+    const from = activeIndexRef.current;
+    const to = (from - 1 + testimonials.length) % testimonials.length;
+    goToSlide(to, { animate: !(from === 0 && to === testimonials.length - 1) });
     startAutoplay();
   };
 
   const handleNext = () => {
-    const next = (activeIndexRef.current + 1) % testimonials.length;
-    goToSlide(next, 1);
+    const from = activeIndexRef.current;
+    const to = (from + 1) % testimonials.length;
+    goToSlide(to, { animate: !(from === testimonials.length - 1 && to === 0) });
     startAutoplay();
   };
 
   const onPointerDown = (e) => {
-    // Mobile / coarse pointer only — desktop keeps click + arrows
     if (typeof window !== 'undefined' && !window.matchMedia('(pointer: coarse)').matches) {
       return;
     }
     if (e.button != null && e.button !== 0) return;
-    // Don't steal clicks from dots / arrows
     if (e.target.closest('button, a')) return;
+
+    const track = trackRef.current;
+    if (!track) return;
+
+    gsap.killTweensOf(track);
+    isAnimatingRef.current = false;
 
     const d = dragRef.current;
     d.pointerId = e.pointerId;
     d.startX = e.clientX;
     d.startY = e.clientY;
     d.lastX = e.clientX;
+    d.lastT = performance.now();
+    d.velocity = 0;
     d.dragging = false;
     d.locked = false;
+    d.originX = trackXForIndex(activeIndexRef.current);
     clearInterval(timerRef.current);
     e.currentTarget.setPointerCapture?.(e.pointerId);
   };
@@ -261,31 +275,62 @@ const TrustSection = () => {
       d.dragging = true;
     }
     if (!d.dragging) return;
+
+    const now = performance.now();
+    const dt = Math.max(1, now - d.lastT);
+    d.velocity = ((e.clientX - d.lastX) / dt) * 16; // ~px per frame
     d.lastX = e.clientX;
+    d.lastT = now;
+
+    // Follow the finger — can hold mid-way between slides (Reels-style)
+    const w = slideWidth();
+    const n = testimonials.length;
+    let x = d.originX + dx;
+    const minX = -(n - 1) * w;
+    const maxX = 0;
+    if (x > maxX) x = maxX + (x - maxX) * 0.35;
+    else if (x < minX) x = minX + (x - minX) * 0.35;
+
+    gsap.set(trackRef.current, { x, force3D: true });
     e.preventDefault();
   };
 
   const endDrag = (e) => {
     const d = dragRef.current;
     if (d.pointerId != null && e.pointerId !== d.pointerId) return;
-    const dx = d.lastX - d.startX;
-    if (d.dragging && Math.abs(dx) > 40) {
-      if (dx < 0) handleNext();
-      else handlePrev();
+
+    if (d.dragging) {
+      const w = slideWidth();
+      const dx = d.lastX - d.startX;
+      const projected = -(d.originX + dx) / w; // fractional index under finger
+      let target = Math.round(projected);
+
+      // Fling / velocity bias like Reels
+      if (Math.abs(d.velocity) > 0.8) {
+        target = d.velocity < 0 ? Math.ceil(projected) : Math.floor(projected);
+      } else if (Math.abs(dx) > w * 0.18) {
+        target = dx < 0 ? activeIndexRef.current + 1 : activeIndexRef.current - 1;
+      } else {
+        target = activeIndexRef.current;
+      }
+
+      target = Math.max(0, Math.min(testimonials.length - 1, target));
+      goToSlide(target);
+      startAutoplay();
     } else {
       startAutoplay();
     }
+
     d.pointerId = null;
     d.dragging = false;
     d.locked = false;
+    d.velocity = 0;
     try {
       e.currentTarget.releasePointerCapture?.(e.pointerId);
     } catch {
       /* already released */
     }
   };
-
-  const current = testimonials[activeIndex];
 
   return (
     <section
@@ -390,59 +435,72 @@ const TrustSection = () => {
             onPointerUp={endDrag}
             onPointerCancel={endDrag}
           >
-            {/* Main content: avatar + text — grow with content on mobile (no inner y-scroll) */}
-            <div className="relative flex-1 min-h-0 sm:min-h-[230px] md:min-h-[250px] overflow-x-clip">
+            {/* Horizontal track — drag follows finger mid-slide (Reels-style) */}
+            <div
+              ref={viewportRef}
+              className="relative flex-1 min-h-0 sm:min-h-[230px] md:min-h-[250px] overflow-hidden"
+            >
               <div
-                ref={slideContentRef}
-                className="flex h-full w-full flex-col sm:flex-row items-center sm:items-stretch gap-4 sm:gap-6 md:gap-8 min-w-0 will-change-transform"
-                style={{ backfaceVisibility: 'hidden' }}
+                ref={trackRef}
+                className="flex h-full w-full will-change-transform"
+                style={{
+                  backfaceVisibility: 'hidden',
+                  touchAction: 'pan-y',
+                  gap: SLIDE_GAP_PX,
+                }}
               >
-                {/* Letter avatar */}
-                <div className="shrink-0 flex items-center justify-center">
+                {testimonials.map((item) => (
                   <div
-                    className="rounded-full border border-white/10 flex items-center justify-center select-none"
-                    style={{
-                      width: 'clamp(88px, 22vw, 168px)',
-                      height: 'clamp(88px, 22vw, 168px)',
-                      backgroundColor: '#1B75BB',
-                      fontFamily: 'Switzer, sans-serif',
-                      fontWeight: 600,
-                      fontSize: 'clamp(36px, 7vw, 64px)',
-                      color: '#ffffff',
-                      letterSpacing: '-0.02em',
-                    }}
-                    aria-hidden
+                    key={item.name}
+                    className="flex h-full w-full shrink-0 flex-col sm:flex-row items-center sm:items-stretch gap-4 sm:gap-6 md:gap-8 min-w-0 px-0 box-border"
+                    style={{ width: '100%', minWidth: '100%', maxWidth: '100%' }}
                   >
-                    {current.name.charAt(0).toUpperCase()}
-                  </div>
-                </div>
+                    <div className="shrink-0 flex items-center justify-center">
+                      <div
+                        className="rounded-full border border-white/10 flex items-center justify-center select-none"
+                        style={{
+                          width: 'clamp(88px, 22vw, 168px)',
+                          height: 'clamp(88px, 22vw, 168px)',
+                          backgroundColor: '#1B75BB',
+                          fontFamily: 'Switzer, sans-serif',
+                          fontWeight: 600,
+                          fontSize: 'clamp(36px, 7vw, 64px)',
+                          color: '#ffffff',
+                          letterSpacing: '-0.02em',
+                        }}
+                        aria-hidden
+                      >
+                        {item.name.charAt(0).toUpperCase()}
+                      </div>
+                    </div>
 
-                {/* Quote text panel — transparent bg */}
-                <div className="flex-1 min-w-0 flex flex-col justify-center w-full bg-transparent px-0 py-1 sm:py-2">
-                  <p
-                    className="text-white/90 font-normal break-words"
-                    style={{
-                      fontFamily: 'Switzer, sans-serif',
-                      fontSize: 'clamp(15px, 2.2vw, 24px)',
-                      lineHeight: 1.55,
-                      letterSpacing: '-0.01em',
-                    }}
-                  >
-                    {current.quote}
-                  </p>
-                  <div className="mt-4 sm:mt-6 min-w-0">
-                    <p
-                      className="text-white font-medium truncate"
-                      style={{
-                        fontFamily: 'Switzer, sans-serif',
-                        fontSize: 'clamp(14px, 1.5vw, 16px)',
-                        lineHeight: 1.3,
-                      }}
-                    >
-                      {current.name}
-                    </p>
+                    <div className="flex-1 min-w-0 flex flex-col justify-center w-full bg-transparent px-0 py-1 sm:py-2">
+                      <p
+                        className="text-white/90 font-normal break-words"
+                        style={{
+                          fontFamily: 'Switzer, sans-serif',
+                          fontSize: 'clamp(15px, 2.2vw, 24px)',
+                          lineHeight: 1.55,
+                          letterSpacing: '-0.01em',
+                        }}
+                      >
+                        {item.quote}
+                      </p>
+                      <div className="mt-4 sm:mt-6 min-w-0">
+                        <p
+                          className="text-white font-medium truncate"
+                          style={{
+                            fontFamily: 'Switzer, sans-serif',
+                            fontSize: 'clamp(14px, 1.5vw, 16px)',
+                            lineHeight: 1.3,
+                          }}
+                        >
+                          {item.name}
+                        </p>
+                      </div>
+                    </div>
                   </div>
-                </div>
+                ))}
               </div>
             </div>
 

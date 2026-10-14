@@ -3,19 +3,28 @@ import AnimatedHeroTitle from './AnimatedHeroTitle';
 /** Shared hero typography — keep every page hero on the same tokens. */
 export const HERO_TITLE_SIZE = 'clamp(48px, 12vw, 180px)';
 export const HERO_TITLE_CLASS = '!tracking-[-1.4px] my-auto';
+/** Shared hero subtitle — same size/weight on Home, Services, About, etc. */
 export const HERO_SUBTITLE_CLASS =
-  'text-[24px] sm:text-[28px] lg:!text-[35px] leading-[1.2] font-[500] tracking-[-1px] text-white/90 text-left';
+  'text-[24px] sm:text-[28px] lg:!text-[35px] leading-[1.2] font-semibold tracking-[-1px] text-white text-left';
 export const HERO_SUBTITLE_CONTAINER = 'max-w-xl lg:max-w-2xl';
 export const HERO_SUBTITLE_STYLE = {
   fontFamily: 'Switzer, sans-serif',
-  fontWeight: 500,
+  fontWeight: 600,
   letterSpacing: '-1px',
   verticalAlign: 'middle',
 };
 
+/** Mobile-first section shell — same on Home, About, Services, Portfolio, etc. */
+export const HERO_SECTION_CLASS =
+  'relative min-h-0 md:min-h-[100svh] flex flex-col justify-start md:justify-between pt-24 pb-6 md:pt-28 md:pb-12 px-5 sm:px-6 md:px-10 lg:px-16 overflow-visible z-10';
+export const HERO_INNER_CLASS = 'relative z-10 w-full md:flex-1 flex flex-col';
+
 /**
  * Landing hero — content paints immediately (no GSAP on critical path).
  * Soft CSS motion only for the accent dot / footer float.
+ *
+ * Mobile standard (all pages): title top-left → tight gap → subtitle (+ optional card).
+ * Desktop: spread keeps title top / footer bottom when `spread` is set.
  */
 const PageHero = ({
   title,
@@ -40,8 +49,10 @@ const PageHero = ({
 }) => {
   const isCenter = align === 'center';
   const isSplit = layout === 'split';
-  // Home/About: no hero card on mobile — pack title + subtitle tight (desktop keeps spread)
-  const compactMobile = hideChildrenOnMobile;
+  // All spread heroes share the same compact mobile packing (Home/About standard)
+  const compactMobile = spread;
+  // Portfolio / Services / etc. — 40px between subtitle and hero card on mobile
+  const cardOnMobile = Boolean(children) && !hideChildrenOnMobile;
 
   const subtitleEl = subtitle && (
     <p
@@ -65,7 +76,7 @@ const PageHero = ({
 
   return (
     <section
-      className={`relative overflow-visible ${spread ? 'flex flex-col flex-1' : ''} ${className}`}
+      className={`relative overflow-visible ${spread ? 'flex flex-col md:flex-1' : ''} ${className}`}
     >
       <div
         className={`w-full max-w-[1400px] mr-auto relative z-10 ${
@@ -91,7 +102,9 @@ const PageHero = ({
 
         {isSplit ? (
           <div
-            className={`w-full flex flex-col md:flex-row items-start md:items-center justify-between gap-4 md:gap-12 ${
+            className={`w-full flex flex-col md:flex-row items-start md:items-center justify-between ${
+              cardOnMobile ? 'gap-[40px] md:gap-12' : 'gap-4 md:gap-12'
+            } ${
               splitFooterClassName ||
               (spread
                 ? compactMobile
@@ -102,7 +115,9 @@ const PageHero = ({
           >
             <div
               className={`flex flex-col gap-4 md:gap-6 text-left ${subtitleContainerClassName} ${
-                compactMobile ? 'mb-6 md:mb-0 max-w-[min(100%,22rem)] md:max-w-xl' : ''
+                compactMobile
+                  ? `${hideChildrenOnMobile ? 'mb-6 md:mb-0' : 'mb-0'} max-w-xl`
+                  : ''
               }`}
             >
               {dotEl}

@@ -1,4 +1,4 @@
-import PageHero from './landing/PageHero';
+import PageHero, { HERO_SECTION_CLASS, HERO_INNER_CLASS } from './landing/PageHero';
 import BlueWaves from './BlueWaves';
 import appDevImg from '../assets/services/AppDevelopment-BC7DxIEZ.webp';
 
@@ -109,7 +109,7 @@ const ServiceCard = ({ imageRef }) => (
 
 const ServicesHero = ({ previewImageRef }) => {
   return (
-    <section data-snap-section className="relative min-h-[100svh] flex flex-col justify-between pt-28 pb-12 px-6 md:px-10 lg:px-16 overflow-visible z-10">
+    <section data-snap-section className={HERO_SECTION_CLASS}>
       <div className="absolute inset-0 z-0 pointer-events-none opacity-80">
         <BlueWaves color={[0.0, 0.37, 0.97]} level={0.42} />
       </div>
@@ -131,14 +131,14 @@ const ServicesHero = ({ previewImageRef }) => {
             'radial-gradient(circle at 50% 35%, rgba(26, 122, 248, 0.15) 0%, transparent 65%)',
         }}
       />
-      <div className="relative z-10 w-full flex-1 flex flex-col">
+      <div className={HERO_INNER_CLASS}>
         <PageHero
           title="Services"
           subtitle="From apps and websites to CMS platforms, user experience, brand design, and automated workflows, we bring every part of your digital project together under one roof."
           layout="split"
           spread
           showDot
-          className="flex-1"
+          className="md:flex-1"
         >
           <ServiceCard imageRef={previewImageRef} />
         </PageHero>
