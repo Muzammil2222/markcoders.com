@@ -229,7 +229,7 @@ const TrustSection = () => {
       data-snap-section
       // overflow-x:hidden computes overflow-y to auto → nested y-scroll on mobile.
       // clip keeps horizontal bleed cut off without creating an inner scroller.
-      className="relative w-full max-w-[100%] overflow-x-clip px-4 sm:px-6 md:px-12 lg:px-20 py-16 sm:py-24 md:py-32"
+      className="relative w-full max-w-[100%] overflow-x-clip px-4 sm:px-6 md:px-12 lg:px-20 pt-16 pb-8 sm:py-24 md:py-32"
       style={{ backgroundColor: '#ffffff' }}
     >
       <div

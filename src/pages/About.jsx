@@ -19,7 +19,7 @@ function About() {
       <main>
         <AboutHero previewImageRef={previewImageRef} />
         <AboutStory previewImageRef={previewImageRef} />
-        <Suspense fallback={<div style={{ minHeight: '100vh' }} />}>
+        <Suspense fallback={<div style={{ minHeight: 20 }} />}>
           <WhyChooseUs />
           <AboutTeamSection roundedTop={true} />
           <WorkAndPlaySection />

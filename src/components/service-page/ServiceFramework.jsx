@@ -204,10 +204,11 @@ const ServiceFramework = ({
   return (
     <section
       ref={sectionRef}
-      className="relative z-30 w-full bg-black"
+      className="relative z-30 w-full bg-white"
       style={{
         borderTopLeftRadius: '24px',
         borderTopRightRadius: '24px',
+        marginTop: 10,
       }}
     >
       <div className="w-[90vw] mx-auto flex flex-col lg:flex-row justify-between items-start gap-10 lg:gap-10 xl:gap-12 pt-5 lg:pt-8 pb-24 md:pb-40">

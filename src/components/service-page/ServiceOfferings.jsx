@@ -118,7 +118,7 @@ const ServiceOfferings = ({
   return (
     <section
       ref={sectionRef}
-      className="relative z-20 w-full bg-[#030712] text-white pt-20 md:pt-28 lg:pt-32 pb-24 md:pb-32 lg:pb-40 overflow-x-hidden"
+      className="relative z-20 w-full bg-[#030712] text-white pt-20 md:pt-28 lg:pt-32 pb-8 md:pb-32 lg:pb-40 overflow-x-hidden"
     >
       {/* Mobile: Right-left-concept — left → center → right staircase */}
       <div className="md:hidden w-full px-6 mb-10">
@@ -167,7 +167,7 @@ const ServiceOfferings = ({
 
       <div className="max-w-[1400px] mx-auto w-full px-6 md:px-10 lg:px-16">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 xl:gap-16 items-stretch">
-          <div className="w-full rounded-[28px] md:rounded-[36px] overflow-hidden border border-white/40 bg-white/5 p-2.5 sm:p-3 self-start">
+          <div className="hidden lg:block w-full rounded-[28px] md:rounded-[36px] overflow-hidden border border-white/40 bg-white/5 p-2.5 sm:p-3 self-start">
             <img
               src={collageImage}
               alt={collageAlt}
@@ -177,7 +177,7 @@ const ServiceOfferings = ({
           </div>
 
           <div className="flex flex-col min-h-0 lg:h-full">
-            <ul ref={listRef} className="flex flex-col w-full h-full min-h-[420px] lg:min-h-0">
+            <ul ref={listRef} className="flex flex-col w-full h-full lg:min-h-[420px]">
               {items.map((label, index) => {
                 const num = String(index + 1).padStart(2, '0');
                 const isLast = index === items.length - 1;
@@ -185,7 +185,7 @@ const ServiceOfferings = ({
                 return (
                   <li
                     key={label}
-                    className={`offering-row flex-1 flex items-center gap-4 md:gap-6 will-change-transform ${
+                    className={`offering-row flex items-center gap-4 md:gap-6 py-5 md:py-0 lg:flex-1 will-change-transform ${
                       isLast ? '' : 'border-b border-white/25'
                     }`}
                   >

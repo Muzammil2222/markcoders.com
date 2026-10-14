@@ -401,9 +401,10 @@ const TeamSection = ({ roundedTop = false }) => {
   return (
     <section
       ref={sectionRef}
-      className={`relative w-full py-24 md:py-32 lg:py-16 overflow-hidden lg:h-[100svh] ${roundedTop ? 'rounded-t-[40px] md:rounded-t-[80px]' : ''}`}
+      className={`relative w-full pt-5 pb-12 md:py-32 lg:py-16 overflow-hidden lg:h-[100svh] ${roundedTop ? 'rounded-t-[40px] md:rounded-t-[80px]' : ''}`}
       style={{
         background: '#F5F5F5',
+        marginTop: roundedTop ? 20 : 0,
         zIndex: roundedTop ? 20 : 1,
       }}
     >
@@ -411,7 +412,7 @@ const TeamSection = ({ roundedTop = false }) => {
 
         <h2
           ref={headingRef}
-          className="text-[#111111] font-medium mb-16 md:mb-24 lg:mb-10 will-change-transform px-5 sm:px-6 shrink-0 w-full max-w-[1100px] mx-auto overflow-x-clip"
+          className="text-[#111111] font-medium mb-6 md:mb-24 lg:mb-10 will-change-transform px-5 sm:px-6 shrink-0 w-full max-w-[1100px] mx-auto overflow-x-clip"
           style={{
             fontFamily: 'Switzer, sans-serif',
             fontSize: 'clamp(26px, 8.2vw, 91px)',

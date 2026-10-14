@@ -41,7 +41,7 @@ const ServiceSection = ({ title, subtitle, accordionData, imageSrc, imageAlt, re
   );
 
   // Width fills the column; height follows the image so tall assets (e.g. UIUX) aren't cropped.
-  const imageClassName = `relative w-full rounded-[24px] overflow-hidden mt-8 lg:mt-0 block self-center ${
+  const imageClassName = `relative w-full rounded-[24px] overflow-hidden mt-8 lg:mt-0 hidden lg:block self-center ${
     reverse ? 'lg:col-start-1' : ''
   } ${to ? 'group cursor-pointer no-underline' : ''}`;
 

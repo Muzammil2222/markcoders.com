@@ -167,7 +167,7 @@ const WhatWeDo = () => {
       style={{
         backgroundColor: '#030712',
         borderRadius: '40px 40px 0 0',
-        marginTop: '-20px',
+        marginTop: 10,
         zIndex: 30,
       }}
     >

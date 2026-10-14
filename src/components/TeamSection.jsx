@@ -214,7 +214,7 @@ const TeamSection = ({ roundedTop = false }) => {
     <section
       ref={sectionRef}
       data-snap-section
-      className={`relative w-full py-24 md:py-32 ${roundedTop ? 'rounded-t-[40px] md:rounded-t-[80px]' : ''}`}
+      className={`relative w-full pt-5 pb-12 md:py-32 md:mt-5 ${roundedTop ? 'rounded-t-[40px] md:rounded-t-[80px]' : ''}`}
       style={{
         backgroundColor: '#030712',
         zIndex: roundedTop ? 20 : 1,
@@ -223,7 +223,7 @@ const TeamSection = ({ roundedTop = false }) => {
       <div className="max-w-[1400px] mx-auto px-6 md:px-10 lg:px-12">
 
         {/* Heading — 2 lines (centered on mobile, staggered on md+) */}
-        <div className="flex flex-col mb-20 md:mb-32 max-w-[800px] mx-auto items-center md:items-stretch text-center md:text-left">
+        <div className="flex flex-col mb-6 md:mb-32 max-w-[800px] mx-auto items-center md:items-stretch text-center md:text-left">
           <h2
             className="team-heading font-medium tracking-[-0.04em] leading-[1.1] whitespace-nowrap"
             style={{ fontFamily: 'Switzer, sans-serif', fontSize: 'clamp(28px, 8.5vw, 84px)' }}
@@ -231,7 +231,7 @@ const TeamSection = ({ roundedTop = false }) => {
             An Ambitious Team
           </h2>
           <h2
-            className="team-heading font-medium tracking-[-0.04em] leading-[1.1] whitespace-nowrap self-center md:self-end md:pr-12 mt-2 md:mt-4"
+            className="team-heading font-medium tracking-[-0.04em] leading-[1.1] whitespace-nowrap self-center md:self-end md:pr-12 mt-1 md:mt-4"
             style={{ fontFamily: 'Switzer, sans-serif', fontSize: 'clamp(28px, 8.5vw, 84px)' }}
           >
             For Your Vision.
@@ -239,13 +239,13 @@ const TeamSection = ({ roundedTop = false }) => {
         </div>
 
         {/* Content Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-12 md:gap-8 items-start">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-8 items-start">
 
           {/* Left Side: Avatars and Text */}
-          <div className="md:col-span-5 flex flex-col pt-4">
+          <div className="md:col-span-5 flex flex-col pt-0 md:pt-4">
 
             {/* Avatars Grid */}
-            <div className="avatars-container flex flex-wrap gap-2 md:gap-[10px] max-w-[380px] mb-20">
+            <div className="avatars-container flex flex-wrap gap-2 md:gap-[10px] max-w-[380px] mb-10 md:mb-20 justify-center md:justify-start mx-auto md:mx-0">
               {avatars.map((avatar, i) => (
                 <a
                   key={avatar.name}

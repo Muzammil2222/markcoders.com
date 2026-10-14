@@ -31,25 +31,44 @@ const AboutStory = ({ previewImageRef }) => {
     return () => mq.removeEventListener('change', sync);
   }, []);
 
-  // Phase 1: hero preview → top-right image
+  // Phase 1: hero preview → top-right image (hero card is md+ only)
   useEffect(() => {
-    if (!previewImageRef?.current || !phase1Ref.current || !sectionRef.current) return;
+    const mq = window.matchMedia('(min-width: 768px)');
+    let cleanup = null;
 
-    return createImageMorph({
-      heroImg: previewImageRef.current,
-      targetEl: phase1Ref.current,
-      triggerEl: sectionRef.current,
-      cloneClass: 'about-morph-clone',
-      src: teamBw,
-      alt: 'Team',
-      start: 'top 95%',
-      end: PHASE1_END,
-      scrub: 0.3,
-      startRadius: 15,
-      endRadius: 8,
-      objectFit: 'contain',
-      onCompleteChange: setPhase1Complete,
-    });
+    const setup = () => {
+      cleanup?.();
+      cleanup = null;
+
+      if (!mq.matches || !previewImageRef?.current || !phase1Ref.current || !sectionRef.current) {
+        setPhase1Complete(true);
+        return;
+      }
+
+      setPhase1Complete(false);
+      cleanup = createImageMorph({
+        heroImg: previewImageRef.current,
+        targetEl: phase1Ref.current,
+        triggerEl: sectionRef.current,
+        cloneClass: 'about-morph-clone',
+        src: teamBw,
+        alt: 'Team',
+        start: 'top 95%',
+        end: PHASE1_END,
+        scrub: 0.3,
+        startRadius: 15,
+        endRadius: 14,
+        objectFit: 'cover',
+        onCompleteChange: setPhase1Complete,
+      });
+    };
+
+    setup();
+    mq.addEventListener('change', setup);
+    return () => {
+      mq.removeEventListener('change', setup);
+      cleanup?.();
+    };
   }, [previewImageRef]);
 
   // Phase 2: top-right → bottom-left (slightly larger), after text + 30px
@@ -72,10 +91,10 @@ const AboutStory = ({ previewImageRef }) => {
       start: PHASE2_START,
       end: PHASE2_END,
       scrub: 0.35,
-      startRadius: 20,
-      endRadius: 8,
+      startRadius: 14,
+      endRadius: 14,
       delay: 350,
-      objectFit: 'contain',
+      objectFit: 'cover',
       onCompleteChange: setPhase2Complete,
     });
   }, [isDesktop]);
@@ -179,14 +198,14 @@ const AboutStory = ({ previewImageRef }) => {
       <img
         src={teamBw}
         alt="Team"
-        className="absolute inset-0 w-full h-full object-contain object-center rounded-[8px]"
+        className="absolute inset-0 w-full h-full object-cover object-center rounded-[14px]"
         style={{ opacity: visible ? 1 : 0 }}
       />
       <img
         src={teamColor}
         alt=""
         aria-hidden="true"
-        className={`absolute inset-0 w-full h-full object-contain object-center rounded-[8px] transition-opacity duration-500 ${
+        className={`absolute inset-0 w-full h-full object-cover object-center rounded-[14px] transition-opacity duration-500 ${
           visible
             ? 'opacity-0 group-hover:opacity-100'
             : 'opacity-0 pointer-events-none'
@@ -203,13 +222,13 @@ const AboutStory = ({ previewImageRef }) => {
     <section
       ref={sectionRef}
       data-snap-section
-      className="relative z-20 pt-28 pb-8 sm:pt-24 sm:pb-12 md:py-16 px-6 md:px-10 lg:px-16 w-full mt-4 sm:mt-8 md:mt-12 mb-6 sm:mb-10 md:mb-16 overflow-x-hidden"
+      className="relative z-20 pt-16 pb-5 sm:pt-20 sm:pb-8 md:py-16 px-6 md:px-10 lg:px-16 w-full mt-2 sm:mt-6 md:mt-12 mb-5 sm:mb-8 md:mb-16 overflow-x-hidden"
     >
       <div className="max-w-[1400px] mx-auto w-full">
 
         <h2
           ref={headingRef}
-          className="font-medium will-change-transform text-white mb-12 sm:mb-16 md:mb-24 w-full"
+          className="font-medium will-change-transform text-white mb-5 sm:mb-10 md:mb-24 w-full"
           style={{
             fontFamily: 'Switzer, sans-serif',
             letterSpacing: 'clamp(-1px, -0.25vw, -3.4px)',
@@ -242,8 +261,8 @@ const AboutStory = ({ previewImageRef }) => {
           </span>
         </h2>
 
-        {/* Top row: story copy | phase 1 image */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-x-16 lg:gap-x-20 gap-y-12">
+        {/* Top row: story copy | phase 1 image (image desktop-only — avoids empty morph slot on mobile) */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-x-16 lg:gap-x-20 gap-y-5 lg:gap-y-12">
           <p
             ref={paragraphRef}
             className="max-w-[507px] font-medium text-left lg:self-start"
@@ -261,26 +280,27 @@ const AboutStory = ({ previewImageRef }) => {
 
           <div
             ref={phase1Ref}
-            className="group w-full aspect-[16/10] rounded-[8px] overflow-hidden relative bg-transparent lg:self-start"
+            className="group hidden lg:block w-full aspect-[1655/950] rounded-[14px] overflow-hidden relative bg-transparent lg:self-start"
           >
             {renderTeamImages(showPhase1Image)}
           </div>
         </div>
 
         {/*
-          Bottom row — image + stats share one stretched container so the
-          photo fills the left “red box”, centered beside Team / Reach / Work.
+          Bottom row — left image stretches to the full height of Team / Reach / Work.
         */}
-        <div className="mt-12 md:mt-14 lg:mt-16 grid grid-cols-1 lg:grid-cols-2 gap-x-16 lg:gap-x-20 gap-y-10 lg:items-stretch">
-          <div
-            ref={phase2Ref}
-            className="group relative hidden lg:flex w-full h-full min-h-full items-center justify-center overflow-hidden bg-transparent rounded-[8px]"
-          >
-            {renderTeamImages(showPhase2Image)}
+        <div className="mt-5 md:mt-14 lg:mt-16 grid grid-cols-1 lg:grid-cols-2 gap-x-16 lg:gap-x-20 gap-y-6 lg:gap-y-10 lg:items-stretch">
+          <div className="hidden lg:flex w-full items-center">
+            <div
+              ref={phase2Ref}
+              className="group relative w-full aspect-[1655/950] overflow-hidden rounded-[14px]"
+            >
+              {renderTeamImages(showPhase2Image)}
+            </div>
           </div>
 
           <div ref={statsRef} className="flex flex-col justify-center">
-            <div className="stat-row flex flex-col md:flex-row md:items-start gap-6 md:gap-10 py-8 border-b border-[#F5F5F5] will-change-transform">
+            <div className="stat-row flex flex-col md:flex-row md:items-start gap-4 md:gap-10 py-5 md:py-8 border-b border-[#F5F5F5] will-change-transform">
               <h4
                 className="w-[170px] shrink-0 font-medium text-white"
                 style={{ fontFamily: 'Switzer, sans-serif', fontSize: 'clamp(22px, 2.5vw, 30px)', letterSpacing: '-1.4px' }}
@@ -296,7 +316,7 @@ const AboutStory = ({ previewImageRef }) => {
               </p>
             </div>
 
-            <div className="stat-row flex flex-col md:flex-row md:items-start gap-6 md:gap-10 py-8 border-b border-[#F5F5F5] will-change-transform">
+            <div className="stat-row flex flex-col md:flex-row md:items-start gap-4 md:gap-10 py-5 md:py-8 border-b border-[#F5F5F5] will-change-transform">
               <h4
                 className="w-[170px] shrink-0 font-medium text-white"
                 style={{ fontFamily: 'Switzer, sans-serif', fontSize: 'clamp(22px, 2.5vw, 30px)', letterSpacing: '-1.4px' }}
@@ -312,7 +332,7 @@ const AboutStory = ({ previewImageRef }) => {
               </p>
             </div>
 
-            <div className="stat-row flex flex-col md:flex-row md:items-start gap-6 md:gap-10 py-8 border-b border-[#F5F5F5] will-change-transform">
+            <div className="stat-row flex flex-col md:flex-row md:items-start gap-4 md:gap-10 py-5 md:py-8 border-b border-[#F5F5F5] will-change-transform">
               <h4
                 className="w-[170px] shrink-0 font-medium text-white"
                 style={{ fontFamily: 'Switzer, sans-serif', fontSize: 'clamp(22px, 2.5vw, 30px)', letterSpacing: '-1.4px' }}

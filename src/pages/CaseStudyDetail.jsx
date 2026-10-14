@@ -107,10 +107,11 @@ const CaseStudyDetail = () => {
         {/* 1. Hero Section */}
         <section className="relative isolate w-full overflow-hidden pb-12 pt-24 sm:min-h-[90svh] sm:pb-20 sm:pt-32 lg:flex lg:min-h-[85svh] lg:items-center">
           {/* Parallax Background Text */}
+          {/* Desktop only — on mobile it sits behind the CTA buttons */}
           <p
             ref={heroTextRef}
             aria-hidden="true"
-            className="pointer-events-none absolute left-1/2 top-1/2 z-0 -translate-x-1/2 -translate-y-1/2 select-none text-center text-[12vw] font-bold leading-[0.9] tracking-tight text-transparent [-webkit-text-stroke:1.5px_rgba(255,255,255,0.08)]"
+            className="pointer-events-none absolute left-1/2 top-1/2 z-0 hidden -translate-x-1/2 -translate-y-1/2 select-none text-center text-[12vw] font-bold leading-[0.9] tracking-tight text-transparent md:block [-webkit-text-stroke:1.5px_rgba(255,255,255,0.08)]"
           >
             MARK<br />CODERS
           </p>

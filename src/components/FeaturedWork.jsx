@@ -119,14 +119,16 @@ const FeaturedWork = ({
     );
   };
 
+  const mobileTitle = `${titleLine1} ${String(titleLine2).replace(/\.$/, '')}`.trim();
+
   return (
     <section
       ref={sectionRef}
-      className="relative z-30 w-full bg-white overflow-x-hidden pt-6 pb-12 sm:pt-8 sm:pb-16 md:py-24 lg:py-28"
+      className="relative z-30 w-full bg-white overflow-x-hidden pt-5 pb-12 sm:pt-8 sm:pb-16 md:py-24 lg:py-28"
     >
-      {/* Mobile: Right-left-concept — left / right */}
+      {/* Mobile: single-line title, ≤20px space above/below */}
       <h2
-        className="md:hidden select-none flex flex-col w-full px-6 mb-8"
+        className="md:hidden select-none w-full px-6 mb-5"
         style={{
           fontFamily: 'Switzer, sans-serif',
           fontWeight: 500,
@@ -137,10 +139,7 @@ const FeaturedWork = ({
         }}
       >
         <span className="block w-full text-left whitespace-nowrap">
-          {titleLine1}
-        </span>
-        <span className="block w-full text-right whitespace-nowrap">
-          {titleLine2}
+          {mobileTitle}
         </span>
       </h2>
 

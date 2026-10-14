@@ -33,12 +33,12 @@ const ServiceShowcase = ({ previewImageRef, imageSrc, imageAlt = 'Showcase' }) =
       });
     });
 
+    // Mobile: no morph, no second image — hero card image is the only one
     mm.add('(max-width: 639px)', () => {
-      setMorphComplete(true);
+      setMorphComplete(false);
       heroImg.style.opacity = '1';
-      return () => {
-        setMorphComplete(false);
-      };
+      document.querySelectorAll('.service-morph-clone').forEach((el) => el.remove());
+      return () => {};
     });
 
     return () => {
@@ -50,7 +50,7 @@ const ServiceShowcase = ({ previewImageRef, imageSrc, imageAlt = 'Showcase' }) =
   return (
     <section
       ref={sectionRef}
-      className="relative z-20 w-full flex items-center justify-center bg-[#030712] py-8 md:py-12 lg:py-16 overflow-x-hidden"
+      className="relative z-20 w-full hidden sm:flex items-center justify-center bg-[#030712] py-8 md:py-12 lg:py-16 overflow-x-hidden"
     >
       {/* Width-constrained only — full image shows, no aspect/height crop */}
       <div

@@ -28,15 +28,20 @@ const PageHero = ({
   fullWidthTitle = false,
   animateFooter = true,
   fitViewport = true,
+  hideChildrenOnMobile = false,
   className = '',
   titleClassName = '',
   subtitleClassName = '',
   subtitleContainerClassName = HERO_SUBTITLE_CONTAINER,
+  /** Overrides default split footer spacing (title → subtitle/children row). */
+  splitFooterClassName = '',
   subtitleStyle = {},
   children,
 }) => {
   const isCenter = align === 'center';
   const isSplit = layout === 'split';
+  // Home/About: no hero card on mobile — pack title + subtitle tight (desktop keeps spread)
+  const compactMobile = hideChildrenOnMobile;
 
   const subtitleEl = subtitle && (
     <p
@@ -54,6 +59,10 @@ const PageHero = ({
     />
   );
 
+  const titleSpacing = compactMobile
+    ? '!tracking-[-1.4px] my-0 md:my-auto'
+    : HERO_TITLE_CLASS;
+
   return (
     <section
       className={`relative overflow-visible ${spread ? 'flex flex-col flex-1' : ''} ${className}`}
@@ -61,7 +70,13 @@ const PageHero = ({
       <div
         className={`w-full max-w-[1400px] mr-auto relative z-10 ${
           isCenter ? 'flex flex-col items-center text-center mx-auto' : ''
-        } ${spread ? 'flex flex-col flex-1 h-full justify-between' : ''}`}
+        } ${
+          spread
+            ? compactMobile
+              ? 'flex flex-col md:flex-1 md:h-full justify-start md:justify-between gap-8 md:gap-0'
+              : 'flex flex-col flex-1 h-full justify-between'
+            : ''
+        }`}
       >
         <AnimatedHeroTitle
           text={title}
@@ -69,22 +84,33 @@ const PageHero = ({
           fitViewport={fitViewport}
           className={`${
             isSplit ? (spread ? 'mb-0' : 'mb-12 md:mb-16') : ''
-          } ${fullWidthTitle ? 'max-w-full' : ''} ${HERO_TITLE_CLASS} ${titleClassName}`}
+          } ${fullWidthTitle ? 'max-w-full' : ''} ${titleSpacing} ${
+            compactMobile ? 'pr-2 md:pr-0' : ''
+          } ${titleClassName}`}
         />
 
         {isSplit ? (
           <div
-            className={`w-full flex flex-col md:flex-row items-start md:items-center justify-between gap-8 md:gap-12 ${
-              spread ? 'mt-auto pt-10 md:pt-16' : 'mt-8 md:mt-12'
+            className={`w-full flex flex-col md:flex-row items-start md:items-center justify-between gap-4 md:gap-12 ${
+              splitFooterClassName ||
+              (spread
+                ? compactMobile
+                  ? 'mt-6 pt-2 md:mt-auto md:pt-16'
+                  : 'mt-auto pt-10 md:pt-16'
+                : 'mt-8 md:mt-12')
             }`}
           >
-            <div className={`flex flex-col gap-6 text-left ${subtitleContainerClassName}`}>
+            <div
+              className={`flex flex-col gap-4 md:gap-6 text-left ${subtitleContainerClassName} ${
+                compactMobile ? 'mb-6 md:mb-0 max-w-[min(100%,22rem)] md:max-w-xl' : ''
+              }`}
+            >
               {dotEl}
               {subtitleEl}
             </div>
             {children && (
               <div
-                className={`w-full md:w-auto md:max-w-[480px] lg:max-w-[520px] ${
+                className={`${hideChildrenOnMobile ? 'hidden md:block' : ''} w-full md:w-auto md:max-w-[480px] lg:max-w-[520px] ${
                   animateFooter ? 'mc-hero-float' : ''
                 }`}
               >
@@ -100,7 +126,7 @@ const PageHero = ({
             {subtitleEl}
             {children && (
               <div
-                className={`w-full ${isCenter
+                className={`${hideChildrenOnMobile ? 'hidden md:block' : ''} w-full ${isCenter
                     ? 'flex justify-center mt-12 md:mt-16 lg:mt-20'
                     : 'mt-8 md:mt-12'
                   } ${animateFooter ? 'mc-hero-float' : ''}`}

@@ -31,8 +31,9 @@ const AboutAndVideo = () => {
           'We turn ambitious ideas into scalable digital products businesses rely on.';
         headingElement.innerHTML = '';
 
+        // Desktop-only indent — keeps mobile heading truly centered
         const spacer = document.createElement('span');
-        spacer.className = 'inline-block w-12 sm:w-20 md:w-28 lg:w-36';
+        spacer.className = 'hidden md:inline-block md:w-28 lg:w-36';
         spacer.setAttribute('aria-hidden', 'true');
         headingElement.appendChild(spacer);
 
@@ -81,57 +82,35 @@ const AboutAndVideo = () => {
       if (paraElement) {
         paraElement.innerHTML = '';
 
-        // Desktop-only first-line indent; mobile lines share one left edge
-        const spacer = document.createElement('span');
-        spacer.className = 'hidden md:inline-block md:w-16';
-        spacer.setAttribute('aria-hidden', 'true');
-        paraElement.appendChild(spacer);
-
-        const segments = [
-          { text: 'About us: ', isBold: true },
-          {
-            text: 'MarkCoders is a custom software development company helping businesses plan, design and build web applications, mobile apps, eCommerce platforms and digital products. We combine strategy, UI/UX, engineering and quality assurance to deliver reliable solutions from concept to launch.',
-            isBold: false,
-          },
-        ];
+        const bodyText =
+          'MarkCoders is a custom software development company helping businesses plan, design and build web applications, mobile apps, eCommerce platforms and digital products. We combine strategy, UI/UX, engineering and quality assurance to deliver reliable solutions from concept to launch.';
 
         const animTargets = [];
+        const segWords = bodyText.split(/\s+/).filter(Boolean);
+        segWords.forEach((word) => {
+          const wordSpan = document.createElement('span');
+          wordSpan.className = 'inline-block mr-[0.28em] whitespace-nowrap';
 
-        segments.forEach((seg) => {
-          const segWords = seg.text.split(/\s+/).filter(Boolean);
-          segWords.forEach((word) => {
-            const wordSpan = document.createElement('span');
-            wordSpan.className = 'inline-block mr-[0.28em] whitespace-nowrap';
-
-            if (coarse) {
-              wordSpan.classList.add('about-para-unit');
-              wordSpan.style.opacity = seg.isBold ? '0.35' : '0.2';
-              wordSpan.style.fontWeight = seg.isBold ? '700' : '500';
-              wordSpan.style.color = '#FFFFFF';
-              wordSpan.textContent = word;
-              animTargets.push(wordSpan);
-            } else {
-              for (const char of word) {
-                const charSpan = document.createElement('span');
-                charSpan.textContent = char;
-                charSpan.className = 'about-para-char about-para-unit';
-                charSpan.style.opacity = seg.isBold ? '0.35' : '0.2';
-                charSpan.style.fontWeight = seg.isBold ? '700' : '500';
-                charSpan.style.color = '#FFFFFF';
-                wordSpan.appendChild(charSpan);
-                animTargets.push(charSpan);
-              }
+          if (coarse) {
+            wordSpan.classList.add('about-para-unit');
+            wordSpan.style.opacity = '0.2';
+            wordSpan.style.fontWeight = '500';
+            wordSpan.style.color = '#FFFFFF';
+            wordSpan.textContent = word;
+            animTargets.push(wordSpan);
+          } else {
+            for (const char of word) {
+              const charSpan = document.createElement('span');
+              charSpan.textContent = char;
+              charSpan.className = 'about-para-char about-para-unit';
+              charSpan.style.opacity = '0.2';
+              charSpan.style.fontWeight = '500';
+              charSpan.style.color = '#FFFFFF';
+              wordSpan.appendChild(charSpan);
+              animTargets.push(charSpan);
             }
-            paraElement.appendChild(wordSpan);
-          });
-
-          // Mobile: label sits on its own line above the body
-          if (seg.isBold) {
-            const lineBreak = document.createElement('span');
-            lineBreak.className = 'block md:hidden h-2';
-            lineBreak.setAttribute('aria-hidden', 'true');
-            paraElement.appendChild(lineBreak);
           }
+          paraElement.appendChild(wordSpan);
         });
 
         gsap.to(animTargets, {
@@ -147,7 +126,7 @@ const AboutAndVideo = () => {
         });
       }
 
-      // 3. Video/image expand — full width scrub on all viewports
+      // 3. Video/image expand — settles at 90% width with rounded corners
       if (videoWrapperRef.current) {
         gsap.fromTo(
           videoWrapperRef.current,
@@ -157,7 +136,7 @@ const AboutAndVideo = () => {
             borderRadius: '36px',
           },
           {
-            width: 'calc(100% - 48px)',
+            width: '90%',
             maxWidth: '1350px',
             scale: 1,
             borderRadius: '24px',
@@ -183,11 +162,11 @@ const AboutAndVideo = () => {
       ref={containerRef}
       id="about-us"
       data-snap-section
-      className="relative z-10 w-full bg-transparent overflow-hidden pt-10 md:pt-16 pb-24 md:pb-40"
+      className="relative z-10 w-full bg-transparent overflow-hidden pt-6 md:pt-16 pb-14 md:pb-40"
     >
-      <div className="max-w-[1400px] mx-auto px-6 md:px-10 lg:px-16 mb-24 md:mb-32">
+      <div className="max-w-[1400px] mx-auto px-6 md:px-10 lg:px-16 mb-12 md:mb-32">
         {/* (All Work) Label */}
-        <div className="w-full text-center mb-[60px] sm:mb-[90px] md:mb-[110px] lg:mb-[130px]">
+        <div className="w-full text-center mb-8 sm:mb-12 md:mb-[110px] lg:mb-[130px]">
           <Link
             to="/portfolio"
             className="group inline-flex items-center gap-[0.12em] text-[#25A9E0] transition-transform duration-300 hover:scale-95 cursor-pointer pb-[0.1em] no-underline"
@@ -228,7 +207,7 @@ const AboutAndVideo = () => {
         {/* Large Statement Heading */}
         <h3
           ref={headingRef}
-          className="text-white text-center md:text-left max-w-[1300px] mb-20 md:mb-28 mx-auto md:mx-0"
+          className="text-white text-center md:text-left max-w-[1300px] mb-8 md:mb-28 mx-auto md:mx-0"
           style={{
             fontFamily: 'Switzer, sans-serif',
             fontWeight: 500,
@@ -237,17 +216,17 @@ const AboutAndVideo = () => {
             letterSpacing: '-0.035em',
           }}
         >
-          <span className="hidden md:inline-block w-12 sm:w-20 md:w-28 lg:w-36" aria-hidden="true" />
+          <span className="hidden md:inline-block md:w-28 lg:w-36" aria-hidden="true" />
           We turn ambitious ideas into scalable digital products businesses rely on.
         </h3>
 
         {/* Bottom Split Description Grid */}
-        <div className="flex flex-col lg:flex-row items-start justify-between gap-12 lg:gap-16">
+        <div className="flex flex-col lg:flex-row items-center lg:items-start justify-between gap-8 lg:gap-16">
           {/* Left Column: About Paragraph & CTA Button */}
-          <div className="w-full lg:max-w-[740px] flex flex-col gap-10 items-start px-4 sm:px-0">
+          <div className="w-full lg:max-w-[740px] flex flex-col gap-6 md:gap-10 items-center lg:items-start px-2 sm:px-0">
             <div
               ref={paragraphRef}
-              className="w-full text-left text-[#9ca3af]"
+              className="w-full text-center md:text-left text-[#9ca3af]"
               style={{
                 fontFamily: 'Switzer, sans-serif',
                 fontWeight: 500,
@@ -256,9 +235,6 @@ const AboutAndVideo = () => {
                 letterSpacing: '-0.02em',
               }}
             >
-              <span className="hidden md:inline-block md:w-16" aria-hidden="true" />
-              <strong className="block md:inline text-white font-bold mb-2 md:mb-0">About us:</strong>
-              {' '}
               MarkCoders is a custom software development company helping businesses plan, design and build web applications, mobile apps, eCommerce platforms and digital products. We combine strategy, UI/UX, engineering and quality assurance to deliver reliable solutions from concept to launch.
             </div>
 
@@ -307,7 +283,7 @@ const AboutAndVideo = () => {
           {/* Right Column: Secondary Description */}
           <div className="w-full lg:max-w-[340px] lg:pt-2">
             <p
-              className="text-[#9ca3af] text-left"
+              className="text-[#9ca3af] text-center lg:text-left"
               style={{
                 fontFamily: 'Switzer, sans-serif',
                 fontWeight: 500,
@@ -328,7 +304,7 @@ ready to scale.
       <div className="w-full flex justify-center items-center py-6 px-0">
         <div
           ref={videoWrapperRef}
-          className="group relative overflow-hidden mx-auto will-change-transform"
+          className="group relative overflow-hidden mx-auto will-change-transform rounded-[24px]"
           style={{ width: '40%', transform: 'scale(0.6)', borderRadius: '36px' }}
         >
           {/* Natural aspect ratio — no fixed vh, so the full photo shows (not object-cover crop) */}
@@ -336,14 +312,14 @@ ready to scale.
             ref={videoImgRef}
             src={videoImgBw}
             alt="MarkCoders team"
-            className="block w-full h-auto max-h-[min(78vh,900px)] object-contain bg-[#0a0a0a]"
+            className="block w-full h-auto max-h-[min(78vh,900px)] object-contain bg-[#0a0a0a] rounded-[24px]"
             decoding="async"
           />
           <img
             src={videoImgColor}
             alt=""
             aria-hidden="true"
-            className="absolute inset-0 w-full h-full object-contain opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"
+            className="absolute inset-0 w-full h-full object-contain rounded-[24px] opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"
           />
           <div className="absolute inset-0 bg-black/10 pointer-events-none" />
         </div>

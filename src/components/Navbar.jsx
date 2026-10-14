@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { Link, useLocation } from 'react-router-dom';
 import LOGO_SRC from '../assets/logo.png';
@@ -146,17 +146,34 @@ const NavDropdown = ({ item, isActive, open, onOpenChange, forceClosed }) => {
 
 const Navbar = () => {
   const location = useLocation();
+  const menuBtnRef = useRef(null);
+  const mobilePanelRef = useRef(null);
   const [hidden, setHidden] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [mobileOpenKey, setMobileOpenKey] = useState(null);
   const [desktopOpenKey, setDesktopOpenKey] = useState(null);
 
+  const releaseMenuFocus = () => {
+    const panel = mobilePanelRef.current;
+    const active = document.activeElement;
+    if (panel && active instanceof HTMLElement && panel.contains(active)) {
+      active.blur();
+      menuBtnRef.current?.focus?.({ preventScroll: true });
+    }
+  };
+
   // Close menus on route change
   useEffect(() => {
+    releaseMenuFocus();
     setMenuOpen(false);
     setMobileOpenKey(null);
     setDesktopOpenKey(null);
   }, [location.pathname]);
+
+  // Avoid aria-hidden on a focused descendant when the overlay closes
+  useEffect(() => {
+    if (!menuOpen) releaseMenuFocus();
+  }, [menuOpen]);
 
   // Drop open desktop menus whenever the nav hides on scroll
   useEffect(() => {
@@ -285,10 +302,16 @@ const Navbar = () => {
     (to !== '/' && !to.includes('#') && location.pathname.startsWith(to));
 
   const closeMenu = () => {
+    releaseMenuFocus();
     setMenuOpen(false);
     setMobileOpenKey(null);
   };
-  const toggleMenu = () => setMenuOpen((open) => !open);
+  const toggleMenu = () => {
+    setMenuOpen((open) => {
+      if (open) releaseMenuFocus();
+      return !open;
+    });
+  };
 
   return createPortal(
     <>
@@ -364,6 +387,7 @@ const Navbar = () => {
             </div>
 
             <button
+              ref={menuBtnRef}
               type="button"
               className="xl:hidden relative flex items-center justify-center w-10 h-10 mr-0.5 cursor-pointer bg-transparent border-none rounded-full hover:bg-white/5 shrink-0"
               onClick={toggleMenu}
@@ -396,12 +420,14 @@ const Navbar = () => {
 
       {/* Full-screen mobile menu */}
       <div
+        ref={mobilePanelRef}
         className={`xl:hidden fixed inset-0 z-[55] bg-[#0a0a0a] overscroll-none transition-[opacity,visibility,transform] duration-400 ease-[cubic-bezier(0.16,1,0.3,1)] ${
           menuOpen
             ? 'opacity-100 visible translate-y-0 pointer-events-auto'
             : 'opacity-0 invisible -translate-y-2 pointer-events-none'
         }`}
         aria-hidden={!menuOpen}
+        inert={!menuOpen ? true : undefined}
       >
         <div className="flex h-full flex-col px-6 pt-[5.5rem] pb-8 sm:px-8">
           <nav

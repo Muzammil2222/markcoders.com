@@ -21,22 +21,42 @@ const WorkGrid = ({ heroImageRef }) => {
   const [morphComplete, setMorphComplete] = useState(false);
 
   useEffect(() => {
-    if (!heroImageRef?.current || !card1Ref.current || !sectionRef.current) return;
+    const mq = window.matchMedia('(min-width: 768px)');
+    let cleanup = null;
 
-    return createImageMorph({
-      heroImg: heroImageRef.current,
-      targetEl: card1Ref.current,
-      triggerEl: sectionRef.current,
-      cloneClass: 'workgrid-morph-clone',
-      src: heroCardImg,
-      alt: 'Vantage Project',
-      start: 'top 90%',
-      end: 'top 10%',
-      scrub: 0.3,
-      startRadius: 16,
-      endRadius: 32,
-      onCompleteChange: setMorphComplete,
-    });
+    const setup = () => {
+      cleanup?.();
+      cleanup = null;
+
+      // Hero card is hidden on mobile — show grid image directly
+      if (!mq.matches || !heroImageRef?.current || !card1Ref.current || !sectionRef.current) {
+        setMorphComplete(true);
+        return;
+      }
+
+      setMorphComplete(false);
+      cleanup = createImageMorph({
+        heroImg: heroImageRef.current,
+        targetEl: card1Ref.current,
+        triggerEl: sectionRef.current,
+        cloneClass: 'workgrid-morph-clone',
+        src: heroCardImg,
+        alt: 'Vantage Project',
+        start: 'top 90%',
+        end: 'top 10%',
+        scrub: 0.3,
+        startRadius: 16,
+        endRadius: 32,
+        onCompleteChange: setMorphComplete,
+      });
+    };
+
+    setup();
+    mq.addEventListener('change', setup);
+    return () => {
+      mq.removeEventListener('change', setup);
+      cleanup?.();
+    };
   }, [heroImageRef]);
 
   // Scroll scrub animation: Images scale from small to large on scroll (same as ProjectsGrid)
@@ -100,7 +120,7 @@ const WorkGrid = ({ heroImageRef }) => {
       ref={sectionRef}
       id="work-grid"
       data-snap-section
-      className="relative z-20 pt-16 pb-8 px-6 md:px-10 lg:px-16 max-w-[1400px] mx-auto"
+      className="relative z-20 pt-4 md:pt-16 pb-8 px-5 sm:px-6 md:px-10 lg:px-16 max-w-[1400px] mx-auto"
 
     >
       {/* 2x2 Feature Grid */}
@@ -112,7 +132,7 @@ const WorkGrid = ({ heroImageRef }) => {
           href="https://vantage-contractors.com/"
           target="_blank"
           rel="noopener noreferrer"
-          className="w-full max-w-[661.02px] h-[520px] sm:h-[650px] lg:h-[804px] rounded-[32px] relative overflow-hidden group cursor-pointer bg-[#0A0D14] will-change-transform origin-center block no-underline"
+          className="w-[90%] max-w-[595px] h-[468px] sm:h-[585px] lg:h-[724px] rounded-[32px] relative overflow-hidden group cursor-pointer bg-[#0A0D14] will-change-transform origin-center block no-underline"
         >
           {/* This image shows ONLY when morph is complete */}
           <img
@@ -130,7 +150,7 @@ const WorkGrid = ({ heroImageRef }) => {
           href="https://play.google.com/store/apps/details?id=com.sauced&pcampaignid=web_share"
           target="_blank"
           rel="noopener noreferrer"
-          className="w-full max-w-[661.02px] h-[520px] sm:h-[650px] lg:h-[804px] rounded-[32px] relative overflow-hidden group cursor-pointer bg-[#0A0D14] will-change-transform origin-center block no-underline"
+          className="w-[90%] max-w-[595px] h-[468px] sm:h-[585px] lg:h-[724px] rounded-[32px] relative overflow-hidden group cursor-pointer bg-[#0A0D14] will-change-transform origin-center block no-underline"
         >
           <img
             src={saucedImg}
@@ -145,7 +165,7 @@ const WorkGrid = ({ heroImageRef }) => {
         <Link
           ref={card3Ref}
           to="/case-studies"
-          className="w-full max-w-[661.02px] h-[520px] sm:h-[650px] lg:h-[804px] rounded-[32px] relative overflow-hidden group cursor-pointer bg-[#0A0D14] will-change-transform origin-center block no-underline"
+          className="w-[90%] max-w-[595px] h-[468px] sm:h-[585px] lg:h-[724px] rounded-[32px] relative overflow-hidden group cursor-pointer bg-[#0A0D14] will-change-transform origin-center block no-underline"
         >
           <img
             src={jerseyImg}
@@ -162,7 +182,7 @@ const WorkGrid = ({ heroImageRef }) => {
           href="https://thejerseygenerator.com/"
           target="_blank"
           rel="noopener noreferrer"
-          className="w-full max-w-[661.02px] h-[520px] sm:h-[650px] lg:h-[804px] rounded-[32px] relative overflow-hidden group cursor-pointer bg-[#0A0D14] will-change-transform origin-center block no-underline"
+          className="w-[90%] max-w-[595px] h-[468px] sm:h-[585px] lg:h-[724px] rounded-[32px] relative overflow-hidden group cursor-pointer bg-[#0A0D14] will-change-transform origin-center block no-underline"
         >
           <img
             src={jersey2Img}

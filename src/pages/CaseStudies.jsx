@@ -116,16 +116,16 @@ const CaseStudiesHero = () => {
   return (
     <section
       data-snap-section
-      className="relative min-h-[100svh] flex flex-col justify-between pt-28 pb-12 px-6 md:px-10 lg:px-16 overflow-visible z-10"
+      className="relative flex flex-col pt-28 pb-0 px-6 md:px-10 lg:px-16 overflow-visible z-10"
     >
-      <div className="relative z-10 w-full flex-1 flex flex-col">
+      <div className="relative z-10 w-full flex flex-col">
         <PageHero
           title="Case Studies"
           subtitle="We work with innovators of all sizes, from startups to industry leaders, to create exceptional products and drive meaningful change."
           layout="split"
-          spread
           showDot
-          className="flex-1"
+          titleClassName="!mb-0 md:!mb-12 lg:!mb-16"
+          splitFooterClassName="mt-2 md:mt-8 lg:mt-12"
         />
       </div>
     </section>
@@ -147,7 +147,7 @@ const CaseStudies = () => {
         <CaseStudiesHero />
         
         {/* Filters Section */}
-        <div className="relative z-50 -mt-8 mb-12 flex w-fit max-w-[95%] mx-auto flex-nowrap overflow-x-auto items-center justify-start sm:justify-center gap-1 sm:gap-2 rounded-full border border-white/10 bg-[#141414] p-1 sm:p-2" style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}>
+        <div className="relative z-50 mt-12 md:mt-10 lg:mt-8 mb-12 flex w-fit max-w-[95%] mx-auto flex-nowrap overflow-x-auto items-center justify-start sm:justify-center gap-1 sm:gap-2 rounded-full border border-white/10 bg-[#141414] p-1 sm:p-2" style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}>
           {FILTERS.map(filter => (
             <button
               key={filter}
@@ -166,7 +166,7 @@ const CaseStudies = () => {
         {/* Grid Section */}
         <section className="relative z-0 w-full bg-[#030712] pb-20 sm:pb-28">
           <div className="px-5 sm:px-10 lg:px-16 max-w-[1600px] mx-auto">
-            <div className="grid w-full gap-8 sm:gap-12 md:grid-cols-2 md:gap-x-10 md:gap-y-14">
+            <div className="grid w-full gap-[20px] sm:gap-12 md:grid-cols-2 md:gap-x-10 md:gap-y-14">
               {filteredStudies.map((study, index) => (
                 <article key={study.id} className={`group cursor-pointer ${index % 2 === 0 ? 'md:translate-y-16 lg:translate-y-24' : ''}`}>
                   <div className="relative overflow-hidden rounded-2xl bg-[#0A0A0A] sm:rounded-[1.75rem] aspect-[4/3]">

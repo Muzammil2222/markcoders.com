@@ -12,9 +12,9 @@ const isCoarsePointer = () =>
 /**
  * Hero → destination image handoff.
  *
- * Moves the frame down into the target while slowly growing to final size.
- * No mid-screen expand (that was yanking the image upward).
- * Photo inside stays object-fit:cover so it never stretches.
+ * Frame expands from its center (left+right / top+bottom together) while
+ * the center point travels to the destination — avoids one-sided "opens wide".
+ * Photo uses object-fit so it never stretches.
  */
 export function createImageMorph({
   heroImg,
@@ -50,6 +50,9 @@ export function createImageMorph({
   const mobile = isCoarsePointer()
   const scrubOpt = mobile ? true : scrub
 
+  // Smoothstep: softer size open so width doesn't slam wide early
+  const easeInOut = (t) => t * t * (3 - 2 * t)
+
   const setComplete = (next) => {
     if (next === complete) return
     complete = next
@@ -75,6 +78,30 @@ export function createImageMorph({
     clone.style.height = `${height}px`
     clone.style.borderRadius = `${radius}px`
     clone.style.opacity = String(op)
+  }
+
+  /** Center-anchored rect: size grows equally L/R and T/B around moving center */
+  const morphRect = (hero, target, progress) => {
+    const sizeT = easeInOut(progress)
+    const moveT = progress
+
+    const heroCx = hero.left + hero.width / 2
+    const heroCy = hero.top + hero.height / 2
+    const targetCx = target.left + target.width / 2
+    const targetCy = target.top + target.height / 2
+
+    const cx = lerp(heroCx, targetCx, moveT)
+    const cy = lerp(heroCy, targetCy, moveT)
+    const width = lerp(hero.width, Math.max(target.width, 1), sizeT)
+    const height = lerp(hero.height, Math.max(target.height, 1), sizeT)
+
+    return {
+      top: cy - height / 2,
+      left: cx - width / 2,
+      width,
+      height,
+      radius: lerp(startRadius, endRadius, sizeT),
+    }
   }
 
   const applyProgress = (progress) => {
@@ -115,17 +142,7 @@ export function createImageMorph({
       return
     }
 
-    // Direct path: ease down into the destination while slowly scaling size
-    placeClone(
-      {
-        top: lerp(hero.top, target.top, progress),
-        left: lerp(hero.left, target.left, progress),
-        width: lerp(hero.width, Math.max(target.width, 1), progress),
-        height: lerp(hero.height, Math.max(target.height, 1), progress),
-        radius: lerp(startRadius, endRadius, progress),
-      },
-      1
-    )
+    placeClone(morphRect(hero, target, progress), 1)
     heroImg.style.opacity = '0'
     setComplete(false)
   }

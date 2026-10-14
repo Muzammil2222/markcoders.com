@@ -285,13 +285,13 @@ const ToolsSection = () => {
     <section
       ref={sectionRef}
       data-snap-section
-      className="relative w-full py-24 md:py-32"
+      className="relative w-full py-10 md:py-32"
       style={{ backgroundColor: '#f5f5f0' }}
     >
       <div className="max-w-[1200px] mx-auto px-6 md:px-10 lg:px-12">
         {/* —— Part 1: Technology & tools (unchanged) —— */}
-        <div className="flex flex-col mb-24 md:mb-32">
-          <div className="overflow-hidden mb-6 md:mb-8 text-center md:text-left">
+        <div className="flex flex-col mb-10 md:mb-32">
+          <div className="overflow-hidden mb-3 md:mb-8 text-center md:text-left">
             <h2
               className="tools-heading font-medium tracking-tight leading-[1.05] pb-[0.12em]"
               style={{
@@ -305,7 +305,7 @@ const ToolsSection = () => {
           </div>
 
           <div
-            className="flex flex-wrap items-end justify-center gap-x-[12px] gap-y-4 md:gap-[23px] my-2 relative z-10 min-h-[72px] md:h-[120px] pb-4 md:pb-0"
+            className="flex flex-wrap items-end justify-center gap-x-[12px] gap-y-3 md:gap-[23px] my-0 md:my-2 relative z-10 min-h-[56px] md:h-[120px] pb-1 md:pb-0"
             onMouseLeave={() => setHoveredIndex(null)}
           >
             {tools.map((tool, index) => {
@@ -372,7 +372,7 @@ const ToolsSection = () => {
             })}
           </div>
 
-          <div className="relative z-0 overflow-hidden flex justify-center md:justify-end w-full mt-10 md:mt-8">
+          <div className="relative z-0 overflow-hidden flex justify-center md:justify-end w-full mt-3 md:mt-8">
             <h2
               className="tools-heading font-medium tracking-tight leading-[1.05] pb-[0.12em] text-center md:text-left"
               style={{
@@ -388,9 +388,9 @@ const ToolsSection = () => {
       </div>
 
       {/* —— Part 2: ServiceFramework-style stacked cards (black) —— */}
-      <div className="w-[90vw] mx-auto flex flex-col lg:flex-row justify-between items-start gap-10 lg:gap-12 pt-4 lg:pt-8 pb-24 md:pb-40">
+      <div className="w-[90vw] mx-auto flex flex-col lg:flex-row justify-between items-start gap-6 lg:gap-12 pt-2 md:pt-4 lg:pt-8 pb-5 md:pb-40">
         <div ref={leftSlotRef} className="w-full lg:w-[min(553px,38%)] shrink-0">
-          <div ref={leftRef} className="flex flex-col gap-8 md:gap-10">
+          <div ref={leftRef} className="flex flex-col gap-5 md:gap-10">
             <p
               className="text-white/90 select-none"
               style={{
@@ -461,7 +461,7 @@ const ToolsSection = () => {
                 ref={(el) => {
                   slotRefs.current[index] = el;
                 }}
-                className={isLast ? 'mb-6 md:mb-[35vh]' : 'mb-6 md:mb-[50vh]'}
+                className={isLast ? 'mb-0 md:mb-[35vh]' : 'mb-4 md:mb-[50vh]'}
               >
                 <div
                   ref={(el) => {

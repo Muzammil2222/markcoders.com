@@ -163,7 +163,7 @@ const Footer = () => {
       <div className="footer-bg__waves" aria-hidden="true">
         {/* <BlueWaves color={[0.0, 0.37, 0.97]} level={0.38} amplitude={0.08} /> */}
       </div>
-      <div className="footer__inner mx-auto w-[90%] sm:w-[92%] lg:w-[95%] max-w-[1440px] pt-16 sm:pt-20 lg:pt-24 pb-12 sm:pb-16 lg:pb-20">
+      <div className="footer__inner mx-auto w-[90%] sm:w-[92%] lg:w-[95%] max-w-[1440px] pt-8 sm:pt-20 lg:pt-24 pb-12 sm:pb-16 lg:pb-20">
         <div className="footer__top flex flex-col gap-14 lg:flex-row lg:items-start lg:justify-between lg:gap-10">
           <div className="footer__intro max-w-md">
             <h2
@@ -186,7 +186,7 @@ const Footer = () => {
               href="https://calendly.com/saarang-markcoders/30min"
               target="_blank"
               rel="noopener noreferrer"
-              className="js-cta inline-flex items-center justify-center gap-2.5 px-7 text-white transition-all duration-300 hover:scale-[1.03] hover:shadow-xl mt-20 group cursor-pointer"
+              className="js-cta inline-flex items-center justify-center gap-2.5 px-7 text-white transition-all duration-300 hover:scale-[1.03] hover:shadow-xl mt-8 sm:mt-14 lg:mt-20 group cursor-pointer"
               style={{
                 height: '52.88px',
                 borderRadius: '15px',

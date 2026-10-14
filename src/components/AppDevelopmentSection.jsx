@@ -1,5 +1,6 @@
 import { useState, useRef, useEffect } from 'react';
 import { Link } from 'react-router-dom';
+import gsap from 'gsap';
 import { createImageMorph } from '../lib/imageMorph';
 import appDevImg from '../assets/services/AppDevelopment-BC7DxIEZ.webp';
 
@@ -37,20 +38,41 @@ const AppDevelopmentSection = ({ previewImageRef, to }) => {
   useEffect(() => {
     if (!previewImageRef?.current || !targetImageContainerRef.current || !sectionRef.current) return;
 
-    return createImageMorph({
-      heroImg: previewImageRef.current,
-      targetEl: targetImageContainerRef.current,
-      triggerEl: sectionRef.current,
-      cloneClass: 'services-morph-clone',
-      src: appDevImg,
-      alt: 'App Development',
-      start: 'top 95%',
-      end: 'top 25%',
-      scrub: 0.3,
-      startRadius: 15,
-      endRadius: 24,
-      onCompleteChange: setMorphComplete,
+    const heroImg = previewImageRef.current;
+    const mm = gsap.matchMedia();
+
+    // Morph only when the destination image is visible (lg+)
+    mm.add('(min-width: 1024px)', () => {
+      setMorphComplete(false);
+      heroImg.style.opacity = '1';
+
+      return createImageMorph({
+        heroImg,
+        targetEl: targetImageContainerRef.current,
+        triggerEl: sectionRef.current,
+        cloneClass: 'services-morph-clone',
+        src: appDevImg,
+        alt: 'App Development',
+        start: 'top 95%',
+        end: 'top 25%',
+        scrub: 0.3,
+        startRadius: 15,
+        endRadius: 24,
+        onCompleteChange: setMorphComplete,
+      });
     });
+
+    mm.add('(max-width: 1023px)', () => {
+      setMorphComplete(false);
+      heroImg.style.opacity = '1';
+      document.querySelectorAll('.services-morph-clone').forEach((el) => el.remove());
+      return () => {};
+    });
+
+    return () => {
+      mm.revert();
+      heroImg.style.opacity = '1';
+    };
   }, [previewImageRef]);
 
   const imageInner = (
@@ -156,14 +178,14 @@ const AppDevelopmentSection = ({ previewImageRef, to }) => {
             ref={targetImageContainerRef}
             to={to}
             aria-label="View details: App Development"
-            className="relative w-full rounded-[24px] overflow-hidden mt-8 lg:mt-0 group cursor-pointer block no-underline self-center"
+            className="relative w-full rounded-[24px] overflow-hidden mt-8 lg:mt-0 group cursor-pointer hidden lg:block no-underline self-center"
           >
             {imageInner}
           </Link>
         ) : (
           <div
             ref={targetImageContainerRef}
-            className="relative w-full rounded-[24px] overflow-hidden mt-8 lg:mt-0 self-center"
+            className="relative w-full rounded-[24px] overflow-hidden mt-8 lg:mt-0 hidden lg:block self-center"
           >
             {imageInner}
           </div>

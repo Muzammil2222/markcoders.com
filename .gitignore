@@ -10,7 +10,7 @@ lerna-debug.log*
 node_modules
 dist
 dist-ssr
-dist.zip
+*.zip
 *.local
 
 # Nested local clone — keep offline only, never push
