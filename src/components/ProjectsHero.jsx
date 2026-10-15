@@ -38,11 +38,12 @@ const OurWorkCard = ({ imageRef, tagline, image, title }) => {
             fontWeight: 500,
             fontSize: '20px',
             lineHeight: '26px',
-            letterSpacing: '-1px',
+            letterSpacing: '-0.02em',
+            wordSpacing: '0.15em',
             verticalAlign: 'middle',
           }}
         >
-          Our work
+          Our Work
         </span>
         <h3
           className="mt-2.5 select-none text-left"

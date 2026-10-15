@@ -13,7 +13,7 @@ const testimonials = [
   {
     quote:
       'Pleasure to work with from start to finish. They translated complex flows into something intuitive a rare balance between aesthetics and functionality.',
-    name: 'Habib Rehman',
+    name: 'Steven Thoma',
   },
   {
     quote:
@@ -162,23 +162,50 @@ const TrustSection = () => {
     return () => ctx.revert();
   }, []);
 
+  // Track layout: [clone last] + real slides + [clone first] → seamless infinite loop
+  const n = testimonials.length;
+  const loopSlides = [
+    { ...testimonials[n - 1], _key: 'clone-last' },
+    ...testimonials.map((t, i) => ({ ...t, _key: `real-${i}` })),
+    { ...testimonials[0], _key: 'clone-first' },
+  ];
+
   // One step = viewport width + gap between slides
   const slideWidth = () => (viewportRef.current?.offsetWidth || 1) + SLIDE_GAP_PX;
 
-  const trackXForIndex = (index) => -index * slideWidth();
+  // Track index 1..n = real slides; 0 = last-clone; n+1 = first-clone
+  const trackIndexForLogical = (logical) => logical + 1;
+  const trackXForTrackIndex = (trackIndex) => -trackIndex * slideWidth();
 
-  const goToSlide = (nextIndex, { animate = true } = {}) => {
-    const n = testimonials.length;
-    const clamped = ((nextIndex % n) + n) % n;
+  const normalizeAfterWrap = (trackIndex) => {
+    const track = trackRef.current;
+    if (!track) return;
+    if (trackIndex === 0) {
+      // Landed on clone of last → jump to real last
+      gsap.set(track, { x: trackXForTrackIndex(n), force3D: true });
+      activeIndexRef.current = n - 1;
+      setActiveIndex(n - 1);
+    } else if (trackIndex === n + 1) {
+      // Landed on clone of first → jump to real first
+      gsap.set(track, { x: trackXForTrackIndex(1), force3D: true });
+      activeIndexRef.current = 0;
+      setActiveIndex(0);
+    }
+  };
+
+  const goToTrackIndex = (trackIndex, { animate = true } = {}) => {
     const track = trackRef.current;
     if (!track) return;
 
-    activeIndexRef.current = clamped;
-    setActiveIndex(clamped);
-    const x = trackXForIndex(clamped);
+    const x = trackXForTrackIndex(trackIndex);
+    const logical =
+      trackIndex <= 0 ? n - 1 : trackIndex >= n + 1 ? 0 : trackIndex - 1;
+    activeIndexRef.current = logical;
+    setActiveIndex(logical);
 
     if (!animate) {
       gsap.set(track, { x, force3D: true });
+      normalizeAfterWrap(trackIndex);
       isAnimatingRef.current = false;
       return;
     }
@@ -191,25 +218,43 @@ const TrustSection = () => {
       force3D: true,
       overwrite: true,
       onComplete: () => {
+        normalizeAfterWrap(trackIndex);
         isAnimatingRef.current = false;
       },
     });
+  };
+
+  const goToSlide = (logicalIndex, opts) => {
+    const clamped = ((logicalIndex % n) + n) % n;
+    goToTrackIndex(trackIndexForLogical(clamped), opts);
+  };
+
+  /** Step ±1 with seamless wrap through clones */
+  const stepSlide = (dir) => {
+    const from = activeIndexRef.current;
+    if (dir > 0) {
+      goToTrackIndex(trackIndexForLogical(from) + 1);
+    } else {
+      goToTrackIndex(trackIndexForLogical(from) - 1);
+    }
   };
 
   const startAutoplay = () => {
     clearInterval(timerRef.current);
     timerRef.current = setInterval(() => {
       if (dragRef.current.dragging || isAnimatingRef.current) return;
-      const from = activeIndexRef.current;
-      const to = (from + 1) % testimonials.length;
-      // Wrap last → first without scrubbing the whole track backward
-      goToSlide(to, { animate: from !== testimonials.length - 1 });
+      stepSlide(1);
     }, SLIDE_INTERVAL_MS);
   };
 
   useEffect(() => {
+    // Start on first real slide (track index 1)
+    goToTrackIndex(1, { animate: false });
     startAutoplay();
-    const onResize = () => goToSlide(activeIndexRef.current, { animate: false });
+    const onResize = () =>
+      goToTrackIndex(trackIndexForLogical(activeIndexRef.current), {
+        animate: false,
+      });
     window.addEventListener('resize', onResize);
     return () => {
       clearInterval(timerRef.current);
@@ -223,16 +268,12 @@ const TrustSection = () => {
   };
 
   const handlePrev = () => {
-    const from = activeIndexRef.current;
-    const to = (from - 1 + testimonials.length) % testimonials.length;
-    goToSlide(to, { animate: !(from === 0 && to === testimonials.length - 1) });
+    stepSlide(-1);
     startAutoplay();
   };
 
   const handleNext = () => {
-    const from = activeIndexRef.current;
-    const to = (from + 1) % testimonials.length;
-    goToSlide(to, { animate: !(from === testimonials.length - 1 && to === 0) });
+    stepSlide(1);
     startAutoplay();
   };
 
@@ -258,7 +299,7 @@ const TrustSection = () => {
     d.velocity = 0;
     d.dragging = false;
     d.locked = false;
-    d.originX = trackXForIndex(activeIndexRef.current);
+    d.originX = trackXForTrackIndex(trackIndexForLogical(activeIndexRef.current));
     clearInterval(timerRef.current);
     e.currentTarget.setPointerCapture?.(e.pointerId);
   };
@@ -278,20 +319,12 @@ const TrustSection = () => {
 
     const now = performance.now();
     const dt = Math.max(1, now - d.lastT);
-    d.velocity = ((e.clientX - d.lastX) / dt) * 16; // ~px per frame
+    d.velocity = ((e.clientX - d.lastX) / dt) * 16;
     d.lastX = e.clientX;
     d.lastT = now;
 
-    // Follow the finger — can hold mid-way between slides (Reels-style)
-    const w = slideWidth();
-    const n = testimonials.length;
-    let x = d.originX + dx;
-    const minX = -(n - 1) * w;
-    const maxX = 0;
-    if (x > maxX) x = maxX + (x - maxX) * 0.35;
-    else if (x < minX) x = minX + (x - minX) * 0.35;
-
-    gsap.set(trackRef.current, { x, force3D: true });
+    // Free drag across clones — no edge clamp (infinite feel)
+    gsap.set(trackRef.current, { x: d.originX + dx, force3D: true });
     e.preventDefault();
   };
 
@@ -302,20 +335,22 @@ const TrustSection = () => {
     if (d.dragging) {
       const w = slideWidth();
       const dx = d.lastX - d.startX;
-      const projected = -(d.originX + dx) / w; // fractional index under finger
-      let target = Math.round(projected);
+      const projected = -(d.originX + dx) / w; // fractional track index
+      let targetTrack = Math.round(projected);
 
-      // Fling / velocity bias like Reels
       if (Math.abs(d.velocity) > 0.8) {
-        target = d.velocity < 0 ? Math.ceil(projected) : Math.floor(projected);
+        targetTrack =
+          d.velocity < 0 ? Math.ceil(projected) : Math.floor(projected);
       } else if (Math.abs(dx) > w * 0.18) {
-        target = dx < 0 ? activeIndexRef.current + 1 : activeIndexRef.current - 1;
+        targetTrack =
+          trackIndexForLogical(activeIndexRef.current) + (dx < 0 ? 1 : -1);
       } else {
-        target = activeIndexRef.current;
+        targetTrack = trackIndexForLogical(activeIndexRef.current);
       }
 
-      target = Math.max(0, Math.min(testimonials.length - 1, target));
-      goToSlide(target);
+      // Keep within clone bounds [0 .. n+1]
+      targetTrack = Math.max(0, Math.min(n + 1, targetTrack));
+      goToTrackIndex(targetTrack);
       startAutoplay();
     } else {
       startAutoplay();
@@ -449,9 +484,9 @@ const TrustSection = () => {
                   gap: SLIDE_GAP_PX,
                 }}
               >
-                {testimonials.map((item) => (
+                {loopSlides.map((item) => (
                   <div
-                    key={item.name}
+                    key={item._key}
                     className="flex h-full w-full shrink-0 flex-col sm:flex-row items-center sm:items-stretch gap-4 sm:gap-6 md:gap-8 min-w-0 px-0 box-border"
                     style={{ width: '100%', minWidth: '100%', maxWidth: '100%' }}
                   >

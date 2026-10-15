@@ -34,7 +34,8 @@ const StoryCard = ({ imageRef }) => (
             fontWeight: 500,
             fontSize: '20px',
             lineHeight: '26px',
-            letterSpacing: '-1px',
+            letterSpacing: '-0.02em',
+            wordSpacing: '0.15em',
             verticalAlign: 'middle',
           }}
         >
