@@ -10,7 +10,7 @@ export const uiuxData = {
   hero: {
     title: 'UI/UX',
     subtitle: 'Branding shapes perception, builds trust, and creates lasting value.',
-    cardTitle: 'Our work',
+    cardTitle: 'Our Work',
     cardSubtitle: 'Designing a bold voice for thought leadership',
     cardImage: uiuxImg,
     cardImageAlt: 'UI/UX Design',

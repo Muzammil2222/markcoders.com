@@ -90,7 +90,7 @@ const OurWorkCard = ({ tagline, image, title }) => {
             verticalAlign: 'middle',
           }}
         >
-          Our work
+          Our Work
         </span>
         <h3
           className="mt-2.5 select-none text-left"

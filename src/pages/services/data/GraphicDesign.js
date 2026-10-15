@@ -9,10 +9,10 @@ export const GraphicDesignData = {
   hero: {
     title: 'Graphic Design',
     subtitle: 'Brand identities and digital visuals that help your business stay recognizable wherever customers meet you.',
-    cardTitle: 'Our work',
+    cardTitle: 'Our Work',
     cardSubtitle: 'Visual systems that travel with your brand',
     cardImage: image14,
-    cardImageAlt: 'Our work',
+    cardImageAlt: 'Our Work',
   },
   showcase: {
     imageSrc: image14,

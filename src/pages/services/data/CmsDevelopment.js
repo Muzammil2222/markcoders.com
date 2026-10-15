@@ -9,7 +9,7 @@ export const CmsDevelopmentData = {
   hero: {
     title: 'CMS Development',
     subtitle: 'Flexible websites and online stores that give your team practical control over pages, products, and content.',
-    cardTitle: 'Our work',
+    cardTitle: 'Our Work',
     cardSubtitle: 'Content systems your team can own',
     cardImage: cmsDevImg,
     cardImageAlt: 'CMS Development',

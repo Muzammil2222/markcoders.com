@@ -9,7 +9,7 @@ export const AppDevelopmentData = {
   hero: {
     title: 'App Development',
     subtitle: 'Mobile apps, web applications, and SaaS products built around your users and business requirements.',
-    cardTitle: 'Our work',
+    cardTitle: 'Our Work',
     cardSubtitle: 'Shipping products that scale with you',
     cardImage: appDevImg,
     cardImageAlt: 'App Development',

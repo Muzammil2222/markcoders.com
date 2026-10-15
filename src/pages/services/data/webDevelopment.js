@@ -10,7 +10,7 @@ export const webDevelopmentData = {
   hero: {
     title: 'Web Development',
     subtitle: 'Modern, responsive websites designed to communicate your value clearly and guide visitors toward action.',
-    cardTitle: 'Our work',
+    cardTitle: 'Our Work',
     cardSubtitle: 'Building digital experiences that convert',
     cardImage: websiteDevImg,
     cardImageAlt: 'Website Development',

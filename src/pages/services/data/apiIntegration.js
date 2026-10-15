@@ -10,10 +10,10 @@ export const apiIntegrationData = {
   hero: {
     title: 'Integrations',
     subtitle: 'Connected platforms and automated workflows that help your business tools work together.',
-    cardTitle: 'Our work',
+    cardTitle: 'Our Work',
     cardSubtitle: 'Integrations that remove friction',
     cardImage: image14,
-    cardImageAlt: 'Our work',
+    cardImageAlt: 'Our Work',
   },
   showcase: {
     imageSrc: image14,
