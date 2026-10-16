@@ -13,7 +13,7 @@ const testimonials = [
   {
     quote:
       'Pleasure to work with from start to finish. They translated complex flows into something intuitive a rare balance between aesthetics and functionality.',
-    name: 'Steven Thoma',
+    name: 'Steven Thomas',
   },
   {
     quote:
