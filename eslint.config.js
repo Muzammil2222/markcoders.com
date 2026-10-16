@@ -5,9 +5,7 @@ import reactRefresh from 'eslint-plugin-react-refresh'
 import { defineConfig, globalIgnores } from 'eslint/config'
 
 export default defineConfig([
-  // `techdejure/` is a vendored reference copy of another project, not our source.
-  // The two root-level CJS files are one-off scratch scripts, not app code.
-  globalIgnores(['dist', 'techdejure', 'extract_frames.js', 'fetchAtlas.js']),
+  globalIgnores(['dist', 'markcoders']),
   {
     files: ['**/*.{js,jsx}'],
     extends: [

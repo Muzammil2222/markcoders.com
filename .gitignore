@@ -16,9 +16,6 @@ dist-ssr
 # Nested local clone — keep offline only, never push
 markcoders.com/
 
-# Local reference copy of another project — not part of this site
-techdejure/
-
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json
