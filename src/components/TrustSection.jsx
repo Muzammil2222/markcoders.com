@@ -278,9 +278,7 @@ const TrustSection = () => {
   };
 
   const onPointerDown = (e) => {
-    if (typeof window !== 'undefined' && !window.matchMedia('(pointer: coarse)').matches) {
-      return;
-    }
+    // Desktop + mobile/tablet — click-drag or touch-swipe
     if (e.button != null && e.button !== 0) return;
     if (e.target.closest('button, a')) return;
 
@@ -458,12 +456,11 @@ const TrustSection = () => {
 
           {/* ── Right: Testimonial slider (dark) — swipeable on mobile ── */}
           <div
-            className="relative w-full lg:flex-1 min-w-0 min-h-0 sm:min-h-[360px] md:min-h-[400px] flex flex-col overflow-x-clip touch-pan-y select-none"
+            className="relative w-full lg:flex-1 min-w-0 min-h-0 sm:min-h-[360px] md:min-h-[400px] flex flex-col overflow-x-clip touch-pan-y select-none cursor-grab active:cursor-grabbing"
             style={{
               backgroundColor: '#151515',
               borderRadius: '20px',
               padding: 'clamp(20px, 3.5vw, 36px)',
-              cursor: 'grab',
             }}
             onPointerDown={onPointerDown}
             onPointerMove={onPointerMove}
