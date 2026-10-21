@@ -166,7 +166,7 @@ const AboutAndVideo = () => {
     >
       <div className="max-w-[1400px] mx-auto px-6 md:px-10 lg:px-16 mb-12 md:mb-32">
         {/* (All Work) Label */}
-        <div className="w-full text-center mb-8 sm:mb-12 md:mb-[110px] lg:mb-[130px]">
+        <div className="w-full text-center mb-14 sm:mb-16 md:mb-[110px] lg:mb-[130px]">
           <Link
             to="/portfolio"
             className="group inline-flex items-center gap-[0.12em] text-[#25A9E0] transition-transform duration-300 hover:scale-95 cursor-pointer pb-[0.1em] no-underline"

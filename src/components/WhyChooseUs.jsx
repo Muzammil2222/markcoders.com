@@ -1,71 +1,8 @@
-import { useEffect, useLayoutEffect, useRef } from 'react';
+import { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 gsap.registerPlugin(ScrollTrigger);
-
-const DESC_LINE_HEIGHT = 1.35;
-const DESC_LINES = 3;
-
-/**
- * Body copy always fills exactly 3-line height.
- * If text wraps to 1–2 lines, line-height grows so gaps expand (SS: sentence / gap / sentence).
- */
-const CardDesc = ({ text }) => {
-  const ref = useRef(null);
-
-  useLayoutEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-
-    const fit = () => {
-      const fontSize = parseFloat(getComputedStyle(el).fontSize) || 16;
-      const baseLh = fontSize * DESC_LINE_HEIGHT;
-      const slot = baseLh * DESC_LINES;
-
-      // Measure natural wrap at base line-height
-      el.style.height = 'auto';
-      el.style.lineHeight = String(DESC_LINE_HEIGHT);
-      const lines = Math.max(1, Math.round(el.scrollHeight / baseLh));
-
-      el.style.height = `${slot}px`;
-      // 2 lines → bigger gap so block matches 3-line height; 3 lines → normal lh
-      el.style.lineHeight =
-        lines >= DESC_LINES ? String(DESC_LINE_HEIGHT) : `${slot / lines}px`;
-    };
-
-    fit();
-    const ro =
-      typeof ResizeObserver !== 'undefined'
-        ? new ResizeObserver(fit)
-        : null;
-    ro?.observe(el);
-    window.addEventListener('resize', fit);
-    return () => {
-      ro?.disconnect();
-      window.removeEventListener('resize', fit);
-    };
-  }, [text]);
-
-  return (
-    <p
-      ref={ref}
-      className="text-white/85 group-hover/card:text-white transition-colors duration-300 font-medium self-end w-full max-w-[340px]"
-      style={{
-        fontFamily: 'Switzer, sans-serif',
-        fontSize: 'clamp(12px, 3vw, 18px)',
-        lineHeight: DESC_LINE_HEIGHT,
-        height: `calc(${DESC_LINE_HEIGHT}em * ${DESC_LINES})`,
-        letterSpacing: '-0.01em',
-        fontWeight: 500,
-        margin: 0,
-        overflow: 'hidden',
-      }}
-    >
-      {text}
-    </p>
-  );
-};
 
 const cards = [
   {
@@ -100,12 +37,11 @@ const cards = [
   }
 ];
 
-/** Fixed slots so number / headline / body share one grid across every card */
+/** Fixed rows so number / subtitle / body share the same baselines across cards */
 const Card = ({ card }) => (
   <div
     className="group/card w-[210px] md:w-[360px] lg:w-[420px] h-[200px] md:h-[240px] lg:h-[260px] shrink-0 rounded-[20px] md:rounded-[28px] px-5 py-4 md:px-9 md:py-6 grid grid-rows-[auto_auto_1fr] gap-2 md:gap-3 text-left transition-all duration-500 bg-[#151515] hover:bg-[#1B75BB] hover:-translate-y-1.5"
   >
-    {/* Row 1 — numbers share one baseline */}
     <h3
       className="text-white tracking-tight self-start w-full"
       style={{
@@ -120,8 +56,6 @@ const Card = ({ card }) => (
     >
       {card.title}
     </h3>
-
-    {/* Row 2 — headlines start on the same horizontal line (room for 2 lines) */}
     <p
       className="text-[#25A9E0] group-hover/card:text-white transition-colors duration-300 font-semibold self-start w-full"
       style={{
@@ -130,16 +64,25 @@ const Card = ({ card }) => (
         lineHeight: 1.25,
         minHeight: 'calc(1.25em * 2)',
         letterSpacing: '-0.02em',
-        wordSpacing: '0.08em',
         fontWeight: 600,
         margin: 0,
       }}
     >
       {card.subtitle}
     </p>
-
-    {/* Row 3 — exactly 3-line height; 2-line copy expands gaps between lines */}
-    <CardDesc text={card.desc} />
+    <p
+      className="text-white/85 group-hover/card:text-white transition-colors duration-300 font-medium self-start w-full max-w-[340px]"
+      style={{
+        fontFamily: 'Switzer, sans-serif',
+        fontSize: 'clamp(12px, 3vw, 18px)',
+        lineHeight: 1.35,
+        letterSpacing: '-0.01em',
+        fontWeight: 500,
+        margin: 0,
+      }}
+    >
+      {card.desc}
+    </p>
   </div>
 );
 
