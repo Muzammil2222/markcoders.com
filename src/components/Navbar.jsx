@@ -26,7 +26,7 @@ const CASE_STUDY_LINKS = [
 ];
 
 const NAV_LINKS = [
-  { label: 'About Us', to: '/about' },
+  { label: 'About Us', to: '/about-us' },
   { label: 'Services', to: '/services', children: SERVICE_LINKS },
   { label: 'Portfolio', to: '/portfolio' },
   { label: 'Case Studies', to: '/case-studies', children: CASE_STUDY_LINKS },

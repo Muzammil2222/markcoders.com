@@ -7,7 +7,7 @@ MarkCoders builds digital products that stand out and convert - from UI/UX and w
 ## Pages
 
 - [Home](https://www.markcoders.com/): Studio overview and featured work
-- [About](https://www.markcoders.com/about): Team, story, and how we work
+- [About](https://www.markcoders.com/about-us): Team, story, and how we work
 - [Services](https://www.markcoders.com/services): Full service catalog
 - [Portfolio](https://www.markcoders.com/portfolio): Selected projects and case studies
 - [Case Studies](https://www.markcoders.com/case-studies): In-depth project write-ups

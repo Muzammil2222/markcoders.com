@@ -6,7 +6,7 @@ const BRAND = 'MarkCoders'
 
 const STATIC_TITLES = {
   '/': BRAND,
-  '/about': `About Us - ${BRAND}`,
+  '/about-us': `About Us - ${BRAND}`,
   '/services': `Services - ${BRAND}`,
   '/services/ui-ux': `UI/UX Design - ${BRAND}`,
   '/services/web-development': `Web Development - ${BRAND}`,

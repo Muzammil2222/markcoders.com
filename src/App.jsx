@@ -1,5 +1,5 @@
 import { lazy, Suspense, useEffect, useRef, useState } from 'react'
-import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom'
+import { BrowserRouter, Routes, Route, Navigate, useLocation } from 'react-router-dom'
 import DocumentTitle from './components/DocumentTitle'
 import ScrollToTopButton from './components/ScrollToTopButton'
 import { setLenis, getLenis } from './lib/scrollBus'
@@ -218,7 +218,8 @@ function AppTree({ smooth }) {
       >
         <Routes>
           <Route path="/" element={<Home />} />
-          <Route path="/about" element={<About />} />
+          <Route path="/about-us" element={<About />} />
+          <Route path="/about" element={<Navigate to="/about-us" replace />} />
           <Route path="/services">
             <Route index element={<Services />} />
             <Route path="ui-ux" element={<UiUx />} />

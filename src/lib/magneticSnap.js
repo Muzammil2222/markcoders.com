@@ -3,7 +3,7 @@ import { getScrollY, scrollToTarget, subscribeScroll } from './scrollBus'
 /** Routes where soft section snap is enabled */
 export const SECTION_SNAP_PATHS = new Set([
   '/',
-  '/about',
+  '/about-us',
   '/services',
   '/portfolio',
 ])
