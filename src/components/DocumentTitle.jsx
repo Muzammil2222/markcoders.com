@@ -14,6 +14,7 @@ const STATIC_TITLES = {
   '/services/app-development': `App Development - ${BRAND}`,
   '/services/cms-development': `CMS Development - ${BRAND}`,
   '/services/graphic-design': `Graphic Design - ${BRAND}`,
+  '/services/cybersecurity': `Cybersecurity Services - ${BRAND}`,
   '/case-studies': `Case Studies - ${BRAND}`,
   '/portfolio': `Portfolio - ${BRAND}`,
   '/terms-&-conditions': `Terms & Conditions - ${BRAND}`,

@@ -7,6 +7,7 @@ import imgUiux from '../assets/whatwedo/uiux.webp';
 import imgCms from '../assets/whatwedo/cms.webp';
 import imgApp from '../assets/whatwedo/app.webp';
 import imgApi from '../assets/whatwedo/api.webp';
+import imgCyber from '../assets/whatwedo/cybersecurity.jpg';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -25,6 +26,7 @@ const services = [
     imgStyle: { w: 180, h: 340, fit: 'contain', bg: 'transparent', radius: 0, shadow: 'none' },
   },
   { num: '04', title: 'API Integration And Automation', color: '#FDCB6E', img: imgApi, to: '/services/api-integration' },
+  { num: '05', title: 'Cybersecurity Services', color: '#25A9E0', img: imgCyber, to: '/services/cybersecurity' },
 ];
 
 const getImgStyle = (service) => ({ ...DEFAULT_IMG, ...service.imgStyle });

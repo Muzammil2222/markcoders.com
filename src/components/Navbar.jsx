@@ -11,6 +11,7 @@ const SERVICE_LINKS = [
   { label: 'CMS Development', to: '/services/cms-development' },
   { label: 'Graphic Design', to: '/services/graphic-design' },
   { label: 'API Integration', to: '/services/api-integration' },
+  { label: 'Cybersecurity', to: '/services/cybersecurity' },
 ];
 
 const CASE_STUDY_LINKS = [

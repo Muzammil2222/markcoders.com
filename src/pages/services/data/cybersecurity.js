@@ -1,0 +1,562 @@
+import cybersecurityImg from '../../../assets/services/cybersecurity.jpg';
+
+export const CALENDLY_URL = 'https://calendly.com/saarang-markcoders/30min';
+
+export const cybersecurityData = {
+  hero: {
+    title: 'Cybersecurity',
+    subtitle:
+      "Security, from a builder's perspective — penetration testing, risk and compliance, cloud review, control validation and SOC maturity.",
+    cardTitle: 'Capability Profile',
+    cardSubtitle: '100+ engagements · OSCP, CISM, CRTP',
+    cardImage: cybersecurityImg,
+    cardImageAlt: 'MarkCoders Cybersecurity Services',
+  },
+
+  showcase: {
+    imageSrc: cybersecurityImg,
+    imageAlt: 'MarkCoders Cybersecurity Practice',
+  },
+
+  offerings: {
+    headingLine1: 'Cybersecurity That',
+    headingLine2: 'Secures Real Systems',
+    headingIndent: 'Cyber ',
+    collageImage: cybersecurityImg,
+    collageAlt: 'Cybersecurity Services Overview',
+    items: [
+      'Penetration Testing & VAPT',
+      'Risk Assessment',
+      'Compliance Readiness',
+      'Configuration Review',
+      'Cloud Security Review',
+      'Security Control Validation',
+      'SOC Maturity Assessment',
+    ],
+  },
+
+  about: {
+    headingLine1: 'Security from the people',
+    headingLine2: 'who build the software',
+    lead: 'MarkCoders is a software engineering company. Our cybersecurity practice secures what modern teams build — web, mobile, API and cloud — and tests it the way it is actually put together and broken into.',
+    whoWeAre:
+      'We come from shipping real products — web and mobile applications, SaaS platforms, APIs and cloud. That engineering background is exactly what makes our security work sharp: we know where software bends, because we have built it. Today that same team secures the products other businesses depend on, for clients across many countries, to recognised international standards.',
+    pillars: [
+      {
+        num: '01',
+        title: "Builder's DNA",
+        description: 'Security led by engineers who ship software',
+      },
+      {
+        num: '02',
+        title: 'International',
+        description: 'Remote delivery to clients in many countries',
+      },
+      {
+        num: '03',
+        title: 'Standards-aligned',
+        description: 'OWASP, NIST, ISO, CIS and MITRE ATT&CK',
+      },
+      {
+        num: '04',
+        title: 'Evidence-based',
+        description: 'Findings are proven and reproducible, not assumed',
+      },
+    ],
+    deliverablesSummary: [
+      {
+        num: '01',
+        category: 'Offensive security',
+        detail: 'Penetration testing and vulnerability assessment',
+      },
+      {
+        num: '02',
+        category: 'Governance',
+        detail: 'Risk and international compliance readiness',
+      },
+      {
+        num: '03',
+        category: 'Technical assurance',
+        detail: 'Configuration, cloud and control validation',
+      },
+      {
+        num: '04',
+        category: 'Operations',
+        detail: 'SOC maturity assessment',
+      },
+    ],
+    certifiedBanner:
+      'Our consultants hold OSCP, CISM and CRTP, have delivered 100+ engagements across banking, aviation, insurance and government, and hold Hall-of-Fame recognition from BMW, Dell and Huawei.',
+  },
+
+  servicesSection: {
+    headingLine1: 'Seven services,',
+    headingLine2: 'one standard of rigour',
+    subtitle:
+      'From offensive testing to governance and operations — each service is scoped tightly, run to a recognised framework, and delivered with evidence.',
+    services: [
+      {
+        id: 'vapt',
+        number: '01',
+        title: 'Penetration Testing & VAPT',
+        shortDesc: 'Safe, evidenced exploitation of apps, APIs, mobile and networks',
+        headline:
+          'Finding the vulnerabilities that matter — exploited safely, proven with evidence, and explained in business terms.',
+        glanceStandards: 'OWASP · PTES · NIST 800-115',
+        whatWeAssess: [
+          {
+            title: 'Web applications & APIs',
+            detail: 'OWASP Top 10 and ASVS, across the full request surface',
+          },
+          {
+            title: 'Mobile applications',
+            detail: 'iOS and Android clients and the APIs behind them',
+          },
+          {
+            title: 'External & internal networks',
+            detail: 'Infrastructure, services and segmentation',
+          },
+          {
+            title: 'Auth, access control & logic',
+            detail: 'Privilege, IDOR and business-logic abuse',
+          },
+          {
+            title: 'Safe, controlled exploitation',
+            detail: 'Confirming real impact without disruption',
+          },
+        ],
+        frameworks: ['OWASP Top 10', 'OWASP ASVS', 'PTES', 'NIST SP 800-115'],
+        whatYouReceive:
+          'Risk-rated findings with a reproducible proof of concept, CVSS 3.1 scoring, business impact and prioritised remediation — followed by a revalidation that confirms the fixes hold.',
+      },
+      {
+        id: 'risk-assessment',
+        number: '02',
+        title: 'Risk Assessment',
+        shortDesc: 'Where risk really sits, rated and prioritised for treatment',
+        headline:
+          'Understanding where risk actually sits, so investment goes where it reduces the most exposure.',
+        glanceStandards: 'ISO 27005 · NIST 800-30 · RMF',
+        whatWeAssess: [
+          {
+            title: 'Assets & data',
+            detail: 'What matters, where it lives and who owns it',
+          },
+          {
+            title: 'Threats & likelihood',
+            detail: 'Realistic threat scenarios and probability',
+          },
+          {
+            title: 'Business impact',
+            detail: 'Rating each risk by consequence, not guesswork',
+          },
+          {
+            title: 'Existing controls',
+            detail: 'What is mitigating risk today, and the residual',
+          },
+          {
+            title: 'Treatment plan',
+            detail: 'Prioritised actions with owners and timelines',
+          },
+        ],
+        frameworks: ['ISO 27005', 'NIST SP 800-30', 'NIST RMF'],
+        whatYouReceive:
+          'A risk register and heat map tied to your business, with a prioritised treatment roadmap that puts budget where it cuts the most risk.',
+      },
+      {
+        id: 'compliance-readiness',
+        number: '03',
+        title: 'Compliance Readiness',
+        shortDesc: 'Gap assessment and a clear path to the standard',
+        headline:
+          'A clear, evidence-based read of where you stand against the standard — and exactly what it takes to get ready.',
+        glanceStandards: 'ISO 27001 · NIST · SOC 2 · HIPAA · GDPR',
+        whatWeAssess: [
+          {
+            title: 'Control-by-control gap',
+            detail: 'Assessed against the target standard',
+          },
+          {
+            title: 'Policy, process & evidence',
+            detail: 'What is documented, done and provable',
+          },
+          {
+            title: 'Data handling & privacy',
+            detail: 'How personal and sensitive data is managed',
+          },
+          {
+            title: 'Technical & org controls',
+            detail: 'The safeguards the standard expects',
+          },
+          {
+            title: 'Path to readiness',
+            detail: 'Prioritised, sequenced remediation',
+          },
+        ],
+        frameworks: ['ISO 27001', 'NIST CSF / 800-53', 'SOC 2', 'HIPAA', 'GDPR'],
+        whatYouReceive:
+          'A gap report and readiness roadmap. We prepare you for audit and certification — ISO 27001 certificates are issued only by an accredited body, and HIPAA and GDPR have no certificate, so we deliver readiness, not a false badge.',
+      },
+      {
+        id: 'configuration-review',
+        number: '04',
+        title: 'Configuration Review',
+        shortDesc: 'Systems and devices hardened to the benchmarks',
+        headline:
+          'Checking that the systems you run are hardened the way the benchmarks say they should be.',
+        glanceStandards: 'CIS Benchmarks',
+        whatWeAssess: [
+          {
+            title: 'Operating systems & servers',
+            detail: 'Windows and Linux hosts and workstations',
+          },
+          {
+            title: 'Databases & app servers',
+            detail: 'Engines, services and middleware',
+          },
+          {
+            title: 'Network devices',
+            detail: 'Firewalls, switches and routers',
+          },
+          {
+            title: 'Baseline hardening',
+            detail: 'Measured against CIS Benchmarks',
+          },
+          {
+            title: 'Configuration drift',
+            detail: 'Gaps that have crept in over time',
+          },
+        ],
+        frameworks: ['CIS Benchmarks', 'Vendor hardening guides'],
+        whatYouReceive:
+          'A per-system hardening report mapped to CIS controls, with clear, specific remediation steps and a prioritised fix list.',
+      },
+      {
+        id: 'cloud-security-review',
+        number: '05',
+        title: 'Cloud Security Review',
+        shortDesc: 'Cloud posture — identity, data, network, logging',
+        headline:
+          'Reviewing how your cloud is built and configured — identity, data, network and logging — against the cloud benchmarks.',
+        glanceStandards: 'CIS Cloud · Well-Architected · CSA',
+        whatWeAssess: [
+          {
+            title: 'Identity & access',
+            detail: 'IAM, roles and least privilege',
+          },
+          {
+            title: 'Storage & data',
+            detail: 'Encryption and public-exposure checks',
+          },
+          {
+            title: 'Network & segmentation',
+            detail: 'Security groups, boundaries and exposure',
+          },
+          {
+            title: 'Logging & monitoring',
+            detail: 'Audit trails, guardrails and alerting',
+          },
+          {
+            title: 'Posture vs benchmarks',
+            detail: 'CIS Foundations and Well-Architected',
+          },
+        ],
+        frameworks: ['CIS AWS / Azure / GCP', 'AWS Well-Architected', 'CSA CCM'],
+        whatYouReceive:
+          'A cloud posture report per account or subscription, with prioritised misconfiguration fixes and guardrails to stop them recurring.',
+      },
+      {
+        id: 'security-control-validation',
+        number: '06',
+        title: 'Security Control Validation',
+        shortDesc: 'Proof your security tools detect and block real attacks',
+        headline:
+          'Proving your security tools actually detect and block real attacks — not just that they are installed.',
+        glanceStandards: 'MITRE ATT&CK · NIST 800-53A',
+        whatWeAssess: [
+          {
+            title: 'Endpoint protection',
+            detail: 'EDR, antivirus and host controls',
+          },
+          {
+            title: 'Email & web filtering',
+            detail: 'Phishing, payload and content controls',
+          },
+          {
+            title: 'Network controls',
+            detail: 'WAF, IPS and perimeter defences',
+          },
+          {
+            title: 'SIEM detection',
+            detail: 'Alerting and detection coverage',
+          },
+          {
+            title: 'Tested with ATT&CK',
+            detail: 'Real adversary techniques, safely run',
+          },
+        ],
+        frameworks: ['MITRE ATT&CK', 'NIST SP 800-53A'],
+        whatYouReceive:
+          'A control-effectiveness matrix showing which techniques were detected, blocked or missed — with specific tuning recommendations to close the gaps.',
+      },
+      {
+        id: 'soc-maturity-assessment',
+        number: '07',
+        title: 'SOC Maturity Assessment',
+        shortDesc: 'How capable your security operations really are',
+        headline:
+          'A structured read of how capable your security operations really are, and where to invest to level up.',
+        glanceStandards: 'SOC-CMM · MITRE ATT&CK',
+        whatWeAssess: [
+          {
+            title: 'People, process, technology',
+            detail: 'The three pillars of the SOC',
+          },
+          {
+            title: 'Detection & response',
+            detail: 'Triage, escalation and incident handling',
+          },
+          {
+            title: 'Use-case coverage',
+            detail: 'What you can actually detect today',
+          },
+          {
+            title: 'Threat intel & hunting',
+            detail: 'Proactive capability and inputs',
+          },
+          {
+            title: 'Scored on SOC-CMM',
+            detail: 'An objective maturity baseline',
+          },
+        ],
+        frameworks: ['SOC-CMM', 'MITRE ATT&CK'],
+        whatYouReceive:
+          'A maturity scorecard across every SOC domain, with a prioritised, realistic improvement roadmap to raise capability where it counts.',
+      },
+    ],
+  },
+
+  // Feeds directly into the native ServiceFramework stacking-cards component!
+  framework: {
+    headingLine1: 'A disciplined',
+    headingLine2: 'engagement',
+    ctaLabel: 'Scope an Engagement',
+    cards: [
+      {
+        title: 'SCOPE & AUTHORISE',
+        number: '01',
+        description:
+          'Agree targets, rules of engagement, access and emergency contacts. Nothing is tested without signed authorisation.',
+        items: [
+          'Written authorisation & rules of engagement',
+          'Target scope, access & emergency contacts',
+          'Cross-border data-handling paperwork',
+        ],
+      },
+      {
+        title: 'RECON & ASSESSMENT',
+        number: '02',
+        description:
+          'Map the attack surface and gather the evidence each control and system needs for a complete picture.',
+        items: [
+          'Attack-surface & architecture mapping',
+          'Baseline, policy & control evidence collection',
+          'Threat & business-impact context',
+        ],
+      },
+      {
+        title: 'TESTING & ANALYSIS',
+        number: '03',
+        description:
+          'Safe, controlled testing. Validate every finding, remove false positives, and rate by real risk and impact.',
+        items: [
+          'Controlled exploitation with safeguards',
+          'Zero false positives — every finding proven',
+          'CVSS 3.1 & real business-impact scoring',
+        ],
+      },
+      {
+        title: 'REPORTING',
+        number: '04',
+        description:
+          'An executive summary, risk-rated findings with proof, and prioritised, specific remediation guidance.',
+        items: [
+          'Board-ready executive summary',
+          'Reproducible proof of concept per finding',
+          'Prioritised fixes mapped to standards',
+        ],
+      },
+      {
+        title: 'REVALIDATION',
+        number: '05',
+        description:
+          'Retest the fixes once you have applied them and confirm each issue is genuinely closed.',
+        items: [
+          'Hands-on verification of applied fixes',
+          'Updated closure confirmation',
+          'Audit-ready final sign-off',
+        ],
+      },
+    ],
+  },
+
+  safeguard: {
+    eyebrow: 'AUTHORISED, SAFE, NON-DISRUPTIVE',
+    text: 'Testing is only ever carried out under written authorisation and an agreed rules-of-engagement document, with safeguards to protect availability. Cross-border engagements include the client authorisation and data-handling paperwork each jurisdiction expects.',
+  },
+
+  deliverables: {
+    headingLine1: 'Reports people',
+    headingLine2: 'actually act on',
+    subtitle:
+      'Every engagement ends in a report built to be used — clear enough for the board, specific enough for the engineers.',
+    items: [
+      {
+        num: '01',
+        title: 'Executive summary',
+        description:
+          'Your security posture and the key risks, in plain business language for decision-makers.',
+      },
+      {
+        num: '02',
+        title: 'Risk-rated findings',
+        description:
+          'Every issue with severity, CVSS 3.1, likelihood and business impact — no ambiguity on what matters.',
+      },
+      {
+        num: '03',
+        title: 'Proof & evidence',
+        description:
+          'A reproducible proof of concept for each finding, so nothing is taken on trust.',
+      },
+      {
+        num: '04',
+        title: 'Prioritised remediation',
+        description:
+          'Specific, actionable fixes with suggested owners and sequencing — not generic advice.',
+      },
+      {
+        num: '05',
+        title: 'Revalidation',
+        description:
+          'Confirmation, after your fixes, that each issue is genuinely closed.',
+      },
+      {
+        num: '06',
+        title: 'Standards mapping',
+        description:
+          'Findings mapped to the relevant framework — OWASP, CIS, ATT&CK or the target standard.',
+      },
+    ],
+  },
+
+  standards: {
+    headingLine1: 'Recognised methods,',
+    headingLine2: 'defensible results',
+    subtitle:
+      'We work to the standards your auditors, partners and regulators already recognise — so our findings carry weight.',
+    items: [
+      { name: 'OWASP Top 10 / ASVS', category: 'Web and API security testing' },
+      { name: 'PTES', category: 'Penetration testing execution standard' },
+      { name: 'NIST SP 800-115', category: 'Technical security testing & assessment' },
+      { name: 'ISO 27001 / 27005', category: 'Information security management & risk' },
+      { name: 'NIST CSF / 800-53 / 800-30', category: 'Cybersecurity framework, controls & risk' },
+      { name: 'CIS Benchmarks', category: 'Secure configuration baselines' },
+      { name: 'MITRE ATT&CK', category: 'Adversary tactics & techniques' },
+      { name: 'CSA CCM', category: 'Cloud controls matrix' },
+      { name: 'SOC-CMM', category: 'Security operations maturity' },
+    ],
+  },
+
+  whyMarkCoders: {
+    headingLine1: 'What sets our',
+    headingLine2: 'security work apart',
+    subtitle:
+      'The right security partner for teams who build — recognised methods, proven findings, and reports that drive action.',
+    items: [
+      {
+        number: '01',
+        title: "Builder's perspective",
+        description:
+          'We have shipped real software, so we find the flaws that come from how systems are really built and deployed — not just what a scanner prints.',
+      },
+      {
+        number: '02',
+        title: 'Senior-led & certified',
+        description:
+          'Engagements are run hands-on by offensive-security practitioners holding OSCP, CISM, CRTP, a published CVE, and Hall-of-Fame recognition from BMW, Dell and Huawei.',
+      },
+      {
+        number: '03',
+        title: 'Evidence over checklists',
+        description:
+          "Every finding is proven with a safe, controlled proof of concept and scored by real business impact — never a scanner's guess.",
+      },
+      {
+        number: '04',
+        title: 'International delivery',
+        description:
+          'Delivered remotely to clients across many countries and time zones, backed by the authorisation and data-handling paperwork each jurisdiction expects.',
+      },
+      {
+        number: '05',
+        title: 'Standards you can trust',
+        description:
+          'OWASP, PTES, NIST, ISO, CIS and MITRE ATT&CK — recognised methods that make results repeatable and defensible to auditors and partners.',
+      },
+      {
+        number: '06',
+        title: 'Clear, fix-focused reporting',
+        description:
+          'Risk-rated and prioritised for both engineers and executives — with specific remediation guidance and a revalidation pass confirming issues are closed.',
+      },
+    ],
+  },
+
+  credentials: {
+    headingLine1: 'A certified team behind',
+    headingLine2: 'every engagement',
+    subtitle:
+      "Our practice is led by a senior offensive-security consultant and backed by a team carrying the industry's recognised certifications and a real track record of delivery.",
+    stats: [
+      { value: '100+', label: 'Engagements delivered' },
+      { value: '7+', label: 'Years offensive security' },
+      { value: '7+', label: 'Certifications held' },
+      { value: '3+', label: 'Hall-of-Fame vendors' },
+    ],
+    certifications: [
+      'OSCP · OSCP+',
+      'CISM',
+      'CRTP',
+      'eCTHP',
+      'eWPT',
+      'CEH Practical',
+    ],
+    recognition: [
+      {
+        title: 'Published CVE',
+        detail: 'CVE-2025-71028 — a critical SQL-injection vulnerability, responsibly disclosed',
+      },
+      {
+        title: 'Hall of Fame',
+        detail: 'Recognised by BMW, Dell and Huawei for responsible vulnerability disclosure',
+      },
+      {
+        title: 'Sector experience',
+        detail: 'Banking, aviation, insurance and government engagements across the region',
+      },
+    ],
+    closingNote:
+      'Security is only as good as the people doing it — every engagement is led hands-on by senior, certified offensive-security talent, never handed to juniors behind a scanner.',
+  },
+
+  cta: {
+    eyebrow: "LET'S TALK",
+    titleLine1: 'Let us test it before',
+    titleLine2: 'someone else does.',
+    description:
+      'Tell us what you are building or running, and we will scope the right engagement — a focused penetration test, a compliance readiness review, or a full security baseline. A short call is all it takes to start.',
+    buttonLabel: 'Book a Security Call',
+    buttonHref: CALENDLY_URL,
+  },
+};

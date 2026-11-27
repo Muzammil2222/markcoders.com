@@ -18,6 +18,7 @@ import cmsDevImg from '../../assets/services/CMSDevelopment-BqtLsmuH.webp';
 import uiuxImg from '../../assets/services/UIUXDesign-Drsg_a-L.webp';
 import graphicDesignImg from '../../assets/services/GraphicDesign-DhYkR5Ad.webp';
 import apiImg from '../../assets/services/api.png';
+import cybersecurityImg from '../../assets/services/cybersecurity.jpg';
 
 const websiteDevData = [
   { title: 'Marketing & Brand Websites', content: 'Purpose-built websites for companies, service providers, startups, and established brands that need a stronger online presence.' },
@@ -61,6 +62,14 @@ const apiData = [
   { title: 'Workflow Automation', content: 'Automating repetitive tasks between your internal tools to save time, reduce human error, and increase efficiency.' },
   { title: 'CRM, Payment & Booking Connections', content: 'Synchronizing customer data, automating invoicing, and handling complex booking schedules seamlessly.' },
   { title: 'Data Synchronization & Monitoring', content: 'Real-time data mapping and robust error tracking to ensure all connected systems stay perfectly aligned.' },
+];
+
+const cybersecurityData = [
+  { title: 'Penetration Testing & VAPT', content: 'Safe, evidenced exploitation of web applications, APIs, mobile apps, and internal/external networks — with CVSS 3.1 scoring, proof of concept, and revalidation.' },
+  { title: 'Risk Assessment', content: 'Identify, rate, and prioritise cyber risks to your business using ISO 27005 and NIST 800-30, delivered with a risk register and treatment roadmap.' },
+  { title: 'Compliance Readiness', content: 'Control-by-control gap assessment and audit-readiness roadmaps aligned to ISO 27001, NIST CSF / 800-53, SOC 2, HIPAA, and GDPR.' },
+  { title: 'Configuration & Cloud Security Review', content: 'Hardening reviews across servers, databases, network devices, and AWS, Azure, and GCP cloud tenants measured against CIS Benchmarks and CSA CCM.' },
+  { title: 'Security Control Validation & SOC Maturity', content: 'ATT&CK-based testing of EDR, SIEM, WAF, and email controls alongside SOC-CMM maturity scoring and capability roadmaps.' },
 ];
 
 function Services() {
@@ -176,6 +185,19 @@ function Services() {
             imageSrc={apiImg}
             imageAlt="API Integration & Automation"
             to="/services/api-integration"
+          />
+        </div>
+
+        <hr className="service-section-hr mx-auto w-[90%] sm:w-[92%] max-w-[1400px] border-0 h-px bg-gradient-to-r from-transparent via-white/25 to-transparent" />
+
+        <div className="reel-item">
+          <ServiceSection 
+            title="Cybersecurity Services"
+            subtitle="Security, from a builder's perspective — penetration testing, risk and compliance readiness, cloud and configuration review, control validation, and SOC maturity delivered to international standards."
+            accordionData={cybersecurityData}
+            imageSrc={cybersecurityImg}
+            imageAlt="Cybersecurity Services"
+            to="/services/cybersecurity"
           />
         </div>
 
