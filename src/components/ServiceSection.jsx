@@ -5,7 +5,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 gsap.registerPlugin(ScrollTrigger);
 
-const ServiceSection = ({ title, subtitle, accordionData, imageSrc, imageAlt, reverse = false, to }) => {
+const ServiceSection = ({ title, subtitle, accordionData, imageSrc, imageAlt, reverse = false, to, coverImage = false }) => {
   const [openIndex, setOpenIndex] = useState(0);
   const sectionRef = useRef(null);
   const contentRef = useRef(null);
@@ -49,7 +49,9 @@ const ServiceSection = ({ title, subtitle, accordionData, imageSrc, imageAlt, re
     <img
       src={imageSrc}
       alt={imageAlt}
-      className={`block w-full h-auto rounded-[24px] transition-transform duration-500 ease-out ${
+      className={`block w-full ${
+        coverImage ? 'aspect-[1075/1600] object-cover object-center' : 'h-auto'
+      } rounded-[24px] transition-transform duration-500 ease-out ${
         to ? 'group-hover:scale-[1.03]' : ''
       }`}
     />

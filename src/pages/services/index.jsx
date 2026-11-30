@@ -198,6 +198,7 @@ function Services() {
             imageSrc={cybersecurityImg}
             imageAlt="Cybersecurity Services"
             to="/services/cybersecurity"
+            coverImage
           />
         </div>
 

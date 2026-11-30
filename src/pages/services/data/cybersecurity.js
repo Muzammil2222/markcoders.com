@@ -1,4 +1,4 @@
-import cybersecurityImg from '../../../assets/services/cybersecurity.jpg';
+import cybersecurityImg from '../../../assets/services/cybersecurity-service.jpg';
 import cybersecurityCollageImg from '../../../assets/services/collages/cybersecurity.jpg';
 
 export const CALENDLY_URL = 'https://calendly.com/saarang-markcoders/30min';
