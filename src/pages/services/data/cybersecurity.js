@@ -1,4 +1,5 @@
 import cybersecurityImg from '../../../assets/services/cybersecurity.jpg';
+import cybersecurityCollageImg from '../../../assets/services/collages/cybersecurity.jpg';
 
 export const CALENDLY_URL = 'https://calendly.com/saarang-markcoders/30min';
 
@@ -22,7 +23,7 @@ export const cybersecurityData = {
     headingLine1: 'Cybersecurity That',
     headingLine2: 'Secures Real Systems',
     headingIndent: 'Cyber ',
-    collageImage: cybersecurityImg,
+    collageImage: cybersecurityCollageImg,
     collageAlt: 'Cybersecurity Services Overview',
     items: [
       'Penetration Testing & VAPT',
