@@ -77,6 +77,12 @@ const cards = [
     desc: 'Connected platforms and automated workflows that reduce repetitive work, improve data movement, and help your business tools work together.',
     to: '/services/api-integration',
   },
+  {
+    number: '07',
+    title: 'CYBERSECURITY SERVICES',
+    desc: "Security, from a builder's perspective — penetration testing, risk and compliance readiness, cloud and configuration review, control validation, and SOC maturity.",
+    to: '/services/cybersecurity',
+  },
 ];
 
 const ToolsSection = () => {

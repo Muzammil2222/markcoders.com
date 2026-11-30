@@ -254,10 +254,9 @@ const ServiceFramework = ({
               rel="noopener noreferrer"
               className="inline-flex items-center gap-3 text-white transition-all duration-300 hover:scale-105 hover:shadow-lg cursor-pointer w-fit shrink-0"
               style={{
-                width: '243px',
                 height: '53px',
-                paddingLeft: '18px',
-                paddingRight: '22px',
+                paddingLeft: '22px',
+                paddingRight: '26px',
                 borderRadius: '14px',
                 background: '#25A9E0',
                 boxShadow: '0 4px 20px rgba(37, 169, 224, 0.3)',
