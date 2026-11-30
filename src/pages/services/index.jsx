@@ -18,7 +18,7 @@ import cmsDevImg from '../../assets/services/CMSDevelopment-BqtLsmuH.webp';
 import uiuxImg from '../../assets/services/UIUXDesign-Drsg_a-L.webp';
 import graphicDesignImg from '../../assets/services/GraphicDesign-DhYkR5Ad.webp';
 import apiImg from '../../assets/services/api.png';
-import cybersecurityImg from '../../assets/services/cybersecurity-service.jpg';
+import cybersecurityImg from '../../assets/services/cybersecurity-service.webp';
 
 const websiteDevData = [
   { title: 'Marketing & Brand Websites', content: 'Purpose-built websites for companies, service providers, startups, and established brands that need a stronger online presence.' },

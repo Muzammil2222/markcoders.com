@@ -7,7 +7,7 @@ import imgUiux from '../assets/whatwedo/uiux.webp';
 import imgCms from '../assets/whatwedo/cms.webp';
 import imgApp from '../assets/whatwedo/app.webp';
 import imgApi from '../assets/whatwedo/api.webp';
-import imgCyber from '../assets/whatwedo/cybersecurity.jpg';
+import imgCyber from '../assets/whatwedo/cybersecurity.webp';
 
 gsap.registerPlugin(ScrollTrigger);
 

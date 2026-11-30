@@ -1,4 +1,4 @@
-import cybersecurityImg from '../../../assets/services/cybersecurity-service.jpg';
+import cybersecurityImg from '../../../assets/services/cybersecurity-service.webp';
 import cybersecurityCollageImg from '../../../assets/services/collages/cybersecurity.jpg';
 import cybersecurityCtaImg from '../../../assets/services/cybersecurity-cta.jpg';
 
