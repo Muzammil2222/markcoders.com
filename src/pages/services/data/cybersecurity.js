@@ -1,5 +1,6 @@
 import cybersecurityImg from '../../../assets/services/cybersecurity-service.jpg';
 import cybersecurityCollageImg from '../../../assets/services/collages/cybersecurity.jpg';
+import cybersecurityCtaImg from '../../../assets/services/cybersecurity-cta.jpg';
 
 export const CALENDLY_URL = 'https://calendly.com/saarang-markcoders/30min';
 
@@ -516,7 +517,7 @@ export const cybersecurityData = {
 
   whyMarkCoders: {
     headingLine1: 'What sets our',
-    headingLine2: 'security work apart',
+    headingLine2: 'work apart',
     subtitle:
       'The right security partner for teams who build — recognised methods, proven findings, and reports that drive action.',
     items: [
@@ -604,5 +605,7 @@ export const cybersecurityData = {
       'Tell us what you are building or running, and we will scope the right engagement — a focused penetration test, a compliance readiness review, or a full security baseline. A short call is all it takes to start.',
     buttonLabel: 'Book a Security Call',
     buttonHref: CALENDLY_URL,
+    imageSrc: cybersecurityCtaImg,
+    imageAlt: 'Active perimeter security testing radar',
   },
 };

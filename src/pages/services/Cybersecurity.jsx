@@ -646,39 +646,52 @@ const Cybersecurity = () => {
                     'radial-gradient(circle, rgba(37,169,224,0.2) 0%, transparent 70%)',
                 }}
               />
-              <div className="relative z-10 max-w-3xl">
-                <div className="text-xs font-semibold tracking-[0.2em] uppercase text-[#25A9E0] mb-4">
-                  {cta.eyebrow}
-                </div>
-                <h2
-                  className="font-medium text-white"
-                  style={{
-                    fontSize: 'clamp(36px, 5.5vw, 76px)',
-                    lineHeight: '1.05',
-                    letterSpacing: 'clamp(-1.5px, -0.25vw, -3.4px)',
-                  }}
-                >
-                  {cta.titleLine1}
-                  <br />
-                  <span className="text-[#25A9E0]">{cta.titleLine2}</span>
-                </h2>
-                <p className="mt-6 text-[18px] md:text-[20px] text-[#a1a1aa] leading-[1.65] max-w-2xl">
-                  {cta.description}
-                </p>
-                <div className="mt-9 flex flex-wrap items-center gap-4">
-                  <a
-                    href={cta.buttonHref}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-3 px-7 py-4 rounded-[14px] text-[17px] font-medium text-white no-underline transition-all duration-300 hover:scale-105"
+              <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 items-center gap-10 lg:gap-12">
+                <div className="lg:col-span-7">
+                  <div className="text-xs font-semibold tracking-[0.2em] uppercase text-[#25A9E0] mb-4">
+                    {cta.eyebrow}
+                  </div>
+                  <h2
+                    className="font-medium text-white"
                     style={{
-                      background: '#25A9E0',
-                      boxShadow: '0 4px 20px rgba(37, 169, 224, 0.35)',
+                      fontSize: 'clamp(36px, 5vw, 68px)',
+                      lineHeight: '1.05',
+                      letterSpacing: 'clamp(-1.5px, -0.25vw, -3.2px)',
                     }}
                   >
-                    <ArrowDiag />
-                    {cta.buttonLabel}
-                  </a>
+                    {cta.titleLine1}
+                    <br />
+                    <span className="text-[#25A9E0]">{cta.titleLine2}</span>
+                  </h2>
+                  <p className="mt-6 text-[18px] md:text-[20px] text-[#a1a1aa] leading-[1.65] max-w-2xl">
+                    {cta.description}
+                  </p>
+                  <div className="mt-9 flex flex-wrap items-center gap-4">
+                    <a
+                      href={cta.buttonHref}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-3 px-7 py-4 rounded-[14px] text-[17px] font-medium text-white no-underline transition-all duration-300 hover:scale-105"
+                      style={{
+                        background: '#25A9E0',
+                        boxShadow: '0 4px 20px rgba(37, 169, 224, 0.35)',
+                      }}
+                    >
+                      <ArrowDiag />
+                      {cta.buttonLabel}
+                    </a>
+                  </div>
+                </div>
+
+                <div className="lg:col-span-5">
+                  <div className="relative rounded-[20px] overflow-hidden border border-white/10 bg-[#00060B] shadow-[0_0_50px_rgba(37,169,224,0.12)]">
+                    <img
+                      src={cta.imageSrc}
+                      alt={cta.imageAlt}
+                      className="block w-full h-auto object-cover"
+                      draggable={false}
+                    />
+                  </div>
                 </div>
               </div>
             </div>
