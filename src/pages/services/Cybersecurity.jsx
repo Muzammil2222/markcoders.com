@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from 'react';
-import { Link } from 'react-router-dom';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Navbar from '../../components/Navbar';
@@ -7,7 +6,6 @@ import ServiceHero from '../../components/service-page/ServiceHero';
 import ServiceShowcase from '../../components/service-page/ServiceShowcase';
 import ServiceOfferings from '../../components/service-page/ServiceOfferings';
 import ServiceFramework from '../../components/service-page/ServiceFramework';
-import WorkAndPlaySection from '../../components/WorkAndPlaySection';
 import TrustSection from '../../components/TrustSection';
 import Footer from '../../components/Footer';
 import { cybersecurityData, CALENDLY_URL } from './data/cybersecurity';
@@ -95,7 +93,7 @@ const ServiceDetailPanel = ({ service }) => (
         }}
       >
         <ArrowDiag />
-        Scope this service
+        Get in Touch
       </a>
     </div>
 
@@ -158,7 +156,6 @@ const Cybersecurity = () => {
   const previewImageRef = useRef(null);
   const pageRef = useRef(null);
   const [activeServiceIndex, setActiveServiceIndex] = useState(0);
-  const [showAllServices, setShowAllServices] = useState(false);
 
   const {
     hero,
@@ -323,51 +320,35 @@ const Cybersecurity = () => {
           className="relative z-20 w-full bg-[#030712] text-white py-20 md:py-28 px-6 md:px-10 lg:px-16 border-t border-white/10 scroll-mt-24"
         >
           <div className="max-w-[1400px] mx-auto">
-            <div className="mc-reveal flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12 md:mb-16">
-              <div className="max-w-3xl">
-                <div className="text-xs font-semibold tracking-[0.2em] uppercase text-[#25A9E0] mb-4">
-                  01 · Detailed Service Scope
-                </div>
-                <h2
-                  className="font-medium text-white"
-                  style={{
-                    fontSize: 'clamp(34px, 5.2vw, 72px)',
-                    lineHeight: '1.08',
-                    letterSpacing: 'clamp(-1.5px, -0.22vw, -3px)',
-                  }}
-                >
-                  {servicesSection.headingLine1}{' '}
-                  <span className="text-[#25A9E0]">{servicesSection.headingLine2}</span>
-                </h2>
-                <p className="mt-5 text-[#a1a1aa] text-[18px] md:text-[21px] leading-[1.6]">
-                  {servicesSection.subtitle}
-                </p>
+            <div className="mc-reveal max-w-3xl mb-12 md:mb-16">
+              <div className="text-xs font-semibold tracking-[0.2em] uppercase text-[#25A9E0] mb-4">
+                01 · Detailed Service Scope
               </div>
-
-              <button
-                type="button"
-                onClick={() => setShowAllServices((prev) => !prev)}
-                className="inline-flex items-center gap-2.5 px-5 py-3 rounded-[14px] border border-white/20 bg-[#00060B] hover:border-[#25A9E0] text-sm font-medium text-white transition-colors w-fit shrink-0"
+              <h2
+                className="font-medium text-white"
+                style={{
+                  fontSize: 'clamp(34px, 5.2vw, 72px)',
+                  lineHeight: '1.08',
+                  letterSpacing: 'clamp(-1.5px, -0.22vw, -3px)',
+                }}
               >
-                {showAllServices ? 'Switch to Tabbed View' : 'Expand All 7 Services'}
-              </button>
+                {servicesSection.headingLine1}{' '}
+                <span className="text-[#25A9E0]">{servicesSection.headingLine2}</span>
+              </h2>
+              <p className="mt-5 text-[#a1a1aa] text-[18px] md:text-[21px] leading-[1.6]">
+                {servicesSection.subtitle}
+              </p>
             </div>
 
             {/* 7-Service Selector Pills */}
             <div className="mc-reveal grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mb-10">
               {servicesSection.services.map((svc, idx) => {
-                const isSelected = !showAllServices && idx === activeServiceIndex;
+                const isSelected = idx === activeServiceIndex;
                 return (
                   <button
                     key={svc.id}
                     type="button"
-                    onClick={() => {
-                      setActiveServiceIndex(idx);
-                      if (showAllServices) {
-                        const target = document.getElementById(`cyber-service-${svc.id}`);
-                        target?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                      }
-                    }}
+                    onClick={() => setActiveServiceIndex(idx)}
                     className={`text-left rounded-[16px] p-5 border transition-all duration-300 ${
                       isSelected
                         ? 'bg-[#00060B] border-[#25A9E0] shadow-[0_0_24px_rgba(37,169,224,0.18)]'
@@ -390,22 +371,8 @@ const Cybersecurity = () => {
               })}
             </div>
 
-            {/* Detail Panel(s) */}
-            {showAllServices ? (
-              <div className="space-y-8">
-                {servicesSection.services.map((svc) => (
-                  <div
-                    key={svc.id}
-                    id={`cyber-service-${svc.id}`}
-                    className="scroll-mt-28"
-                  >
-                    <ServiceDetailPanel service={svc} />
-                  </div>
-                ))}
-              </div>
-            ) : (
-              <ServiceDetailPanel service={activeService} />
-            )}
+            {/* Detail Panel */}
+            <ServiceDetailPanel service={activeService} />
           </div>
         </section>
 
@@ -436,7 +403,7 @@ const Cybersecurity = () => {
                 }}
               >
                 <ArrowDiag />
-                Discuss Rules of Engagement
+                Get in Touch
               </a>
             </div>
 
@@ -509,16 +476,25 @@ const Cybersecurity = () => {
                 </p>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 border-t border-l border-black/10 rounded-[20px] overflow-hidden">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
                 {standards.items.map((fw) => (
                   <div
                     key={fw.name}
-                    className="p-7 border-r border-b border-black/10 bg-white hover:bg-[#f5f5f0] transition-colors"
+                    className="group rounded-[20px] p-7 bg-white border border-black/10 transition-all duration-300 hover:-translate-y-1 hover:border-[#25A9E0] hover:bg-[#25A9E0]/[0.05] hover:shadow-[0_14px_34px_rgba(37,169,224,0.16)] flex flex-col justify-start"
+                    style={{
+                      boxShadow: '0px 0px 13px 0px rgba(140, 140, 140, 0.16)',
+                    }}
                   >
-                    <div className="text-[20px] font-semibold text-[#00060B] tracking-[-0.5px]">
+                    <span className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#25A9E0] mb-3">
+                      <span className="w-1.5 h-1.5 rounded-full bg-[#25A9E0]" />
+                      {fw.tag}
+                    </span>
+                    <div className="text-[21px] font-semibold text-[#00060B] group-hover:text-[#25A9E0] transition-colors tracking-[-0.5px]">
                       {fw.name}
                     </div>
-                    <div className="mt-2 text-[15px] text-[#52525b]">{fw.category}</div>
+                    <p className="mt-2.5 text-[15px] text-[#3f3f46] leading-[1.6]">
+                      {fw.description}
+                    </p>
                   </div>
                 ))}
               </div>
@@ -645,19 +621,17 @@ const Cybersecurity = () => {
                 {whyMarkCoders.items.map((item) => (
                   <div
                     key={item.number}
-                    className="rounded-[20px] border border-white/15 bg-[#00060B] p-8 flex flex-col justify-between"
+                    className="rounded-[20px] border border-white/15 bg-[#00060B] p-8 flex flex-col justify-start"
                   >
                     <span className="text-[#25A9E0] font-medium text-[22px] tracking-[-1px] mb-5">
                       {item.number}
                     </span>
-                    <div>
-                      <h3 className="text-[22px] font-medium text-white tracking-[-0.5px]">
-                        {item.title}
-                      </h3>
-                      <p className="mt-3 text-[15px] md:text-[16px] text-[#a1a1aa] leading-[1.65]">
-                        {item.description}
-                      </p>
-                    </div>
+                    <h3 className="text-[22px] font-medium text-white tracking-[-0.5px]">
+                      {item.title}
+                    </h3>
+                    <p className="mt-3 text-[15px] md:text-[16px] text-[#a1a1aa] leading-[1.65]">
+                      {item.description}
+                    </p>
                   </div>
                 ))}
               </div>
@@ -705,20 +679,13 @@ const Cybersecurity = () => {
                     <ArrowDiag />
                     {cta.buttonLabel}
                   </a>
-                  <Link
-                    to="/services"
-                    className="inline-flex items-center gap-2 px-6 py-4 rounded-[14px] border border-white/20 hover:border-white/50 text-[16px] font-medium text-white no-underline transition-colors"
-                  >
-                    All Services
-                  </Link>
                 </div>
               </div>
             </div>
           </div>
         </section>
 
-        {/* Native Shared Closing Sections (same as WebDevelopment, AppDevelopment, UI/UX) */}
-        <WorkAndPlaySection />
+        {/* Native Shared Closing Sections */}
         <TrustSection />
         <Footer />
       </main>

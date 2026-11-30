@@ -37,7 +37,7 @@ export const cybersecurityData = {
 
   about: {
     headingLine1: 'Security from the people',
-    headingLine2: 'who build the software',
+    headingLine2: 'who built the software',
     lead: 'MarkCoders is a software engineering company. Our cybersecurity practice secures what modern teams build — web, mobile, API and cloud — and tests it the way it is actually put together and broken into.',
     whoWeAre:
       'We come from shipping real products — web and mobile applications, SaaS platforms, APIs and cloud. That engineering background is exactly what makes our security work sharp: we know where software bends, because we have built it. Today that same team secures the products other businesses depend on, for clients across many countries, to recognised international standards.',
@@ -340,7 +340,7 @@ export const cybersecurityData = {
   framework: {
     headingLine1: 'A disciplined',
     headingLine2: 'engagement',
-    ctaLabel: 'Scope an Engagement',
+    ctaLabel: 'Get in Touch',
     cards: [
       {
         title: 'SCOPE & AUTHORISE',
@@ -456,15 +456,60 @@ export const cybersecurityData = {
     subtitle:
       'We work to the standards your auditors, partners and regulators already recognise — so our findings carry weight.',
     items: [
-      { name: 'OWASP Top 10 / ASVS', category: 'Web and API security testing' },
-      { name: 'PTES', category: 'Penetration testing execution standard' },
-      { name: 'NIST SP 800-115', category: 'Technical security testing & assessment' },
-      { name: 'ISO 27001 / 27005', category: 'Information security management & risk' },
-      { name: 'NIST CSF / 800-53 / 800-30', category: 'Cybersecurity framework, controls & risk' },
-      { name: 'CIS Benchmarks', category: 'Secure configuration baselines' },
-      { name: 'MITRE ATT&CK', category: 'Adversary tactics & techniques' },
-      { name: 'CSA CCM', category: 'Cloud controls matrix' },
-      { name: 'SOC-CMM', category: 'Security operations maturity' },
+      {
+        name: 'OWASP Top 10 / ASVS',
+        tag: 'Web & API Security',
+        description:
+          'Global application security benchmarks defining critical web and API vulnerabilities and verification controls.',
+      },
+      {
+        name: 'PTES',
+        tag: 'Penetration Testing',
+        description:
+          'Penetration Testing Execution Standard covering scoping, recon, vulnerability analysis, safe exploitation, and reporting.',
+      },
+      {
+        name: 'NIST SP 800-115',
+        tag: 'Technical Assessment',
+        description:
+          'Technical methodology for planning and executing hands-on security testing to prove real-world exposure.',
+      },
+      {
+        name: 'ISO 27001 / 27005',
+        tag: 'ISMS & Cyber Risk',
+        description:
+          'International standards for managing information security programs and conducting structured business risk assessments.',
+      },
+      {
+        name: 'NIST CSF / 800-53 / 800-30',
+        tag: 'Governance & Controls',
+        description:
+          'Enterprise cybersecurity framework, security control catalog, and risk-assessment guidance trusted by global auditors.',
+      },
+      {
+        name: 'CIS Benchmarks',
+        tag: 'System Hardening',
+        description:
+          'Consensus-driven secure configuration baselines for hardening servers, databases, endpoints, network devices, and cloud.',
+      },
+      {
+        name: 'MITRE ATT&CK',
+        tag: 'Adversary Tactics',
+        description:
+          'Real-world adversary tactics and techniques knowledge base used to validate detection and blocking coverage.',
+      },
+      {
+        name: 'CSA CCM',
+        tag: 'Cloud Controls',
+        description:
+          'Cloud Security Alliance Cloud Controls Matrix defining core security safeguards across AWS, Azure, and GCP.',
+      },
+      {
+        name: 'SOC-CMM',
+        tag: 'SOC Maturity',
+        description:
+          'Security Operations Center Capability Maturity Model for objectively scoring SOC people, processes, and technology.',
+      },
     ],
   },
 

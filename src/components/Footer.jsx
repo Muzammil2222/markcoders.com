@@ -165,19 +165,19 @@ const Footer = () => {
       </div>
       <div className="footer__inner mx-auto w-[90%] sm:w-[92%] lg:w-[95%] max-w-[1440px] pt-8 sm:pt-20 lg:pt-24 pb-12 sm:pb-16 lg:pb-20">
         <div className="footer__top flex flex-col gap-14 lg:flex-row lg:items-start lg:justify-between lg:gap-10">
-          <div className="footer__intro max-w-md">
+          <div className="footer__intro max-w-[540px]">
             <h2
               className="footer__heading font-medium text-white"
               style={{
                 fontFamily: 'Switzer, sans-serif',
-                fontSize: 'clamp(22px, 3.5vw, 35px)',
-                lineHeight: 'clamp(26px, 4vw, 39px)',
+                fontSize: 'clamp(22px, 2.6vw, 35px)',
+                lineHeight: 'clamp(28px, 3.2vw, 41px)',
                 letterSpacing: '-1px',
               }}
             >
               {HEADING_LINES.map((line) => (
                 <span className="footer__line-mask" key={line}>
-                  <span className="js-line footer__line">{line}</span>
+                  <span className="js-line footer__line sm:whitespace-nowrap">{line}</span>
                 </span>
               ))}
             </h2>
