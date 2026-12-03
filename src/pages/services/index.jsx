@@ -65,7 +65,7 @@ const apiData = [
 ];
 
 const cybersecurityData = [
-  { title: 'Penetration Testing & VAPT', content: 'Safe, evidenced exploitation of web applications, APIs, mobile apps, and internal/external networks — with CVSS 3.1 scoring, proof of concept, and revalidation.' },
+  { title: 'Vulnerability Assessment & Penetration Testing', content: 'Safe, evidenced exploitation of web applications, APIs, mobile apps, and internal/external networks — with CVSS 3.1 scoring, proof of concept, and revalidation.' },
   { title: 'Risk Assessment', content: 'Identify, rate, and prioritise cyber risks to your business using ISO 27005 and NIST 800-30, delivered with a risk register and treatment roadmap.' },
   { title: 'Compliance Readiness', content: 'Control-by-control gap assessment and audit-readiness roadmaps aligned to ISO 27001, NIST CSF / 800-53, SOC 2, HIPAA, and GDPR.' },
   { title: 'Configuration & Cloud Security Review', content: 'Hardening reviews across servers, databases, network devices, and AWS, Azure, and GCP cloud tenants measured against CIS Benchmarks and CSA CCM.' },

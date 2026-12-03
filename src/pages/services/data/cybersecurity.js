@@ -27,7 +27,7 @@ export const cybersecurityData = {
     collageImage: cybersecurityCollageImg,
     collageAlt: 'Cybersecurity Services Overview',
     items: [
-      'Penetration Testing & VAPT',
+      'Vulnerability Assessment & Penetration Testing',
       'Risk Assessment',
       'Compliance Readiness',
       'Configuration Review',
@@ -100,7 +100,7 @@ export const cybersecurityData = {
       {
         id: 'vapt',
         number: '01',
-        title: 'Penetration Testing & VAPT',
+        title: 'Vulnerability Assessment & Penetration Testing',
         shortDesc: 'Safe, evidenced exploitation of apps, APIs, mobile and networks',
         headline:
           'Finding the vulnerabilities that matter — exploited safely, proven with evidence, and explained in business terms.',
