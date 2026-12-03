@@ -67,6 +67,7 @@ const ServiceOfferings = ({
   collageImage,
   collageAlt = 'Work collage',
   items = [],
+  compactItems = false,
 }) => {
   const sectionRef = useRef(null);
   const listRef = useRef(null);
@@ -194,22 +195,22 @@ const ServiceOfferings = ({
                       style={{
                         fontFamily: 'Switzer, sans-serif',
                         fontWeight: 500,
-                        fontSize: 'clamp(20px, 2.2vw, 30px)',
+                        fontSize: compactItems ? 'clamp(16px, 1.55vw, 24px)' : 'clamp(20px, 2.2vw, 30px)',
                         lineHeight: '100%',
-                        letterSpacing: '-1.4px',
+                        letterSpacing: compactItems ? '-0.8px' : '-1.4px',
                         color: '#25A9E0',
                       }}
                     >
                       {num}
                     </span>
                     <span
-                      className="text-white select-none"
+                      className={`text-white select-none ${compactItems ? 'lg:whitespace-nowrap' : ''}`}
                       style={{
                         fontFamily: 'Switzer, sans-serif',
                         fontWeight: 500,
-                        fontSize: 'clamp(18px, 2.2vw, 30px)',
-                        lineHeight: '100%',
-                        letterSpacing: '-1.4px',
+                        fontSize: compactItems ? 'clamp(15px, 1.55vw, 24px)' : 'clamp(18px, 2.2vw, 30px)',
+                        lineHeight: '1.15',
+                        letterSpacing: compactItems ? '-0.8px' : '-1.4px',
                       }}
                     >
                       {label}

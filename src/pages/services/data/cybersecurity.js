@@ -26,6 +26,7 @@ export const cybersecurityData = {
     headingIndent: 'Cyber ',
     collageImage: cybersecurityCollageImg,
     collageAlt: 'Cybersecurity Services Overview',
+    compactItems: true,
     items: [
       'Vulnerability Assessment & Penetration Testing',
       'Risk Assessment',
