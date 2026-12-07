@@ -6,7 +6,6 @@ import ServiceHero from '../../components/service-page/ServiceHero';
 import ServiceShowcase from '../../components/service-page/ServiceShowcase';
 import ServiceOfferings from '../../components/service-page/ServiceOfferings';
 import ServiceFramework from '../../components/service-page/ServiceFramework';
-import TrustSection from '../../components/TrustSection';
 import Footer from '../../components/Footer';
 import { cybersecurityData, CALENDLY_URL } from './data/cybersecurity';
 
@@ -699,7 +698,6 @@ const Cybersecurity = () => {
         </section>
 
         {/* Native Shared Closing Sections */}
-        <TrustSection />
         <Footer />
       </main>
     </div>
