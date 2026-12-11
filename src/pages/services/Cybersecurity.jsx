@@ -168,6 +168,7 @@ const Cybersecurity = () => {
     standards,
     whyMarkCoders,
     credentials,
+    leadership,
     cta,
   } = cybersecurityData;
 
@@ -591,6 +592,281 @@ const Cybersecurity = () => {
                 <p className="text-[16px] md:text-[18px] italic text-white/85 leading-relaxed">
                   “{credentials.closingNote}”
                 </p>
+              </div>
+            </div>
+
+            {/* Security leadership profile from the client capability brief */}
+            <div className="mc-reveal">
+              <div className="max-w-3xl mb-14">
+                <div className="text-xs font-semibold tracking-[0.2em] uppercase text-[#25A9E0] mb-4">
+                  {leadership.eyebrow}
+                </div>
+                <h2
+                  className="font-medium text-white"
+                  style={{
+                    fontSize: 'clamp(34px, 5.2vw, 72px)',
+                    lineHeight: '1.08',
+                    letterSpacing: 'clamp(-1.5px, -0.22vw, -3px)',
+                  }}
+                >
+                  {leadership.headingLine1}{' '}
+                  <span className="text-[#25A9E0]">{leadership.headingLine2}</span>
+                </h2>
+                <p className="mt-5 text-[#a1a1aa] text-[18px] md:text-[21px] leading-[1.6]">
+                  {leadership.lead}
+                </p>
+              </div>
+
+              <div className="rounded-[24px] border border-white/15 bg-[#00060B] p-6 sm:p-8 lg:p-12">
+                <div className="flex flex-col lg:flex-row gap-8 lg:gap-12 pb-8 border-b border-white/15">
+                  <div className="lg:w-[300px] shrink-0">
+                    <div className="w-16 h-16 rounded-[16px] bg-[#25A9E0] text-white text-[22px] font-medium tracking-[-0.5px] flex items-center justify-center">
+                      {leadership.profile.initials}
+                    </div>
+                    <h3 className="mt-6 text-[32px] font-medium text-white tracking-[-1px] leading-none">
+                      {leadership.profile.name}
+                    </h3>
+                    <p className="mt-3 text-[17px] text-white/85">{leadership.profile.title}</p>
+                    <p className="mt-1 text-[15px] uppercase tracking-[0.14em] text-[#25A9E0]">
+                      {leadership.profile.role}
+                    </p>
+                    <div className="mt-6 rounded-[14px] border border-white/15 px-5 py-4">
+                      <div className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#25A9E0]">
+                        {leadership.profile.experienceLabel}
+                      </div>
+                      <div className="mt-1.5 text-[16px] text-white">{leadership.profile.experience}</div>
+                    </div>
+                  </div>
+                  <p className="text-[17px] md:text-[19px] text-white/85 leading-[1.7]">
+                    {leadership.profile.bio}
+                  </p>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-8">
+                  {leadership.focusAreas.map((area, index) => (
+                    <div
+                      key={area.title}
+                      className="rounded-[16px] border border-white/15 bg-white/[0.03] p-6"
+                    >
+                      <div className="text-[#25A9E0] font-medium text-sm tracking-[-0.4px] mb-3">
+                        {String(index + 1).padStart(2, '0')}
+                      </div>
+                      <h4 className="text-[18px] font-medium text-white tracking-[-0.4px]">
+                        {area.title}
+                      </h4>
+                      <p className="mt-2 text-[15px] text-[#a1a1aa] leading-relaxed">{area.detail}</p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            <div className="mc-reveal">
+              <div className="max-w-3xl mb-14">
+                <div className="text-xs font-semibold tracking-[0.2em] uppercase text-[#25A9E0] mb-4">
+                  {leadership.trackRecord.eyebrow}
+                </div>
+                <h2
+                  className="font-medium text-white"
+                  style={{
+                    fontSize: 'clamp(34px, 5.2vw, 72px)',
+                    lineHeight: '1.08',
+                    letterSpacing: 'clamp(-1.5px, -0.22vw, -3px)',
+                  }}
+                >
+                  {leadership.trackRecord.headingLine1}{' '}
+                  <span className="text-[#25A9E0]">{leadership.trackRecord.headingLine2}</span>
+                </h2>
+                <p className="mt-5 text-[#a1a1aa] text-[18px] md:text-[21px] leading-[1.6]">
+                  {leadership.trackRecord.subtitle}
+                </p>
+              </div>
+
+              <div className="grid grid-cols-2 lg:grid-cols-3 gap-4 mb-6">
+                {leadership.trackRecord.stats.map((stat) => (
+                  <div
+                    key={stat.label}
+                    className="rounded-[20px] border border-white/15 bg-[#00060B] p-7"
+                  >
+                    <div
+                      className="font-medium text-[#25A9E0] leading-none"
+                      style={{ fontSize: 'clamp(36px, 4vw, 56px)', letterSpacing: '-2px' }}
+                    >
+                      {stat.value}
+                    </div>
+                    <div className="mt-3 text-[15px] md:text-[16px] text-white/75">{stat.label}</div>
+                  </div>
+                ))}
+              </div>
+
+              <div className="rounded-[20px] border border-white/15 bg-[#00060B] p-6 sm:p-8">
+                <div className="text-xs font-semibold tracking-[0.2em] uppercase text-[#25A9E0] mb-5">
+                  {leadership.trackRecord.alsoEyebrow}
+                </div>
+                <ul>
+                  {leadership.trackRecord.also.map((item) => (
+                    <li
+                      key={item.title}
+                      className="py-4 border-t border-white/15 flex flex-col sm:flex-row sm:items-baseline justify-between gap-1.5 sm:gap-8"
+                    >
+                      <span className="text-[17px] md:text-[18px] font-medium text-white shrink-0">
+                        {item.title}
+                      </span>
+                      <span className="text-[15px] md:text-[16px] text-[#a1a1aa] sm:text-right leading-relaxed">
+                        {item.detail}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+
+            <div className="mc-reveal">
+              <div className="max-w-3xl mb-14">
+                <div className="text-xs font-semibold tracking-[0.2em] uppercase text-[#25A9E0] mb-4">
+                  {leadership.certifications.eyebrow}
+                </div>
+                <h2
+                  className="font-medium text-white"
+                  style={{
+                    fontSize: 'clamp(34px, 5.2vw, 72px)',
+                    lineHeight: '1.08',
+                    letterSpacing: 'clamp(-1.5px, -0.22vw, -3px)',
+                  }}
+                >
+                  {leadership.certifications.headingLine1}{' '}
+                  <span className="text-[#25A9E0]">{leadership.certifications.headingLine2}</span>
+                </h2>
+                <p className="mt-5 text-[#a1a1aa] text-[18px] md:text-[21px] leading-[1.6]">
+                  {leadership.certifications.subtitle}
+                </p>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                {leadership.certifications.items.map((cert) => (
+                  <div
+                    key={cert.name}
+                    className="rounded-[20px] border border-white/15 bg-[#00060B] p-7 flex flex-col justify-between min-h-[180px]"
+                  >
+                    <div className="flex items-center justify-between gap-3">
+                      <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#25A9E0]">
+                        Certified
+                      </span>
+                      <span className="text-[13px] text-white/55">{cert.issuer}</span>
+                    </div>
+                    <div className="mt-8">
+                      <h3 className="text-[26px] font-medium text-white tracking-[-0.8px]">{cert.name}</h3>
+                      <p className="mt-2 text-[15px] text-[#a1a1aa] leading-relaxed">{cert.detail}</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div className="mc-reveal">
+              <div className="max-w-3xl mb-14">
+                <div className="text-xs font-semibold tracking-[0.2em] uppercase text-[#25A9E0] mb-4">
+                  {leadership.research.eyebrow}
+                </div>
+                <h2
+                  className="font-medium text-white"
+                  style={{
+                    fontSize: 'clamp(34px, 5.2vw, 72px)',
+                    lineHeight: '1.08',
+                    letterSpacing: 'clamp(-1.5px, -0.22vw, -3px)',
+                  }}
+                >
+                  {leadership.research.headingLine1}{' '}
+                  <span className="text-[#25A9E0]">{leadership.research.headingLine2}</span>
+                </h2>
+                <p className="mt-5 text-[#a1a1aa] text-[18px] md:text-[21px] leading-[1.6]">
+                  {leadership.research.subtitle}
+                </p>
+              </div>
+
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
+                <div className="lg:col-span-7 rounded-[20px] border border-[#25A9E0]/35 bg-[#00060B] p-7 sm:p-8">
+                  <div className="text-xs font-semibold tracking-[0.2em] uppercase text-[#25A9E0] mb-3">
+                    Published CVE
+                  </div>
+                  <div className="text-[28px] md:text-[34px] font-medium text-white tracking-[-1px]">
+                    {leadership.research.cveId}
+                  </div>
+                  <p className="mt-4 text-[16px] md:text-[17px] text-white/85 leading-[1.65]">
+                    {leadership.research.cveDetail}
+                  </p>
+                </div>
+
+                <div className="lg:col-span-5 rounded-[20px] border border-white/15 bg-[#00060B] p-7 sm:p-8 flex flex-col justify-between">
+                  <div className="text-xs font-semibold tracking-[0.2em] uppercase text-[#25A9E0] mb-5">
+                    Hall of Fame
+                  </div>
+                  <div className="flex flex-wrap gap-3">
+                    {leadership.research.hallOfFame.map((name) => (
+                      <span
+                        key={name}
+                        className="px-4 py-2.5 rounded-[12px] border border-white/15 text-[16px] font-medium tracking-[0.08em] uppercase text-white"
+                      >
+                        {name}
+                      </span>
+                    ))}
+                  </div>
+                  <p className="mt-6 text-[15px] text-[#a1a1aa] leading-relaxed">
+                    {leadership.research.hallOfFameNote}
+                  </p>
+                </div>
+
+                <div className="lg:col-span-12 rounded-[20px] border border-white/15 bg-[#00060B] p-7 sm:p-8">
+                  <div className="text-xs font-semibold tracking-[0.2em] uppercase text-[#25A9E0] mb-4">
+                    {leadership.research.disclosure.source}
+                    <span className="text-white/40"> · {leadership.research.disclosure.context}</span>
+                  </div>
+                  <p className="text-[18px] md:text-[22px] italic text-white leading-[1.55]">
+                    “{leadership.research.disclosure.quote}”
+                  </p>
+                  <p className="mt-4 text-[15px] text-[#a1a1aa] leading-relaxed">
+                    {leadership.research.disclosure.note}
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div className="mc-reveal">
+              <div className="max-w-3xl mb-14">
+                <div className="text-xs font-semibold tracking-[0.2em] uppercase text-[#25A9E0] mb-4">
+                  {leadership.testimonials.eyebrow}
+                </div>
+                <h2
+                  className="font-medium text-white"
+                  style={{
+                    fontSize: 'clamp(34px, 5.2vw, 72px)',
+                    lineHeight: '1.08',
+                    letterSpacing: 'clamp(-1.5px, -0.22vw, -3px)',
+                  }}
+                >
+                  {leadership.testimonials.headingLine1}{' '}
+                  <span className="text-[#25A9E0]">{leadership.testimonials.headingLine2}</span>
+                </h2>
+                <p className="mt-5 text-[#a1a1aa] text-[18px] md:text-[21px] leading-[1.6]">
+                  {leadership.testimonials.subtitle}
+                </p>
+              </div>
+
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                {leadership.testimonials.items.map((item) => (
+                  <figure
+                    key={item.org + item.role}
+                    className="h-full rounded-[20px] border border-white/15 bg-[#00060B] p-7 sm:p-8 flex flex-col justify-between"
+                  >
+                    <blockquote className="text-[16px] md:text-[18px] text-white/90 leading-[1.65]">
+                      “{item.quote}”
+                    </blockquote>
+                    <figcaption className="mt-6 pt-5 border-t border-white/15">
+                      <div className="text-[16px] font-medium text-white">{item.role}</div>
+                      <div className="mt-1 text-[14px] text-[#a1a1aa]">{item.org}</div>
+                    </figcaption>
+                  </figure>
+                ))}
               </div>
             </div>
 

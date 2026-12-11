@@ -598,6 +598,165 @@ export const cybersecurityData = {
       'Security is only as good as the people doing it — every engagement is led hands-on by senior, certified offensive-security talent, never handed to juniors behind a scanner.',
   },
 
+  leadership: {
+    eyebrow: 'Security Leadership',
+    headingLine1: 'The people behind',
+    headingLine2: 'the security',
+    lead: 'Our security practice is led by a senior offensive-security consultant with a published CVE, global Hall-of-Fame recognition, and a track record across banking, fintech, aviation, insurance and government.',
+    profile: {
+      initials: 'US',
+      name: 'Umar Siddiqui',
+      title: 'Senior Cybersecurity Consultant',
+      role: 'Security Practice Lead',
+      experienceLabel: 'Experience',
+      experience: '7+ years in offensive security',
+      bio: 'A senior offensive-security practitioner with seven-plus years breaking into and hardening critical systems. The work is hands-on across the full attack surface — web, API, mobile and network penetration testing, red-team-style assessment, cloud security reviews and configuration hardening — carried from first scope through safe, evidenced exploitation to clear reporting and revalidation of the fixes. A published vulnerability researcher (CVE-2025-71028) with Hall-of-Fame recognition from BMW, Dell and Huawei, and bug-bounty findings reported to organisations around the world.',
+    },
+    focusAreas: [
+      {
+        title: 'Penetration Testing & VAPT',
+        detail: 'Web, API, mobile and network — manual and evidence-led',
+      },
+      {
+        title: 'Governance, Risk & Compliance',
+        detail: 'SAMA CSF and NCA (ECC, TCC, OSMACC, CCC, DCC); NIST RMF',
+      },
+      {
+        title: 'Cloud Security Reviews',
+        detail: 'Huawei Cloud, GCP and OCI — KSA regions',
+      },
+      {
+        title: 'Hardening & Baselines',
+        detail: 'Security configuration baselines from CIS, STIG and vendor guides',
+      },
+    ],
+    trackRecord: {
+      eyebrow: 'Track Record',
+      headingLine1: 'Numbers from real',
+      headingLine2: 'delivery',
+      subtitle: 'A snapshot of hands-on work delivered across regulated clients in the region.',
+      stats: [
+        { value: '40+', label: 'Penetration tests led' },
+        { value: '120+', label: 'Critical & high findings' },
+        { value: '100+', label: 'Security baselines built (MBSS)' },
+        { value: '70+', label: 'Technologies hardened & reviewed' },
+        { value: '5+', label: 'SAMA / NCA gap assessments' },
+        { value: '15+', label: 'Assets risk-assessed' },
+      ],
+      alsoEyebrow: 'Also on the record',
+      also: [
+        {
+          title: 'Cloud security reviews',
+          detail: 'Across Huawei Cloud, GCP and OCI — Saudi regions',
+        },
+        {
+          title: 'Baselines from scratch',
+          detail: 'Built from CIS, STIG and vendor whitepapers, including a military client',
+        },
+        {
+          title: 'Pre-sales & proposals',
+          detail: '100+ RFPs scoped; technical proposals and BoQs for GRC and VAPT',
+        },
+      ],
+    },
+    certifications: {
+      eyebrow: 'Certifications',
+      headingLine1: 'Credentials that are',
+      headingLine2: 'earned by doing',
+      subtitle: 'A certification set weighted toward hands-on, practical offensive security.',
+      items: [
+        {
+          name: 'OSCP',
+          issuer: 'OffSec',
+          detail: 'Hands-on exploitation and manual penetration testing',
+        },
+        {
+          name: 'OSCP+',
+          issuer: 'OffSec',
+          detail: 'Advanced, continuing offensive-security credential',
+        },
+        {
+          name: 'CISM',
+          issuer: 'ISACA',
+          detail: 'Information security management and governance',
+        },
+        {
+          name: 'CRTP',
+          issuer: 'Altered Security',
+          detail: 'Active Directory attack and red teaming',
+        },
+        {
+          name: 'eCTHP',
+          issuer: 'INE Security',
+          detail: 'Threat hunting and proactive detection',
+        },
+        {
+          name: 'eWPT',
+          issuer: 'INE Security',
+          detail: 'Web application penetration testing',
+        },
+        {
+          name: 'CEH Practical',
+          issuer: 'EC-Council',
+          detail: 'Practical ethical hacking and assessment',
+        },
+      ],
+    },
+    research: {
+      eyebrow: 'Research & Recognition',
+      headingLine1: 'Findings global vendors',
+      headingLine2: 'have acknowledged',
+      subtitle:
+        'Original security research and responsible disclosure — recognised by the companies on the receiving end.',
+      cveId: 'CVE-2025-71028',
+      cveDetail:
+        'A critical SQL-injection vulnerability (HiveCFM), discovered, published and responsibly disclosed — a public, verifiable mark of original offensive-security research.',
+      hallOfFame: ['BMW', 'Dell', 'Huawei'],
+      hallOfFameNote:
+        'Acknowledged for responsible disclosure of security vulnerabilities in their products.',
+      disclosure: {
+        source: 'Responsible disclosure · Exoscale',
+        context: 'European cloud provider',
+        quote:
+          "You found a nice vulnerability with the DNS tool — you were able to create a record on a domain you don't own, when you should not have been able to.",
+        note: "A DNS access-control flaw identified and reported to the provider's security team.",
+      },
+    },
+    testimonials: {
+      eyebrow: 'Client Proof',
+      headingLine1: 'Trusted by the people',
+      headingLine2: 'who answer for security',
+      subtitle:
+        'Recommendations from security and GRC leaders Umar has delivered for. Names withheld by request.',
+      items: [
+        {
+          quote:
+            'Umar is a rare talent who combines the technical depth of an expert practitioner with the strategic foresight of a seasoned consultant. He led high-performing teams through intricate security engagements, ensuring every assessment delivered actionable value. His proactive approach to threat simulation and risk mitigation significantly strengthened our defensive frameworks — a dedicated, high-integrity professional who brings clarity to even the most complex challenges.',
+          role: 'Chief Information Security Officer',
+          org: 'One of the largest capital-markets and trading platforms',
+        },
+        {
+          quote:
+            "A dedicated cybersecurity expert with strong technical skills. His ability to find and address risks and vulnerabilities is a key contribution to raising any organisation's security posture. A great team player and a true professional.",
+          role: 'GRC Manager',
+          org: 'A large insurance company',
+        },
+        {
+          quote:
+            'He can tackle any cybersecurity problem with ease — especially vulnerability and penetration testing. We worked together on several projects, and his expertise helped our company immensely. His work ethic and communication stand out, and he adapts easily to any business dynamic. I recommend him without hesitation.',
+          role: 'Chief Information Security Officer',
+          org: 'A bank',
+        },
+        {
+          quote:
+            'It was a real pleasure to work with Umar. His leadership and organisational skills were invaluable to the company. The work at a large fintech is most challenging, and he thrived.',
+          role: 'Manager, Cyber Security',
+          org: 'One of the largest services companies',
+        },
+      ],
+    },
+  },
+
   cta: {
     eyebrow: "LET'S TALK",
     titleLine1: 'Let us test it before',
