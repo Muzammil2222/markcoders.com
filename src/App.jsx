@@ -22,6 +22,7 @@ const AppDevelopment = lazy(() => import('./pages/services/AppDevelopment'))
 const CmsDevelopment = lazy(() => import('./pages/services/CmsDevelopment'))
 const GraphicDesign = lazy(() => import('./pages/services/GraphicDesign'))
 const Cybersecurity = lazy(() => import('./pages/services/Cybersecurity'))
+const CybersecurityV2 = lazy(() => import('./pages/services/CybersecurityV2'))
 const SplashCursor = lazy(() => import('./components/SplashCursor'))
 
 /** Classic SPA: find the page root and jump to it. */
@@ -230,6 +231,7 @@ function AppTree({ smooth }) {
             <Route path="cms-development" element={<CmsDevelopment />} />
             <Route path="graphic-design" element={<GraphicDesign />} />
             <Route path="cybersecurity" element={<Cybersecurity />} />
+            <Route path="cybersecurity-v2" element={<CybersecurityV2 />} />
           </Route>
           <Route path="/case-studies">
             <Route index element={<CaseStudies />} />
