@@ -19,6 +19,8 @@ const H2_STYLE = {
 };
 /** #25A9E0 is too light for small text on white — this is the same hue, readable. */
 const BLUE_ON_WHITE = 'text-[#0B76A8]';
+/** Shared by the certifications header and its rows, so the columns line up. */
+const CERT_COLUMNS = 'sm:grid-cols-[150px_minmax(0,1fr)_120px] gap-x-6';
 
 const ArrowDiag = () => (
   <svg
@@ -53,13 +55,13 @@ const BookButton = ({ className = '' }) => (
 );
 
 const SectionHeader = ({ heading, intro, onWhite = false }) => (
-  <div className="mc-reveal max-w-3xl mb-12 md:mb-16">
+  <div className="mc-reveal mb-12 md:mb-16">
     <h2 className={`font-medium text-balance ${onWhite ? 'text-[#00060B]' : 'text-white'}`} style={H2_STYLE}>
       {heading}
     </h2>
     {intro ? (
       <p
-        className={`mt-5 text-[18px] md:text-[21px] leading-[1.6] ${
+        className={`mt-5 max-w-3xl text-[18px] md:text-[21px] leading-[1.6] ${
           onWhite ? 'text-[#52525b]' : 'text-[#a1a1aa]'
         }`}
       >
@@ -152,7 +154,7 @@ const ServiceExplorer = ({ items }) => {
                   {service.headline}
                 </p>
 
-                <h3 className="mt-7 text-[15px] font-medium text-[#25A9E0]">What we assess</h3>
+                <h3 className="mt-7 text-[15px] font-medium text-[#25A9E0]">What We Assess</h3>
                 <dl className="mt-2">
                   {service.assess.map(([title, detail]) => (
                     <div
@@ -167,11 +169,11 @@ const ServiceExplorer = ({ items }) => {
 
                 <div className="mt-7 lg:mt-auto lg:pt-7 grid grid-cols-1 sm:grid-cols-[minmax(0,8fr)_minmax(0,5fr)] gap-x-8 gap-y-7">
                   <div>
-                    <h3 className="text-[15px] font-medium text-[#25A9E0]">What you receive</h3>
+                    <h3 className="text-[15px] font-medium text-[#25A9E0]">What You Receive</h3>
                     <p className="mt-2 text-[16px] text-white/85 leading-[1.6]">{service.receive}</p>
                   </div>
                   <div>
-                    <h3 className="text-[15px] font-medium text-[#25A9E0]">Standards we follow</h3>
+                    <h3 className="text-[15px] font-medium text-[#25A9E0]">Standards We Follow</h3>
                     <ul className="mt-3 flex flex-wrap gap-2">
                       {service.frameworks.map((name) => (
                         <li
@@ -311,35 +313,50 @@ const CybersecurityV2 = () => {
 
                 <div className="mt-9 rounded-[20px] bg-[#EEF7FC] p-6 md:p-7">
                   <h3 className="text-[17px] font-medium">{team.hallOfFame.title}</h3>
-                  <ul className="mt-3 flex flex-wrap items-baseline gap-x-7 gap-y-1 text-[26px] md:text-[30px] font-semibold tracking-[-0.8px]">
+                  <ul className="mt-4 grid grid-cols-3 gap-2.5 sm:gap-3">
                     {team.hallOfFame.names.map((name) => (
-                      <li key={name}>{name}</li>
+                      <li
+                        key={name}
+                        className="flex h-[60px] items-center justify-center rounded-[12px] bg-white text-[19px] md:text-[21px] font-medium tracking-[-0.5px]"
+                      >
+                        {name}
+                      </li>
                     ))}
                   </ul>
-                  <p className="mt-3 text-[16px] text-[#3f3f46] leading-relaxed">{team.hallOfFame.note}</p>
+                  <p className="mt-5 text-[16px] text-[#3f3f46] leading-relaxed">{team.hallOfFame.note}</p>
                 </div>
               </div>
 
-              <div className="mc-reveal lg:col-span-7">
+              <div className="mc-reveal lg:col-span-7 flex flex-col">
                 <h3 className="text-[22px] md:text-[26px] font-medium tracking-[-0.6px]">
                   {team.certificationsTitle}
                 </h3>
-                <ul className="mt-4 border-t border-black/15">
-                  {team.certifications.map(([name, issuer, detail]) => (
-                    <li
-                      key={name}
-                      className="py-4 md:py-[18px] border-b border-black/15 grid grid-cols-[minmax(0,1fr)_auto] sm:grid-cols-[minmax(0,10fr)_minmax(0,16fr)_minmax(0,8fr)] items-baseline gap-x-6 gap-y-1"
-                    >
-                      <span className="text-[21px] md:text-[24px] font-medium tracking-[-0.7px] leading-tight">
-                        {name}
-                      </span>
-                      <span className="col-span-2 sm:col-span-1 row-start-2 sm:row-start-auto text-[16px] text-[#3f3f46] leading-snug">
-                        {detail}
-                      </span>
-                      <span className={`text-right text-[15px] font-medium ${BLUE_ON_WHITE}`}>{issuer}</span>
-                    </li>
-                  ))}
-                </ul>
+                <div className="mt-5 flex-1 flex flex-col rounded-[20px] border border-black/10 overflow-hidden">
+                  <div
+                    className={`hidden sm:grid ${CERT_COLUMNS} px-6 py-3.5 bg-[#EEF7FC] text-[15px] font-medium text-[#3f3f46]`}
+                    aria-hidden
+                  >
+                    {team.certificationsColumns.map((label) => (
+                      <span key={label}>{label}</span>
+                    ))}
+                  </div>
+                  <ul className="flex-1 grid auto-rows-fr divide-y divide-black/10">
+                    {team.certifications.map((cert) => (
+                      <li
+                        key={cert.name}
+                        className={`px-5 py-4 sm:px-6 sm:py-3.5 grid grid-cols-[minmax(0,1fr)_auto] ${CERT_COLUMNS} content-center items-center gap-y-1.5`}
+                      >
+                        <span className="text-[20px] md:text-[22px] font-medium tracking-[-0.6px] leading-tight">
+                          {cert.name}
+                        </span>
+                        <span className="col-span-2 sm:col-span-1 row-start-2 sm:row-start-auto text-[16px] text-[#3f3f46] leading-snug">
+                          {cert.detail}
+                        </span>
+                        <span className={`text-[15px] font-medium ${BLUE_ON_WHITE}`}>{cert.issuer}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
               </div>
             </div>
           </div>
@@ -366,21 +383,6 @@ const CybersecurityV2 = () => {
                       </p>
                     </div>
                     <dl className="lg:col-span-6 grid grid-cols-2 gap-6">
-                      {project.platforms ? (
-                        <div className="col-span-2 flex flex-col-reverse justify-end">
-                          <dt className="mt-2 text-[15px] md:text-[16px] text-white/75 leading-snug">
-                            {project.platformsLabel}
-                          </dt>
-                          <dd
-                            className="flex flex-wrap gap-x-7 gap-y-1 font-medium text-[#25A9E0] leading-[1.15]"
-                            style={{ fontSize: 'clamp(24px, 2.5vw, 36px)', letterSpacing: '-1px' }}
-                          >
-                            {project.platforms.map((name) => (
-                              <span key={name}>{name}</span>
-                            ))}
-                          </dd>
-                        </div>
-                      ) : null}
                       {project.results?.map(([value, label]) => (
                         <div key={label} className="flex flex-col-reverse justify-end">
                           <dt className="mt-2 text-[15px] md:text-[16px] text-white/75 leading-snug max-w-[24ch]">
@@ -394,6 +396,21 @@ const CybersecurityV2 = () => {
                           </dd>
                         </div>
                       ))}
+                      {project.platforms ? (
+                        <div className="col-span-2">
+                          <dt className="sr-only">Platforms reviewed</dt>
+                          <dd className="grid grid-cols-3 gap-2.5 sm:gap-3">
+                            {project.platforms.map((name) => (
+                              <span
+                                key={name}
+                                className="flex h-[60px] items-center justify-center rounded-[12px] border border-white/15 bg-white/[0.03] px-2 text-center text-[16px] md:text-[18px] font-medium tracking-[-0.3px] leading-tight text-white"
+                              >
+                                {name}
+                              </span>
+                            ))}
+                          </dd>
+                        </div>
+                      ) : null}
                     </dl>
                   </li>
                 ))}

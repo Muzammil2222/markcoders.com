@@ -41,11 +41,11 @@ export const cybersecurityV2Data = {
         headline:
           'Finding the vulnerabilities that matter: exploited safely, proven with evidence, and explained in business terms.',
         assess: [
-          ['Web applications & APIs', 'OWASP Top 10 and ASVS, across the full request surface'],
-          ['Mobile applications', 'iOS and Android clients and the APIs behind them'],
-          ['External & internal networks', 'Infrastructure, services and segmentation'],
-          ['Auth, access control & logic', 'Privilege, IDOR and business-logic abuse'],
-          ['Safe, controlled exploitation', 'Confirming real impact without disruption'],
+          ['Web Applications & APIs', 'OWASP Top 10 and ASVS, across the full request surface'],
+          ['Mobile Applications', 'iOS and Android clients and the APIs behind them'],
+          ['External & Internal Networks', 'Infrastructure, services and segmentation'],
+          ['Auth, Access Control & Logic', 'Privilege, IDOR and business-logic abuse'],
+          ['Safe, Controlled Exploitation', 'Confirming real impact without disruption'],
         ],
         frameworks: ['OWASP Top 10', 'OWASP ASVS', 'PTES', 'NIST SP 800-115'],
         receive:
@@ -57,11 +57,11 @@ export const cybersecurityV2Data = {
         headline:
           'Understanding where risk actually sits, so investment goes where it reduces the most exposure.',
         assess: [
-          ['Assets & data', 'What matters, where it lives and who owns it'],
-          ['Threats & likelihood', 'Realistic threat scenarios and probability'],
-          ['Business impact', 'Rating each risk by consequence, not guesswork'],
-          ['Existing controls', 'What is mitigating risk today, and the residual'],
-          ['Treatment plan', 'Prioritised actions with owners and timelines'],
+          ['Assets & Data', 'What matters, where it lives and who owns it'],
+          ['Threats & Likelihood', 'Realistic threat scenarios and probability'],
+          ['Business Impact', 'Rating each risk by consequence, not guesswork'],
+          ['Existing Controls', 'What is mitigating risk today, and the residual'],
+          ['Treatment Plan', 'Prioritised actions with owners and timelines'],
         ],
         frameworks: ['ISO 27005', 'NIST SP 800-30', 'NIST RMF'],
         receive:
@@ -73,11 +73,11 @@ export const cybersecurityV2Data = {
         headline:
           'A clear, evidence-based read of where you stand against the standard, and exactly what it takes to get ready.',
         assess: [
-          ['Control-by-control gap', 'Assessed against the target standard'],
-          ['Policy, process & evidence', 'What is documented, done and provable'],
-          ['Data handling & privacy', 'How personal and sensitive data is managed'],
-          ['Technical & org controls', 'The safeguards the standard expects'],
-          ['Path to readiness', 'Prioritised, sequenced remediation'],
+          ['Control-by-Control Gap', 'Assessed against the target standard'],
+          ['Policy, Process & Evidence', 'What is documented, done and provable'],
+          ['Data Handling & Privacy', 'How personal and sensitive data is managed'],
+          ['Technical & Org Controls', 'The safeguards the standard expects'],
+          ['Path to Readiness', 'Prioritised, sequenced remediation'],
         ],
         frameworks: ['ISO 27001', 'NIST CSF / 800-53', 'SOC 2', 'HIPAA', 'GDPR'],
         receive:
@@ -89,11 +89,11 @@ export const cybersecurityV2Data = {
         headline:
           'Checking that the systems you run are hardened the way the benchmarks say they should be.',
         assess: [
-          ['Operating systems & servers', 'Windows and Linux hosts and workstations'],
-          ['Databases & app servers', 'Engines, services and middleware'],
-          ['Network devices', 'Firewalls, switches and routers'],
-          ['Baseline hardening', 'Measured against CIS Benchmarks'],
-          ['Configuration drift', 'Gaps that have crept in over time'],
+          ['Operating Systems & Servers', 'Windows and Linux hosts and workstations'],
+          ['Databases & App Servers', 'Engines, services and middleware'],
+          ['Network Devices', 'Firewalls, switches and routers'],
+          ['Baseline Hardening', 'Measured against CIS Benchmarks'],
+          ['Configuration Drift', 'Gaps that have crept in over time'],
         ],
         frameworks: ['CIS Benchmarks', 'Vendor hardening guides'],
         receive:
@@ -105,11 +105,11 @@ export const cybersecurityV2Data = {
         headline:
           'Reviewing how your cloud is built and configured, from identity and data to network and logging.',
         assess: [
-          ['Identity & access', 'IAM, roles and least privilege'],
-          ['Storage & data', 'Encryption and public-exposure checks'],
-          ['Network & segmentation', 'Security groups, boundaries and exposure'],
-          ['Logging & monitoring', 'Audit trails, guardrails and alerting'],
-          ['Posture vs benchmarks', 'CIS Foundations and Well-Architected'],
+          ['Identity & Access', 'IAM, roles and least privilege'],
+          ['Storage & Data', 'Encryption and public-exposure checks'],
+          ['Network & Segmentation', 'Security groups, boundaries and exposure'],
+          ['Logging & Monitoring', 'Audit trails, guardrails and alerting'],
+          ['Posture vs Benchmarks', 'CIS Foundations and Well-Architected'],
         ],
         frameworks: ['CIS AWS / Azure / GCP', 'AWS Well-Architected', 'CSA CCM'],
         receive:
@@ -121,10 +121,10 @@ export const cybersecurityV2Data = {
         headline:
           'Proving your security tools actually detect and block real attacks, not just that they are installed.',
         assess: [
-          ['Endpoint protection', 'EDR, antivirus and host controls'],
-          ['Email & web filtering', 'Phishing, payload and content controls'],
-          ['Network controls', 'WAF, IPS and perimeter defences'],
-          ['SIEM detection', 'Alerting and detection coverage'],
+          ['Endpoint Protection', 'EDR, antivirus and host controls'],
+          ['Email & Web Filtering', 'Phishing, payload and content controls'],
+          ['Network Controls', 'WAF, IPS and perimeter defences'],
+          ['SIEM Detection', 'Alerting and detection coverage'],
           ['Tested with ATT&CK', 'Real adversary techniques, safely run'],
         ],
         frameworks: ['MITRE ATT&CK', 'NIST SP 800-53A'],
@@ -137,10 +137,10 @@ export const cybersecurityV2Data = {
         headline:
           'A structured read of how capable your security operations really are, and where to invest to level up.',
         assess: [
-          ['People, process, technology', 'The three pillars of the SOC'],
-          ['Detection & response', 'Triage, escalation and incident handling'],
-          ['Use-case coverage', 'What you can actually detect today'],
-          ['Threat intel & hunting', 'Proactive capability and inputs'],
+          ['People, Process, Technology', 'The three pillars of the SOC'],
+          ['Detection & Response', 'Triage, escalation and incident handling'],
+          ['Use-Case Coverage', 'What you can actually detect today'],
+          ['Threat Intel & Hunting', 'Proactive capability and inputs'],
           ['Scored on SOC-CMM', 'An objective maturity baseline'],
         ],
         frameworks: ['SOC-CMM', 'MITRE ATT&CK'],
@@ -151,7 +151,7 @@ export const cybersecurityV2Data = {
   },
 
   team: {
-    heading: 'The people who do the work',
+    heading: 'The People Who Do the Work',
     intro:
       'Every engagement is led hands-on by senior, certified offensive-security talent. It is never handed to juniors behind a scanner.',
     lead: {
@@ -166,46 +166,47 @@ export const cybersecurityV2Data = {
       { value: '7+', label: 'Years in offensive security' },
     ],
     hallOfFame: {
-      title: 'Hall of Fame recognition',
+      title: 'Hall of Fame Recognition',
       names: ['BMW', 'Dell', 'Huawei'],
       note: 'For responsible disclosure of vulnerabilities in their products, alongside bug-bounty findings reported to organisations around the world.',
     },
-    certificationsTitle: 'Certifications held',
+    certificationsTitle: 'Certifications Held',
+    certificationsColumns: ['Certification', 'Focus Area', 'Issued By'],
     certifications: [
-      ['OSCP', 'OffSec', 'Hands-on exploitation and manual penetration testing'],
-      ['OSCP+', 'OffSec', 'Advanced, continuing offensive-security credential'],
-      ['CISM', 'ISACA', 'Information security management and governance'],
-      ['CRTP', 'Altered Security', 'Active Directory attack and red teaming'],
-      ['eCTHP', 'INE Security', 'Threat hunting and proactive detection'],
-      ['eWPT', 'INE Security', 'Web application penetration testing'],
-      ['CEH Practical', 'EC-Council', 'Practical ethical hacking and assessment'],
+      { name: 'OSCP', issuer: 'OffSec', detail: 'Hands-on exploitation and manual penetration testing' },
+      { name: 'OSCP+', issuer: 'OffSec', detail: 'Advanced, continuing offensive-security credential' },
+      { name: 'CISM', issuer: 'ISACA', detail: 'Information security management and governance' },
+      { name: 'CRTP', issuer: 'Altered Security', detail: 'Active Directory attack and red teaming' },
+      { name: 'eCTHP', issuer: 'INE Security', detail: 'Threat hunting and proactive detection' },
+      { name: 'eWPT', issuer: 'INE Security', detail: 'Web application penetration testing' },
+      { name: 'CEH Practical', issuer: 'EC-Council', detail: 'Practical ethical hacking and assessment' },
     ],
   },
 
   work: {
-    heading: 'Past security projects',
+    heading: 'Past Security Projects',
     intro:
       'Client names stay confidential. The scope and the numbers below come from hands-on delivery for regulated clients.',
     research: [
       {
-        label: 'Vulnerability research',
-        title: 'Critical SQL injection in HiveCFM',
+        label: 'Vulnerability Research',
+        title: 'Critical SQL Injection in HiveCFM',
         body: 'Our practice lead found a critical SQL-injection vulnerability in HiveCFM through original research and disclosed it responsibly.',
         resultLabel: 'Assigned CVE ID',
         result: 'CVE-2025-71028',
       },
       {
-        label: 'Responsible disclosure',
-        title: 'DNS access-control flaw at Exoscale',
+        label: 'Responsible Disclosure',
+        title: 'DNS Access-Control Flaw at Exoscale',
         body: "A user of this European cloud provider could create a DNS record on a domain they did not own. The flaw was reported to the provider's security team.",
-        resultLabel: 'What Exoscale said',
+        resultLabel: 'What Exoscale Said',
         quote:
           "You found a nice vulnerability with the DNS tool — you were able to create a record on a domain you don't own, when you should not have been able to.",
       },
     ],
     projects: [
       {
-        title: 'Penetration testing',
+        title: 'Penetration Testing',
         body: 'Manual, evidence-led tests of web, API, mobile and network targets, plus red-team-style assessment.',
         results: [
           ['40+', 'tests led'],
@@ -213,7 +214,7 @@ export const cybersecurityV2Data = {
         ],
       },
       {
-        title: 'Security baselines and hardening',
+        title: 'Security Baselines and Hardening',
         body: 'Minimum baseline security standards (MBSS) written from scratch using CIS, STIG and vendor guidance, including for a military client.',
         results: [
           ['100+', 'baselines built'],
@@ -221,7 +222,7 @@ export const cybersecurityV2Data = {
         ],
       },
       {
-        title: 'Regulatory gap and risk assessments',
+        title: 'Regulatory Gap and Risk Assessments',
         body: 'Reviews against SAMA CSF, NIST RMF and the Saudi NCA controls: ECC, TCC, OSMACC, CCC and DCC.',
         results: [
           ['5+', 'SAMA / NCA gap assessments'],
@@ -229,17 +230,16 @@ export const cybersecurityV2Data = {
         ],
       },
       {
-        title: 'Cloud security reviews',
+        title: 'Cloud Security Reviews',
         body: 'Posture reviews of environments hosted in Saudi cloud regions.',
-        platforms: ['Huawei Cloud', 'GCP', 'OCI'],
-        platformsLabel: 'platforms reviewed',
+        platforms: ['Huawei Cloud', 'Google Cloud', 'Oracle Cloud'],
       },
     ],
-    ctaText: 'Need something similar assessed?',
+    ctaText: 'Need Something Similar Assessed?',
   },
 
   reviews: {
-    heading: 'What security leaders say',
+    heading: 'What Security Leaders Say',
     intro:
       'Recommendations from security and GRC leaders Umar has delivered for. Names withheld by request.',
     items: [
@@ -271,18 +271,18 @@ export const cybersecurityV2Data = {
   },
 
   process: {
-    heading: 'How an engagement runs',
+    heading: 'How an Engagement Runs',
     steps: [
       {
-        title: 'Scope & authorise',
+        title: 'Scope & Authorise',
         body: 'We agree targets, rules of engagement, access and emergency contacts. Nothing is tested without signed authorisation.',
       },
       {
-        title: 'Recon & assessment',
+        title: 'Recon & Assessment',
         body: 'We map the attack surface and architecture, and gather the evidence each control and system needs.',
       },
       {
-        title: 'Testing & analysis',
+        title: 'Testing & Analysis',
         body: 'Controlled testing with safeguards that protect availability. Every finding is validated and false positives are removed.',
       },
       {
@@ -294,22 +294,22 @@ export const cybersecurityV2Data = {
         body: 'Once you have applied the fixes we retest, confirm each issue is closed, and give you an audit-ready sign-off.',
       },
     ],
-    reportTitle: 'What is in the report',
+    reportTitle: 'What Is in the Report',
     report: [
-      ['Executive summary', 'Your security posture and key risks in plain business language'],
-      ['Risk-rated findings', 'Severity, CVSS 3.1 score, likelihood and business impact for each issue'],
-      ['Proof & evidence', 'A reproducible proof of concept, so nothing is taken on trust'],
-      ['Prioritised remediation', 'Specific fixes with suggested owners and sequencing'],
-      ['Standards mapping', 'Findings mapped to the framework your auditors and regulators recognise'],
+      ['Executive Summary', 'Your security posture and key risks in plain business language'],
+      ['Risk-Rated Findings', 'Severity, CVSS 3.1 score, likelihood and business impact for each issue'],
+      ['Proof & Evidence', 'A reproducible proof of concept, so nothing is taken on trust'],
+      ['Prioritised Remediation', 'Specific fixes with suggested owners and sequencing'],
+      ['Standards Mapping', 'Findings mapped to the framework your auditors and regulators recognise'],
     ],
-    remoteTitle: 'Working across borders',
+    remoteTitle: 'Working Across Borders',
     remote:
       'We deliver remotely to clients in many countries and time zones, and handle the authorisation and data-handling paperwork each jurisdiction expects.',
   },
 
   contact: {
-    titleLine1: 'Let us test it before',
-    titleLine2: 'someone else does.',
+    titleLine1: 'Let Us Test It Before',
+    titleLine2: 'Someone Else Does.',
     description:
       'Tell us what you are building or running, and we will scope the right engagement: a focused penetration test, a compliance readiness review, or a full security baseline. A short call is all it takes to start.',
     imageSrc: cybersecurityCtaImg,
