@@ -235,6 +235,55 @@ export const cybersecurityV2Data = {
         platforms: ['Huawei Cloud', 'Google Cloud', 'Oracle Cloud'],
       },
     ],
+    caseStudiesTitle: 'Case Studies',
+    caseStudies: [
+      {
+        title: 'Application Penetration Testing for a Large Fintech',
+        tags: ['Web / API / Mobile VAPT', 'OWASP', 'Manual exploitation', 'Revalidation'],
+        challenge:
+          'A fast-growing fintech handling sensitive customer and payment data needed hard assurance that its web and mobile applications and the APIs behind them could withstand real-world attack.',
+        approach:
+          'Grey-box penetration testing across the web application, mobile clients and backend APIs: authentication and session handling, authorisation and access control (IDOR and privilege escalation), injection, and business-logic abuse — mapped to the OWASP Top 10 and ASVS. Manual, exploitation-led testing rather than scanner output, with safe, controlled exploitation to prove real impact, then prioritised remediation and a revalidation of the fixes.',
+        outcome:
+          'Multiple high- and critical-severity vulnerabilities found and proven with reproducible proofs of concept, each tied to business impact and a specific fix. Critical findings were closed and revalidated, materially hardening the platform.',
+      },
+      {
+        title: 'Cloud Security Configuration Review',
+        tags: ['Cloud security review', 'Huawei Cloud / GCP / OCI', 'CIS Benchmarks', 'IAM'],
+        challenge:
+          'An organisation running production workloads in the cloud needed to know whether its environment was configured securely — identity, data exposure, network and logging — against recognised benchmarks.',
+        approach:
+          'A full configuration review of the cloud environment — IAM and least privilege, storage exposure and encryption, network segmentation and security groups, and logging and monitoring — benchmarked against CIS Cloud Foundations and provider hardening guidance. Delivered across Huawei Cloud, GCP and OCI environments.',
+        outcome:
+          'A prioritised set of misconfigurations surfaced and remediated: over-permissive access tightened, exposed resources locked down, and logging and guardrails established — moving the environment to a defensible, benchmark-aligned baseline.',
+      },
+      {
+        title: 'Security Hardening & Baseline Programme at Scale',
+        tags: ['Hardening', 'MBSS', 'CIS / STIG', '100+ technologies'],
+        challenge:
+          'A large, highly regulated organisation needed secure configuration baselines across a very broad technology estate — operating systems, databases and network devices — built to authoritative standards and defensible to auditors.',
+        approach:
+          'Built Minimum Baseline Security Standards (MBSS) from scratch for 100+ technologies, drawing on CIS Benchmarks, DISA STIGs and vendor whitepapers, then reviewed the configuration of 70+ technologies against them — turning fragmented, inconsistent configurations into a single hardened standard.',
+        outcome:
+          'A complete, audit-ready hardening baseline across the estate, giving the organisation a repeatable secure-configuration standard and a measurable reduction in configuration-level exposure.',
+      },
+      {
+        title: 'Network & Infrastructure Penetration Testing',
+        tags: [
+          'External / internal network pentest',
+          'Active Directory',
+          'Lateral movement',
+          'NIST SP 800-115 / PTES',
+          'Revalidation',
+        ],
+        challenge:
+          'A regional organisation in a regulated sector needed to know what an attacker could actually achieve against its network — from the outside in, and from the position of an insider or a compromised workstation — not just where unpatched systems existed.',
+        approach:
+          'A combined external and internal penetration test. From the perimeter: exposed services, misconfigured edge systems and known-exploitable vulnerabilities. From inside: network segmentation and lateral movement, Active Directory attack paths — privilege escalation, credential capture and reuse, Kerberos and delegation weaknesses — and misconfigurations and default credentials across hosts and devices. Testing was aligned to NIST SP 800-115 and PTES, with safe, controlled exploitation and attack paths chained end to end to show real impact.',
+        outcome:
+          'Realistic attack paths demonstrated from initial foothold through to privileged access, each proven with evidence and rated by business risk. Findings came with specific remediation — segmentation, hardening, privilege and credential fixes — and were revalidated after the client applied them, closing the routes an attacker would have used.',
+      },
+    ],
     ctaText: 'Need Something Similar Assessed?',
   },
 

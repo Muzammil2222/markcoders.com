@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { Fragment, useEffect, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -194,6 +194,67 @@ const ServiceExplorer = ({ items }) => {
     </div>
   );
 };
+
+/**
+ * Case studies as plain rows. Native <details>, so the browser's find-in-page
+ * still reaches the closed ones. The first row starts open.
+ */
+const CaseStudyList = ({ items }) => (
+  <div className="border-t border-white/15">
+    {items.map((study, index) => (
+      <details
+        key={study.title}
+        open={index === 0}
+        // The page height changes, so the reveal triggers below need new positions.
+        onToggle={() => ScrollTrigger.refresh()}
+        className="group border-b border-white/15"
+      >
+        <summary className="list-none [&::-webkit-details-marker]:hidden cursor-pointer relative py-6 md:py-7 focus-visible:outline-2 focus-visible:outline-[#25A9E0]">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-x-12 gap-y-2 pr-10 lg:pr-0 lg:items-center">
+            <h4 className="lg:col-span-6 text-[20px] md:text-[24px] font-medium tracking-[-0.6px] leading-[1.25]">
+              {study.title}
+            </h4>
+            <p className="lg:col-span-6 lg:pr-12 text-[15px] md:text-[16px] text-white/60 leading-[1.5]">
+              {study.tags.map((tag, i) => (
+                <Fragment key={tag}>
+                  <span className="inline-block">{i < study.tags.length - 1 ? `${tag} ·` : tag}</span>{' '}
+                </Fragment>
+              ))}
+            </p>
+          </div>
+          <svg
+            width="20"
+            height="20"
+            viewBox="0 0 14 14"
+            fill="none"
+            aria-hidden
+            className="absolute right-0 top-1/2 -translate-y-1/2 text-[#25A9E0] transition-[rotate] duration-300 group-open:rotate-180"
+          >
+            <path
+              d="M2 4.5L7 9.5L12 4.5"
+              stroke="currentColor"
+              strokeWidth="1.8"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </svg>
+        </summary>
+        <dl className="pt-1 pb-9 md:pb-10 grid grid-cols-1 lg:grid-cols-[minmax(0,4fr)_minmax(0,5fr)_minmax(0,4fr)] gap-x-12 gap-y-6">
+          {[
+            ['Challenge', study.challenge],
+            ['What We Did', study.approach],
+            ['Outcome', study.outcome],
+          ].map(([label, text]) => (
+            <div key={label}>
+              <dt className="text-[15px] font-medium text-[#25A9E0]">{label}</dt>
+              <dd className="mt-2 text-[16px] text-white/85 leading-[1.65]">{text}</dd>
+            </div>
+          ))}
+        </dl>
+      </details>
+    ))}
+  </div>
+);
 
 const CybersecurityV2 = () => {
   const previewImageRef = useRef(null);
@@ -415,6 +476,13 @@ const CybersecurityV2 = () => {
                   </li>
                 ))}
               </ul>
+
+              <div className="mc-reveal mt-16 md:mt-20">
+                <h3 className="mb-6 md:mb-8 text-[26px] md:text-[34px] font-medium tracking-[-1px] leading-tight">
+                  {work.caseStudiesTitle}
+                </h3>
+                <CaseStudyList items={work.caseStudies} />
+              </div>
 
               <div className="mt-12 md:mt-16 grid grid-cols-1 lg:grid-cols-2 gap-5">
                 {work.research.map((item) => (
