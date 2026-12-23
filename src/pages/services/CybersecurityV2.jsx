@@ -200,21 +200,29 @@ const ServiceExplorer = ({ items }) => {
  * still reaches the closed ones. The first row starts open.
  */
 const CaseStudyList = ({ items }) => (
-  <div className="border-t border-white/15">
+  <div className="rounded-[24px] border border-[#25A9E0]/35 bg-[#00060B] shadow-[0_0_0_1px_rgba(37,169,224,0.08),0_24px_80px_rgba(37,169,224,0.08)] overflow-hidden">
     {items.map((study, index) => (
       <details
         key={study.title}
         open={index === 0}
         // The page height changes, so the reveal triggers below need new positions.
         onToggle={() => ScrollTrigger.refresh()}
-        className="group border-b border-white/15"
+        className="group border-b border-white/12 last:border-b-0 open:bg-[#25A9E0]/[0.06]"
       >
-        <summary className="list-none [&::-webkit-details-marker]:hidden cursor-pointer relative py-6 md:py-7 focus-visible:outline-2 focus-visible:outline-[#25A9E0]">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-x-12 gap-y-2 pr-10 lg:pr-0 lg:items-center">
-            <h4 className="lg:col-span-6 text-[20px] md:text-[24px] font-medium tracking-[-0.6px] leading-[1.25]">
-              {study.title}
-            </h4>
-            <p className="lg:col-span-6 lg:pr-12 text-[15px] md:text-[16px] text-white/60 leading-[1.5]">
+        <summary className="list-none [&::-webkit-details-marker]:hidden cursor-pointer relative px-5 py-6 md:px-8 md:py-8 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#25A9E0]">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-x-10 gap-y-3 pr-10 lg:pr-0 lg:items-center">
+            <div className="lg:col-span-7 flex items-center gap-4 md:gap-5">
+              <span
+                className="shrink-0 font-medium text-[#25A9E0] tabular-nums"
+                style={{ fontSize: 'clamp(16px, 1.4vw, 20px)', letterSpacing: '-0.4px' }}
+              >
+                {String(index + 1).padStart(2, '0')}
+              </span>
+              <h3 className="text-[22px] md:text-[28px] font-medium tracking-[-0.8px] leading-[1.2] text-white">
+                {study.title}
+              </h3>
+            </div>
+            <p className="lg:col-span-5 lg:pr-12 text-[15px] md:text-[16px] text-white/75 leading-[1.5]">
               {study.tags.map((tag, i) => (
                 <Fragment key={tag}>
                   <span className="inline-block">{i < study.tags.length - 1 ? `${tag} ·` : tag}</span>{' '}
@@ -223,12 +231,12 @@ const CaseStudyList = ({ items }) => (
             </p>
           </div>
           <svg
-            width="20"
-            height="20"
+            width="22"
+            height="22"
             viewBox="0 0 14 14"
             fill="none"
             aria-hidden
-            className="absolute right-0 top-1/2 -translate-y-1/2 text-[#25A9E0] transition-[rotate] duration-300 group-open:rotate-180"
+            className="absolute right-5 md:right-8 top-1/2 -translate-y-1/2 text-[#25A9E0] transition-[rotate] duration-300 group-open:rotate-180"
           >
             <path
               d="M2 4.5L7 9.5L12 4.5"
@@ -239,15 +247,15 @@ const CaseStudyList = ({ items }) => (
             />
           </svg>
         </summary>
-        <dl className="pt-1 pb-9 md:pb-10 grid grid-cols-1 lg:grid-cols-[minmax(0,4fr)_minmax(0,5fr)_minmax(0,4fr)] gap-x-12 gap-y-6">
+        <dl className="px-5 pb-8 md:px-8 md:pb-10 grid grid-cols-1 lg:grid-cols-[minmax(0,4fr)_minmax(0,5fr)_minmax(0,4fr)] gap-x-12 gap-y-6">
           {[
             ['Challenge', study.challenge],
             ['What We Did', study.approach],
             ['Outcome', study.outcome],
           ].map(([label, text]) => (
-            <div key={label}>
+            <div key={label} className="rounded-[16px] border border-white/10 bg-white/[0.03] p-5">
               <dt className="text-[15px] font-medium text-[#25A9E0]">{label}</dt>
-              <dd className="mt-2 text-[16px] text-white/85 leading-[1.65]">{text}</dd>
+              <dd className="mt-2 text-[16px] text-white/90 leading-[1.65]">{text}</dd>
             </div>
           ))}
         </dl>
@@ -477,11 +485,11 @@ const CybersecurityV2 = () => {
                 ))}
               </ul>
 
-              <div className="mc-reveal mt-16 md:mt-20">
-                <h3 className="mb-6 md:mb-8 text-[26px] md:text-[34px] font-medium tracking-[-1px] leading-tight">
-                  {work.caseStudiesTitle}
-                </h3>
-                <CaseStudyList items={work.caseStudies} />
+              <div className="mt-20 md:mt-28 pt-16 md:pt-20 border-t border-white/15">
+                <SectionHeader heading={work.caseStudiesTitle} intro={work.caseStudiesIntro} />
+                <div className="mc-reveal">
+                  <CaseStudyList items={work.caseStudies} />
+                </div>
               </div>
 
               <div className="mt-12 md:mt-16 grid grid-cols-1 lg:grid-cols-2 gap-5">

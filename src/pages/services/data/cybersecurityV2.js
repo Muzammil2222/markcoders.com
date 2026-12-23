@@ -236,6 +236,8 @@ export const cybersecurityV2Data = {
       },
     ],
     caseStudiesTitle: 'Case Studies',
+    caseStudiesIntro:
+      'Selected engagements, written as the challenge, what we did, and the outcome. Client names stay confidential.',
     caseStudies: [
       {
         title: 'Application Penetration Testing for a Large Fintech',
