@@ -6,6 +6,23 @@
   RewriteEngine On
   RewriteBase /
 
+  # One address for the site: https://www.markcoders.com
+  # Only these two hosts match, so subdomains are not affected.
+  # THE_REQUEST is the address exactly as the visitor sent it, so "&" in
+  # /terms-&-conditions is not turned into %26 on the way.
+  # The .well-known exception keeps SSL certificate renewal working.
+  RewriteCond %{HTTP_HOST} ^markcoders\.com$ [NC]
+  RewriteCond %{THE_REQUEST} !\s/\.well-known/(acme-challenge|pki-validation)/
+  RewriteCond %{THE_REQUEST} \s(/\S*)
+  RewriteRule ^ https://www.markcoders.com%1 [R=301,NE,L]
+
+  RewriteCond %{HTTP_HOST} ^www\.markcoders\.com$ [NC]
+  RewriteCond %{SERVER_PORT} ^80$
+  RewriteCond %{HTTPS} !^on$ [NC]
+  RewriteCond %{THE_REQUEST} !\s/\.well-known/(acme-challenge|pki-validation)/
+  RewriteCond %{THE_REQUEST} \s(/\S*)
+  RewriteRule ^ https://www.markcoders.com%1 [R=301,NE,L]
+
   # Don't rewrite real files or directories (assets, favicon, etc.)
   RewriteCond %{REQUEST_FILENAME} -f [OR]
   RewriteCond %{REQUEST_FILENAME} -d
