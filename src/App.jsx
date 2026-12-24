@@ -21,7 +21,6 @@ const ApiIntegration = lazy(() => import('./pages/services/ApiIntegration'))
 const AppDevelopment = lazy(() => import('./pages/services/AppDevelopment'))
 const CmsDevelopment = lazy(() => import('./pages/services/CmsDevelopment'))
 const GraphicDesign = lazy(() => import('./pages/services/GraphicDesign'))
-const Cybersecurity = lazy(() => import('./pages/services/Cybersecurity'))
 const CybersecurityV2 = lazy(() => import('./pages/services/CybersecurityV2'))
 const SplashCursor = lazy(() => import('./components/SplashCursor'))
 
@@ -230,8 +229,8 @@ function AppTree({ smooth }) {
             <Route path="app-development" element={<AppDevelopment />} />
             <Route path="cms-development" element={<CmsDevelopment />} />
             <Route path="graphic-design" element={<GraphicDesign />} />
-            <Route path="cybersecurity" element={<Cybersecurity />} />
-            <Route path="cybersecurity-v2" element={<CybersecurityV2 />} />
+            <Route path="cybersecurity" element={<CybersecurityV2 />} />
+            <Route path="cybersecurity-v2" element={<Navigate to="/services/cybersecurity" replace />} />
           </Route>
           <Route path="/case-studies">
             <Route index element={<CaseStudies />} />
